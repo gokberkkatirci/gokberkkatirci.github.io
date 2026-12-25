@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-Qc+IEjt5VN/t0+o9JWHhOcB+jZAbzXt2oeMce495pvI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>What belongs in a BMS EMC test report | Gökberk Katırcı</title>
+  <meta name="description" content="What an EMC test report for a battery management system must contain: requirement traceability, configuration record, ports and cables, operating modes, monitored signals, failures, corrective actions and retests." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/blog/bms-emc-report/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="What belongs in a BMS EMC test report" />
+  <meta property="og:description" content="What an EMC test report for a battery management system must contain: requirement traceability, configuration record, ports and cables, operating modes, monitored signals, failures, corrective actions and retests." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/blog/bms-emc-report/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/blog/bms-emc-validation/figures/validation-workflow.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What belongs in a BMS EMC test report",
+  "description": "What an EMC test report for a battery management system must contain: requirement traceability, configuration record, ports and cables, operating modes, monitored signals, failures, corrective actions and retests.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "image": "https://gokberkkatirci.github.io/blog/bms-emc-validation/figures/validation-workflow.png",
+  "mainEntityOfPage": "https://gokberkkatirci.github.io/blog/bms-emc-report/"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link" aria-current="true">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../index.html" class="post__back">← All articles</a>
+        <h1 class="post__title">What belongs in a BMS EMC test report</h1>
+        <p class="post__lede">A pass is only worth as much as the record behind it. This guide lists what a report has to show, from the requirement matrix and the exact configuration to failures, fixes, and retests.</p>
+        <p class="post__meta">
+          <span>EMC</span>
+          <span>Published <time datetime="2026-12-25">25 December 2026</time></span>
+          <span>18 min read</span>
+        </p>
+      </header>
+
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#six-questions-a-report-must-answer">Six questions a report must answer</a></li>
+            <li><a href="#report-identification-and-revision-control">Report identification and revision control</a></li>
+            <li><a href="#requirement-traceability-matrix">Requirement traceability matrix</a></li>
+            <li><a href="#eut-boundary-and-configuration-record">EUT boundary and configuration record</a></li>
+            <li><a href="#port-and-cable-classification">Port and cable classification</a></li>
+            <li><a href="#operating-mode-matrix">Operating mode matrix</a></li>
+            <li><a href="#monitored-signals-and-acceptance-criteria">Monitored signals and acceptance criteria</a></li>
+            <li><a href="#test-condition-and-deviation-log">Test condition and deviation log</a></li>
+            <li><a href="#failure-observation-and-classification">Failure observation and classification</a></li>
+            <li><a href="#corrective-action-and-retest-documentation">Corrective action and retest documentation</a></li>
+            <li><a href="#data-handling-and-log-integrity">Data handling and log integrity</a></li>
+            <li><a href="#final-compliance-summary">Final compliance summary</a></li>
+            <li><a href="#a-structure-that-works">A structure that works</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+
+        <div class="post__content">
+<div class="keypoints">
+<h2>In short</h2>
+<ul>
+<li>A report links six things: requirement, configuration, operating mode, disturbance, monitored functions, and the reason for the decision.</li>
+<li>A conducted-emission result in sleep mode proves nothing about the same module with contactors closed and balancing active.</li>
+<li>Record failures, fixes, and retests as carefully as passes. They are what the next engineer needs most.</li>
+</ul>
+</div>
+
+<p>The purpose of EMC testing is not only to produce a pass/fail statement. The test report must create a clear technical record that allows another engineer, customer, assessor, or project team to understand what was tested, why it was tested, how it was configured, what happened during exposure, and whether the observed behavior satisfies the applicable requirements. For BMS work this is especially important because the same physical module can behave differently when it is connected to a short laboratory harness, a full vehicle harness, a crane cabinet, a battery rack, or a stationary BESS installation. A useful EMC report therefore links the requirement, the EUT configuration, the operating mode, the monitored functions, the disturbance applied, and the final acceptance decision.</p>
+<p>The structure below is a practical laboratory reporting structure and not a replacement for the reporting clauses of any particular standard. The exact items required by a laboratory, regulation, customer, or accreditation body shall be taken from the applicable standard edition, contract, laboratory quality system, or project-specific EMC test plan. Where accredited testing is required, the laboratory reporting process should also be consistent with the applicable competence and calibration framework, for example ISO/IEC 17025<sup class="cite"><a href="#ref-1">1</a></sup>.</p>
+<p>For the tests themselves, see <a href="../bms-emc-validation/">How to validate the EMC of a battery management system</a>.</p>
+
+<h2 id="six-questions-a-report-must-answer">Six questions a report must answer</h2>
+<p>The evidence package should answer six basic questions:</p>
+<ol>
+  <li>What requirement was being verified?</li>
+  <li>What exact hardware, software, harness, load, supply, and auxiliary equipment configuration was tested?</li>
+  <li>What operating mode and functional state were active during the test?</li>
+  <li>What disturbance or emission measurement method was applied?</li>
+  <li>What signals and functions were monitored before, during, and after the test?</li>
+  <li>Why was the final result judged as pass, conditional pass, fail, or not applicable?</li>
+</ol>
+<p>For a BMS, these questions are not administrative details. They determine whether the result is technically meaningful. A conducted-emission result from a BMU in sleep mode does not prove that the same module is compliant when contactors are commanded, balancing is active, and communication traffic is high. An RF immunity result with simulated cell voltages but no contactor feedback does not prove contactor-control robustness. A surge test on an auxiliary supply does not verify an outdoor Ethernet or RS-485 cabinet interface unless that interface is included in the EUT boundary and is disturbed according to the selected method. The report must make these boundaries visible.</p>
+
+<h2 id="report-identification-and-revision-control">Report identification and revision control</h2>
+<p>Every EMC report should begin with stable identification information. This prevents confusion when later design revisions, software releases, harness changes, or corrective actions are introduced. For a BMS, the minimum identification set should include the BMS product name, project or customer identifier, EUT/DUT serial number, hardware revision, software or firmware revision, bootloader revision if relevant, calibration data revision, configuration file revision, harness revision, and battery-system or simulator configuration. If a test is repeated after a design change, the changed items must be visible in the report.</p>
+<div class="table table--two" tabindex="0"><table><caption><span>Table 1.</span> Recommended report identification fields for BMS EMC validation.</caption><thead><tr><th scope="col">Field</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row">Report number and revision</th><td>Uniquely identifies the report and separates draft, corrected, and final versions.</td></tr>
+<tr><th scope="row">Project, product, and customer identifier</th><td>Links the test evidence to the correct vehicle, machine, BESS, pack, rack, or module program.</td></tr>
+<tr><th scope="row">EUT/DUT serial number and hardware revision</th><td>Confirms which physical unit and assembly state were tested.</td></tr>
+<tr><th scope="row">Software, calibration, and configuration revision</th><td>Confirms the implemented diagnostic thresholds, filtering, communication settings, protection functions, and operating modes.</td></tr>
+<tr><th scope="row">Harness, connector, and load configuration</th><td>Defines cable lengths, shielding, termination, simulator loads, cell simulator connections, thermal loads, contactor coils, and auxiliary equipment.</td></tr>
+<tr><th scope="row">Test laboratory, location, and date</th><td>Provides traceability to the facility, equipment, environmental conditions, and responsible personnel.</td></tr>
+<tr><th scope="row">Applicable standards and requirement documents</th><td>Defines the standard editions, customer specifications, internal test plans, and performance criteria used for acceptance.</td></tr>
+</tbody></table></div>
+<p>Revision control should not be treated as an afterthought. If a report is updated after a retest, the report history should state what changed and why. For example, a revision may add a retest after shield termination improvement, correct an EUT serial number, add missing calibration information, or update a pass/fail decision after engineering review. This history is valuable during audits and during later field investigations.</p>
+
+<h2 id="requirement-traceability-matrix">Requirement traceability matrix</h2>
+<p>The requirement traceability matrix connects each EMC requirement to the test evidence. It should include the source of the requirement, the applicable standard or customer document, the port or function covered, the test method, the operating mode, the performance criterion, and the result. This is the main tool for avoiding hidden gaps. Without a traceability matrix, a report may contain many pages of test data but still fail to show whether all required ports, modes, and functions were actually verified.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 2.</span> Example fields for an EMC requirement traceability matrix.</caption><thead><tr><th scope="col">Req. ID</th><th scope="col">Source</th><th scope="col">Test method</th><th scope="col">EUT scope</th><th scope="col">Result evidence</th></tr></thead><tbody>
+<tr><th scope="row">EMC-CE-LV-01</th><td>Project EMC plan; CISPR 25 or OEM limit set.</td><td>Conducted emissions on LV supply.</td><td>BMU with production LV harness and representative loads.</td><td>Measured plot, limit comparison, operating mode log, final pass/fail statement.</td></tr>
+<tr><th scope="row">EMC-RI-RF-02</th><td>ISO 11452 series or customer immunity requirement.</td><td>RF immunity by chamber or harness excitation method.</td><td>BMU, CMU chain, communication bus, contactor-control interface.</td><td>Functional log, monitored signal table, event log, recovery assessment.</td></tr>
+<tr><th scope="row">EMC-ESD-03</th><td>ISO 10605 or IEC 61000-4-2 according to application domain.</td><td>Direct and indirect ESD on selected points.</td><td>Accessible service connector, enclosure, buttons, diagnostic connector.</td><td>Discharge point list, polarity record, functional response, post-test inspection.</td></tr>
+<tr><th scope="row">EMC-SURGE-04</th><td>IEC 61000-4-5 or BESS project requirement.</td><td>Surge immunity on external supply/control ports.</td><td>BMS cabinet interface, PCS control wiring, auxiliary supply.</td><td>Applied coupling method, protection status, communication recovery, pass/fail decision.</td></tr>
+</tbody></table></div>
+<p>The matrix should also identify requirements that are not applicable. The reason should be written explicitly. Examples include “no user-accessible metallic service connector,” “no AC mains port on this EUT,” or “magnetic field immunity covered at system level because the tested board has no magnetic sensors and is not installed near high-current conductors.” A simple “not tested” is not sufficient unless the project has formally accepted the gap.</p>
+
+<h2 id="eut-boundary-and-configuration-record">EUT boundary and configuration record</h2>
+<p>The EUT boundary defines what the test result covers. In BMS validation, the boundary can vary from a single CMU board to a complete battery pack with BMU, CMUs, current sensor, contactors, precharge circuit, thermal loads, charger communication, and external diagnostics. The report should state whether the test is a component-level test, subsystem-level test, pack-level test, machine-level test, or cabinet-level test. It should also explain which parts are real production hardware and which parts are simulators.</p>
+<p>For example, a BMU test may use cell simulators instead of real cells, a programmable LV supply instead of the vehicle battery, resistive loads instead of production contactor coils, and a computer interface instead of the vehicle control unit. This may be fully acceptable when it matches the test plan, but it must be documented. Otherwise a reader may incorrectly assume that the result includes production contactor coils, production harness routing, or actual high-voltage operation.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 3.</span> Configuration items that should be recorded for BMS EMC testing.</caption><thead><tr><th scope="col">Configuration item</th><th scope="col">Typical examples</th><th scope="col">Reason for recording</th></tr></thead><tbody>
+<tr><th scope="row">BMS electronics</th><td>BMU, CMU, CSC, current-sensor electronics, insulation monitor, gateway.</td><td>Defines which functional blocks are covered by the result.</td></tr>
+<tr><th scope="row">Simulated or real battery elements</th><td>Cell simulator, module simulator, real module, rack simulator, thermal simulator.</td><td>Defines measurement-chain realism and safety constraints.</td></tr>
+<tr><th scope="row">Loads and actuators</th><td>Contactor coils, precharge relay, cooling fan, pump, heater, valve, warning lamp.</td><td>Defines switching noise, transient behavior, and monitored control outputs.</td></tr>
+<tr><th scope="row">Harness and cable routing</th><td>Length, shield type, termination method, branch points, separation from HV cables.</td><td>Defines coupling paths for both emissions and immunity.</td></tr>
+<tr><th scope="row">Power supplies</th><td>12 V, 24 V, auxiliary DC, AC supply, HV simulator, PCS or charger simulator.</td><td>Defines supply impedance, grounding, transient exposure, and operating mode.</td></tr>
+<tr><th scope="row">Communication interfaces</th><td>CAN, CAN FD, LIN, Ethernet, RS-485, isolated daisy chain, service USB or diagnostic adapter.</td><td>Defines monitored data paths and possible disturbance entry points.</td></tr>
+<tr><th scope="row">Mechanical installation</th><td>Open bench, metal enclosure, battery pack housing, cabinet, machine frame, ground plane.</td><td>Defines shielding, bonding, return-current paths, and user-accessible points.</td></tr>
+</tbody></table></div>
+<p>The configuration record should include photographs or diagrams. Photographs are useful because they show details that are easy to miss in text: cable height above the ground plane, shield terminations, connector orientation, bonding straps, auxiliary equipment location, ESD discharge points, and antenna or injection probe position. When photographs cannot be shared because of confidentiality, a simplified diagram should still show the EUT boundary, ports, cable lengths, loads, and monitoring equipment.</p>
+
+<h2 id="port-and-cable-classification">Port and cable classification</h2>
+<p>Port classification is a central part of EMC reporting. Each physical or logical interface should be classified by function, direction, cable type, length, shield status, grounding/bonding method, external accessibility, and applicable tests. This classification prevents two common mistakes: applying a test to the wrong port and forgetting a port that is important in the actual installation.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 4.</span> Example port and cable classification table.</caption><thead><tr><th scope="col">Port</th><th scope="col">Installation role</th><th scope="col">Cable/shield</th><th scope="col">Relevant tests</th><th scope="col">Monitoring focus</th></tr></thead><tbody>
+<tr><th scope="row">LV supply</th><td>12 V or 24 V vehicle/machine auxiliary supply.</td><td>Unshielded pair or harness branch; chassis reference depends on design.</td><td>Conducted emissions, ISO supply transients, RF conducted/harness immunity.</td><td>Reset, undervoltage flags, memory corruption, contactor-driver state.</td></tr>
+<tr><th scope="row">HV measurement or sense lines</th><td>Pack voltage, module voltage, insulation monitor connection.</td><td>Shielding and isolation depend on pack architecture.</td><td>RF immunity, transient coupling review, magnetic-field review where applicable.</td><td>Voltage plausibility, insulation state, diagnostic thresholds.</td></tr>
+<tr><th scope="row">CAN/CAN FD or Ethernet</th><td>Vehicle, crane controller, PCS, charger, or diagnostic communication.</td><td>Twisted pair; shielded or unshielded according to system design.</td><td>Radiated and conducted RF immunity, ESD at service points, burst/surge for external industrial ports.</td><td>Error frames, bus-off, link loss, invalid command rejection, recovery.</td></tr>
+<tr><th scope="row">Thermal actuator output</th><td>Pump, fan, valve, heater, relay, or PWM-controlled output.</td><td>Power pair or harness branch, sometimes routed near HV cables.</td><td>Emissions, transients, burst for industrial cabinet outputs.</td><td>Unintended actuation, driver fault, thermal command correctness.</td></tr>
+<tr><th scope="row">Safety / interlock loop</th><td>HVIL, emergency stop, door switch, service disconnect, machine safety input.</td><td>Often long harness or cabinet loop; grounding varies.</td><td>RF immunity, ESD at accessible points, EFT/burst and surge where external.</td><td>False trip, missed trip, false release, diagnostic timing.</td></tr>
+</tbody></table></div>
+<p>The table should be consistent with the selected standards. For road-vehicle electronics, CISPR 25, ISO 11452, ISO 7637-2, ISO 10605, and ISO 16750-2 may be relevant depending on the port and test objective <sup class="cite"><a href="#ref-2">2</a>–<a href="#ref-6">6</a></sup>. For industrial or stationary BESS ports, IEC 61000-6-2, IEC 61000-6-4, and the IEC 61000-4-x immunity methods may be more relevant <sup class="cite"><a href="#ref-7">7</a>–<a href="#ref-13">13</a></sup>. The report should not mix standards casually. It should state why each method was selected for the specific application environment.</p>
+
+<h2 id="operating-mode-matrix">Operating mode matrix</h2>
+<p>The operating mode matrix defines what the BMS was doing during each test. It should be more detailed than labels such as “on” or “active.” A BMS can be awake but not measuring current, measuring cells but not allowing contactor closure, communicating but not controlling a charger, or balancing cells while the contactors are open. Each of these states creates different emissions, different susceptibility, and different safety consequences.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 5.</span> Example operating modes for EMC reporting.</caption><thead><tr><th scope="col">Mode</th><th scope="col">Typical BMS state</th><th scope="col">Why it matters</th></tr></thead><tbody>
+<tr><th scope="row">Sleep or storage</th><td>Low-power state, wake input monitored, contactors open.</td><td>Verifies immunity to wake-line disturbance and low-current supply behavior.</td></tr>
+<tr><th scope="row">Standby awake</th><td>Controller active, communication active, sensors sampled, contactors open.</td><td>Baseline mode for communication, diagnostics, and measurement integrity.</td></tr>
+<tr><th scope="row">Precharge sequence</th><td>Precharge relay or contactor command active, DC-link voltage monitored.</td><td>Critical for unintended switching, timing, and voltage plausibility.</td></tr>
+<tr><th scope="row">Contactors closed</th><td>Simulated charge/discharge permission active, current sensor active.</td><td>Critical for protection functions, current measurement, and safe shutdown.</td></tr>
+<tr><th scope="row">Charging or PCS operation</th><td>Charger/PCS communication active, current and voltage limits transmitted.</td><td>Verifies command validity, limit handling, and recovery after communication disturbance.</td></tr>
+<tr><th scope="row">Balancing active</th><td>Cell balancing circuits switching according to test pattern.</td><td>Can create emissions and can reveal measurement susceptibility.</td></tr>
+<tr><th scope="row">Fault handling</th><td>Injected fault, safe shutdown, diagnostic state, reset or manual recovery.</td><td>Verifies that EMC disturbance does not hide or incorrectly release a fault.</td></tr>
+</tbody></table></div>
+<p>The operating mode matrix should also state how the mode was created. If contactors are simulated, the report should say whether the BMS sees real coil current, only digital feedback, or a software simulation flag. If charging is simulated, the report should identify whether the charger or PCS messages are generated by real hardware, a communication tool, or a software simulator. If the BMS is tested without HV energy for safety reasons, the report should state which HV-related functions remain covered and which require later system validation.</p>
+
+<h2 id="monitored-signals-and-acceptance-criteria">Monitored signals and acceptance criteria</h2>
+<p>Monitoring is the link between a disturbance and a pass/fail decision. A report that only states “no malfunction observed” is weak evidence unless it defines what was being observed. For BMS EMC validation, monitored signals should include both external behavior and internal diagnostic data where available. External behavior includes contactor output state, communication status, actuator state, and supply current. Internal data includes sampled cell voltage, pack voltage, current, temperature, insulation state, HVIL state, watchdog events, reset cause, diagnostic trouble codes, error counters, and state-machine transitions.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 6.</span> Example monitored signals and acceptance intent.</caption><thead><tr><th scope="col">Function</th><th scope="col">Suggested monitoring</th><th scope="col">Acceptance intent</th></tr></thead><tbody>
+<tr><th scope="row">Cell voltage measurement</th><td>Raw or logged cell voltages, min/max cell, measurement error versus simulator, diagnostic flags.</td><td>No corrupted measurement beyond allowed tolerance and no false cell fault unless allowed by criterion.</td></tr>
+<tr><th scope="row">Current measurement</th><td>Sensor output, BMS current value, reference current or simulator command, overcurrent diagnostics.</td><td>No missed protection event, no unsafe current estimate, defined recovery from temporary disturbance.</td></tr>
+<tr><th scope="row">Contactor and precharge control</th><td>Command state, coil voltage/current, auxiliary feedback, DC-link/precharge feedback.</td><td>No unintended close/open command, no false feedback acceptance, no unsafe precharge sequence.</td></tr>
+<tr><th scope="row">Communication</th><td>Bus status, message counters, CRC/application validity, bus-off/link loss, recovery time.</td><td>No accepted invalid command, no unrecovered communication failure, controlled degraded mode if required.</td></tr>
+<tr><th scope="row">Safety and diagnostic state</th><td>HVIL, insulation state, emergency stop, reset cause, watchdog, diagnostic memory.</td><td>No false safe-state release, no missed real fault, no memory corruption, clear fault logging.</td></tr>
+</tbody></table></div>
+<p>Acceptance criteria should be stated before the test. For emissions, the criterion is normally a limit comparison according to the selected standard, OEM/customer requirement, or project-specific test plan. For immunity, the criterion should combine the standard performance class with BMS-specific safety logic. The most important safety-oriented criteria are:</p>
+<ul>
+  <li>no unsafe state;</li>
+  <li>no unintended contactor, relay, or precharge action;</li>
+  <li>no loss of a required protection function;</li>
+  <li>no false release of a safety or interlock function;</li>
+  <li>no corrupted measurement beyond the allowed tolerance;</li>
+  <li>no accepted invalid command or unsafe communication state;</li>
+  <li>no unrecovered reset, latch-up, communication lockup, or memory corruption;</li>
+  <li>no permanent damage unless the applicable requirement explicitly allows a damage-tolerant classification for that test case.</li>
+</ul>
+<p>Temporary functional degradation may be acceptable in some tests when the standard or customer criterion allows it and the safety concept remains valid. For example, a temporary communication interruption during an RF immunity test may be acceptable if the BMS enters a defined safe state, rejects invalid commands, recovers within the allowed time, and logs the event correctly. In contrast, an unintended contactor close, a missed emergency stop, or a false safe-state release should be treated as a serious failure even if the module appears to recover afterwards.</p>
+
+<h2 id="test-condition-and-deviation-log">Test condition and deviation log</h2>
+<p>The test condition log records the actual conditions used during testing. It should include the selected test method, equipment, coupling method, antenna or probe position, frequency range where applicable, modulation where applicable, polarity, dwell time or exposure time where applicable, supply voltage, temperature, humidity where required, grounding and bonding arrangement, cable layout, and EUT operating mode. Exact severity levels and numeric limits shall come from the applicable standard edition, OEM/customer requirement, or project-specific EMC test plan.</p>
+<p>Any deviation from the planned setup should be recorded. Deviations are not automatically failures, but they must be technically justified. Examples include a shortened harness because of chamber size, a substituted load because production hardware was unavailable, a modified grounding point for safety, an excluded frequency range because of equipment limitation, or a simulator used instead of HV energy. The report should state who approved the deviation and whether the result remains valid for the intended application.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 7.</span> Recommended fields for test condition and deviation records.</caption><thead><tr><th scope="col">Record item</th><th scope="col">What to document</th><th scope="col">Why it matters</th></tr></thead><tbody>
+<tr><th scope="row">Applied method</th><td>Standard, edition, test level placeholder, coupling method, polarization or orientation where relevant.</td><td>Shows the technical basis of the result without reproducing protected limit tables.</td></tr>
+<tr><th scope="row">EUT power and state</th><td>Supply voltage, current, wake state, contactor state, communication state, simulator settings.</td><td>Shows whether the tested condition matches the intended risk and operating mode.</td></tr>
+<tr><th scope="row">Laboratory setup</th><td>Ground plane, chamber, LISN/AN, CDN, BCI probe, antenna, ESD point, burst or surge coupling network.</td><td>Allows review of coupling path and repeatability.</td></tr>
+<tr><th scope="row">Environmental conditions</th><td>Ambient temperature, humidity where required, stabilization notes, cooling state.</td><td>Supports repeatability and can explain marginal behavior.</td></tr>
+<tr><th scope="row">Deviation and justification</th><td>What differed from the plan, why, who accepted it, and impact on validity.</td><td>Prevents an undocumented setup change from being mistaken for full requirement coverage.</td></tr>
+</tbody></table></div>
+
+<h2 id="failure-observation-and-classification">Failure observation and classification</h2>
+<p>When a disturbance causes abnormal behavior, the report should describe the failure objectively before interpreting it. The first record should state what was observed, when it occurred, under which test condition, which channels changed, whether the condition was repeatable, whether the EUT recovered, and whether damage occurred. Interpretation and root-cause analysis should follow after the observation.</p>
+<div class="table table--two" tabindex="0"><table><caption><span>Table 8.</span> Recommended failure observation fields.</caption><thead><tr><th scope="col">Field</th><th scope="col">Content</th></tr></thead><tbody>
+<tr><th scope="row">Failure ID</th><td>Unique identifier linking the event to test condition, log files, corrective action, and retest evidence.</td></tr>
+<tr><th scope="row">Observed behavior</th><td>Plain description of the symptom, such as reset, bus-off, false insulation fault, measurement jump, output toggle, actuator command, or diagnostic lockup.</td></tr>
+<tr><th scope="row">Test condition</th><td>Disturbance type, port, operating mode, EUT orientation, coupling method, and applicable requirement reference.</td></tr>
+<tr><th scope="row">Time and repeatability</th><td>Timestamp, frequency or exposure point where relevant, number of repetitions, and whether the symptom repeated under the same condition.</td></tr>
+<tr><th scope="row">Functional impact</th><td>Safety impact, communication impact, measurement impact, control-output impact, recovery behavior, and whether user action was required.</td></tr>
+<tr><th scope="row">Initial classification</th><td>Pass with observation, conditional pass, fail, invalid test, or engineering review required according to the agreed criterion.</td></tr>
+</tbody></table></div>
+<p>Failure classification should be conservative for safety-related BMS functions. A microcontroller reset during an immunity test may be acceptable only if the reset is allowed by the criterion, the outputs move to a safe state, no unsafe command is issued during reboot, diagnostic memory is not corrupted, and recovery behavior is correct. A communication bus-off may be acceptable if the system handles it as a defined degraded state. A false contactor close, false emergency-stop release, missed overcurrent detection, or corrupted cell-voltage value used for an unsafe decision should be treated as a fail unless the project safety concept explicitly proves otherwise.</p>
+
+<h2 id="corrective-action-and-retest-documentation">Corrective action and retest documentation</h2>
+<p>Corrective actions must be traceable. The report or companion engineering log should identify the failure, suspected cause, design change, analysis evidence, verification test, and retest result. Corrective actions in EMC work often affect multiple phenomena, so the retest plan should not only repeat the failed point. It should also check for regression in related tests. For example, adding a shield bond may improve RF immunity but change conducted emissions; adding an input capacitor may improve transients but alter inrush current or low-voltage startup; increasing software filtering may reduce false diagnostics but delay a real fault reaction.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 9.</span> Corrective action and retest record.</caption><thead><tr><th scope="col">Item</th><th scope="col">Typical content</th><th scope="col">BMS-specific review point</th></tr></thead><tbody>
+<tr><th scope="row">Root-cause hypothesis</th><td>Coupling path, weak filter, shield termination, PCB layout, software timing, sensor susceptibility.</td><td>Does the explanation match source-path-victim behavior and observed logs?</td></tr>
+<tr><th scope="row">Design change</th><td>Component change, layout change, enclosure bond, harness routing, software diagnostic adjustment.</td><td>Does the change affect measurement accuracy, isolation, safety timing, or serviceability?</td></tr>
+<tr><th scope="row">Verification evidence</th><td>Bench check, simulation, design review, repeated EMC exposure, comparison plot, functional log.</td><td>Does the evidence show both disturbance robustness and correct BMS behavior?</td></tr>
+<tr><th scope="row">Regression scope</th><td>Related emissions, RF immunity, transient immunity, ESD, functional safety reaction, diagnostics.</td><td>Could the fix have weakened another required behavior?</td></tr>
+<tr><th scope="row">Release decision</th><td>Accepted, rejected, accepted with limitation, or additional test required.</td><td>Is the final decision aligned with project safety goals and requirement hierarchy?</td></tr>
+</tbody></table></div>
+<p>The retest record should identify whether the exact failed setup was repeated and whether the final production-intent configuration was used. A corrective action verified on a laboratory modification should not automatically be treated as a final production result. If the production PCB, connector, harness, or enclosure differs from the retest sample, the limitation must be clearly stated.</p>
+
+<h2 id="data-handling-and-log-integrity">Data handling and log integrity</h2>
+<p>EMC events can be short and difficult to reproduce. Good data handling is therefore part of the technical evidence. The report should identify the data logger, sample rate where relevant, monitored channels, time synchronization method, file names, and storage location. Important events should be linked to raw logs, not only to screenshots or manually written notes.</p>
+<p>For BMS testing, log integrity is particularly important because the failure may be visible first as an internal state change rather than as an external shutdown. Examples include a reset cause register, a transient cell-voltage diagnostic, a CAN error counter increase, an insulation-monitor warning, or a temporary safety-state transition. If the logging system itself is susceptible to the EMC disturbance, the report should state how this was controlled. This may require isolated logging, battery-powered measurement equipment, fiber-optic links, shielded data acquisition, or independent observation of critical outputs.</p>
+<p>The report should separate raw observations from processed data. Processed plots are useful for presentation, but raw data should remain available for review. If filtering, averaging, or event selection is applied, the method should be described. This is especially important for cell-voltage and current data because filtering can hide short disturbances that may still affect protection logic.</p>
+
+<h2 id="final-compliance-summary">Final compliance summary</h2>
+<p>The final compliance summary should be short, explicit, and traceable to the matrix. It should state whether the EUT passed all applicable requirements, passed with deviations, failed one or more requirements, or was only partially tested. A useful summary does not hide limitations. If the test was performed with simulated contactors, without real HV energy, without the production enclosure, or without final harness routing, the summary should say so.</p>
+<div class="table" tabindex="0"><table><caption><span>Table 10.</span> Recommended final compliance summary format.</caption><thead><tr><th scope="col">Test group</th><th scope="col">Result statement</th><th scope="col">Limitations or remarks</th></tr></thead><tbody>
+<tr><th scope="row">Conducted emissions</th><td>Pass/fail according to applicable limit set and operating modes tested.</td><td>State ports, supply mode, LISN/AN configuration, and whether HV/AC interfaces were included.</td></tr>
+<tr><th scope="row">Radiated emissions</th><td>Pass/fail according to applicable limit set.</td><td>State antenna range, chamber setup, harness configuration, and operating modes.</td></tr>
+<tr><th scope="row">ESD immunity</th><td>Pass/fail according to selected performance criterion.</td><td>State discharge points, accessibility assumptions, enclosure state, and post-test inspection.</td></tr>
+<tr><th scope="row">Electrical transients</th><td>Pass/fail for selected LV supply disturbances.</td><td>State voltage class, supply impedance, operating mode, and reset/recovery behavior.</td></tr>
+<tr><th scope="row">RF immunity</th><td>Pass/fail for selected RF method and functional criteria.</td><td>State monitored functions, communication recovery, frequency points with observations, and safety-state behavior.</td></tr>
+<tr><th scope="row">Burst, surge, and industrial immunity</th><td>Pass/fail for applicable stationary or industrial ports.</td><td>State AC/DC/control ports, protective-earth configuration, safety-loop behavior, and PCS/charger communication status.</td></tr>
+<tr><th scope="row">Magnetic-field immunity</th><td>Pass/fail or not applicable with justification.</td><td>State sensor orientation, high-current installation relevance, and monitored current/position functions.</td></tr>
+</tbody></table></div>
+<p>The final report should include a clear statement that exact EMC limits, frequency ranges, severity levels, exposure times, and performance classes are controlled by the applicable standard edition, regulation, OEM/customer requirement, or project-specific test plan. This avoids the unsafe practice of copying incomplete numeric values from memory or from non-authoritative summaries. It also makes the report easier to maintain when standards are revised or customer specifications change.</p>
+
+<h2 id="a-structure-that-works">A structure that works</h2>
+<p>A complete BMS EMC report may use the following structure:</p>
+<ol>
+  <li>Title page, report revision, responsible laboratory, customer or project, and confidentiality status.</li>
+  <li>Executive summary with overall pass/fail status, limitations, and open items.</li>
+  <li>Requirement traceability matrix and list of applicable standard editions.</li>
+  <li>EUT/DUT description, hardware/software revisions, configuration, and photographs or diagrams.</li>
+  <li>Port and cable classification table.</li>
+  <li>Operating mode matrix and monitored signal list.</li>
+  <li>Test equipment list, calibration status, environmental conditions, and laboratory setup descriptions.</li>
+  <li>Detailed results for each test group, including plots, tables, observations, deviations, and pass/fail decisions.</li>
+  <li>Failure observations, corrective actions, retest evidence, and remaining limitations.</li>
+  <li>Final compliance statement and appendices containing raw or referenced log files.</li>
+</ol>
+<p>This structure makes the report useful after the test campaign is complete. It supports design reviews, certification preparation, customer discussions, field failure investigations, and later product updates. Most importantly, it keeps the EMC result connected to BMS function. A BMS does not pass EMC only because a plot is below a limit or because the board survives a disturbance. It passes when the documented evidence shows that the battery system remains safe, predictable, and compliant in the operating modes and environments for which it is intended.</p>
+
+<h2 id="sources">Sources</h2>
+<details class="sources">
+  <summary>Show the 13 sources</summary>
+  <ol>
+              <li id="ref-1">International Organization for Standardization and International Electrotechnical Commission, “ISO/IEC 17025:2017, General requirements for the competence of testing and calibration laboratories,” 2017. <a href="https://www.iso.org/standard/66912.html" target="_blank" rel="noopener noreferrer">iso.org/standard/66912.html</a></li>
+              <li id="ref-2">International Electrotechnical Commission, “CISPR 25:2021, Vehicles, boats and internal combustion engines - Radio disturbance characteristics - Limits and methods of measurement for the protection of on-board receivers,” 2021. <a href="https://webstore.iec.ch/en/publication/64645" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/64645</a></li>
+              <li id="ref-3">International Organization for Standardization, “ISO 11452-1:2025, Road vehicles - Component test methods for electrical disturbances from narrowband radiated electromagnetic energy - Part 1: General principles and terminology,” 2025. <a href="https://www.iso.org/standard/83225.html" target="_blank" rel="noopener noreferrer">iso.org/standard/83225.html</a></li>
+              <li id="ref-4">International Organization for Standardization, “ISO 7637-2:2011, Road vehicles - Electrical disturbances from conduction and coupling - Part 2: Electrical transient conduction along supply lines only,” 2011. <a href="https://www.iso.org/standard/50925.html" target="_blank" rel="noopener noreferrer">iso.org/standard/50925.html</a></li>
+              <li id="ref-5">International Organization for Standardization, “ISO 10605:2023, Road vehicles - Test methods for electrical disturbances from electrostatic discharge,” 2023. <a href="https://www.iso.org/standard/79094.html" target="_blank" rel="noopener noreferrer">iso.org/standard/79094.html</a></li>
+              <li id="ref-6">International Organization for Standardization, “ISO 16750-2:2023, Road vehicles - Environmental conditions and testing for electrical and electronic equipment - Part 2: Electrical loads,” 2023. <a href="https://www.iso.org/standard/76119.html" target="_blank" rel="noopener noreferrer">iso.org/standard/76119.html</a></li>
+              <li id="ref-7">International Electrotechnical Commission, “IEC 61000-6-2:2016, Electromagnetic compatibility (EMC) - Part 6-2: Generic standards - Immunity standard for industrial environments,” 2016. <a href="https://webstore.iec.ch/en/publication/25630" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/25630</a></li>
+              <li id="ref-8">International Electrotechnical Commission, “IEC 61000-6-4:2018, Electromagnetic compatibility (EMC) - Part 6-4: Generic standards - Emission standard for industrial environments,” 2018. <a href="https://webstore.iec.ch/en/publication/26622" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/26622</a></li>
+              <li id="ref-9">International Electrotechnical Commission, “IEC 61000-4-2:2025, Electromagnetic compatibility (EMC) - Part 4-2: Testing and measurement techniques - Electrostatic discharge immunity test,” 2025. <a href="https://webstore.iec.ch/en/publication/68954" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/68954</a></li>
+              <li id="ref-10">International Electrotechnical Commission, “IEC 61000-4-3:2020, Electromagnetic compatibility (EMC) - Part 4-3: Testing and measurement techniques - Radiated, radio-frequency, electromagnetic field immunity test,” 2020. <a href="https://webstore.iec.ch/en/publication/59849" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/59849</a></li>
+              <li id="ref-11">International Electrotechnical Commission, “IEC 61000-4-4:2012, Electromagnetic compatibility (EMC) - Part 4-4: Testing and measurement techniques - Electrical fast transient/burst immunity test,” 2012. <a href="https://webstore.iec.ch/en/publication/4222" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/4222</a></li>
+              <li id="ref-12">International Electrotechnical Commission, “IEC 61000-4-5:2014+AMD1:2017, Electromagnetic compatibility (EMC) - Part 4-5: Testing and measurement techniques - Surge immunity test,” 2017. <a href="https://webstore.iec.ch/en/publication/61166" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/61166</a></li>
+              <li id="ref-13">International Electrotechnical Commission, “IEC 61000-4-6:2023, Electromagnetic compatibility (EMC) - Part 4-6: Testing and measurement techniques - Immunity to conducted disturbances, induced by radio-frequency fields,” 2023. <a href="https://webstore.iec.ch/en/publication/65586" target="_blank" rel="noopener noreferrer">webstore.iec.ch/en/publication/65586</a></li>
+  </ol>
+</details>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="More articles">
+        <a href="../bms-emc-validation/index.html"><span>Previous</span>How to validate the EMC of a battery management system</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script type="module" src="../../js/post.js?v=20261225b"></script>
+  <script type="module" src="../../js/main.js?v=20261225b"></script>
+</body>
+</html>

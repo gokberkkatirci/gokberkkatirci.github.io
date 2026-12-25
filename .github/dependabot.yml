@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  # One entry covers both requirements files: the update of /Codes also reads
+  # /Codes/eis-fit-gui. The ranges are wide on purpose, so a request is only
+  # opened when a new release falls outside them. After merging one, rebuild
+  # Codes/eis-fit-gui-source.zip (see README).
+  - package-ecosystem: pip
+    directory: "/Codes"
+    schedule:
+      interval: monthly
+    versioning-strategy: increase-if-necessary
+    groups:
+      python-packages:
+        patterns: ["*"]
+    open-pull-requests-limit: 5

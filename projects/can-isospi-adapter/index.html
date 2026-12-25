@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-QNAzjxs2hi7JVmcnqzigihFrEPT0VxRW1WBDCyoob4Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>CAN and isoSPI adapters | Gökberk Katırcı</title>
+  <meta name="description" content="Two open-source USB adapters for battery management work: isolated CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/projects/can-isospi-adapter/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="CAN and isoSPI adapters" />
+  <meta property="og:description" content="Two open-source USB adapters for battery management work: isolated CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/projects/can-isospi-adapter/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/can-isospi-adapters.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/home.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "CAN and isoSPI adapters",
+  "description": "Two open-source USB adapters for battery management work: isolated CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files.",
+  "codeRepository": "https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter",
+  "url": "https://gokberkkatirci.github.io/projects/can-isospi-adapter/",
+  "image": "https://gokberkkatirci.github.io/assets/images/can-isospi-adapters.png",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "programmingLanguage": "C++"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link" aria-current="true">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../../index.html#hardware" class="post__back">← Hardware</a>
+        <h1 class="post__title">CAN and isoSPI adapters</h1>
+        <p class="post__lede">Two USB adapters for battery work on the bench. One connects a single device, the other connects six at once, and both are isolated from the computer.</p>
+        <div class="actions"><a class="btn btn--primary" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+      </header>
+
+      <div class="bench">
+            <figure>
+              <img src="../../assets/images/can-isospi-adapter-teensy-t41.webp" alt="Rendered top view of the Teensy 4.1 adapter: six DSUB-9 connectors for CAN along the bottom edge and six green isoSPI terminals along the top edge" width="1500" height="871" decoding="async" />
+              <figcaption><strong>Teensy 4.1 adapter</strong>, 216 × 120 mm</figcaption>
+            </figure>
+            <figure class="bench__small">
+              <img src="../../assets/images/can-isospi-adapter-nano-v2.webp" alt="Rendered top view of the Nano R4 adapter: one CAN screw terminal on the left, two green isoSPI terminals on the right, and a blue Arduino Nano R4 in the middle" width="839" height="690" decoding="async" />
+              <figcaption><strong>Nano R4 adapter</strong>, 82 × 64 mm</figcaption>
+            </figure>
+          </div>
+
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#what-they-are-for">What they are for</a></li>
+            <li><a href="#the-two-boards">The two boards</a></li>
+            <li><a href="#talking-to-the-adapter">Talking to the adapter</a></li>
+            <li><a href="#what-to-know">What to know</a></li>
+            <li><a href="#design-files">Design files</a></li>
+          </ol>
+        </details>
+        <div class="post__content">
+<p>A battery management system usually speaks two languages. To the outside it uses <strong>CAN</strong>, the bus of vehicles and machines. Inside the pack, its cell monitors often use <strong>isoSPI</strong>, an isolated two-wire link that runs from one monitoring board to the next. These adapters connect a computer to both, so that a test script can read cell voltages and send CAN messages over one USB cable.</p>
+
+<h2 id="what-they-are-for">What they are for</h2>
+<ul>
+  <li>Read cell-monitoring boards on the bench without the complete battery management system.</li>
+  <li>Send and receive CAN messages while a test runs, with isolated ports and a termination that switches on and off.</li>
+  <li>Script both from Python or any other language that can open a serial port.</li>
+</ul>
+<p>New to the bus? Start with the article <a href="../../blog/can-networks/index.html">CAN explained: how the bus works and which variant fits where</a>.</p>
+
+<h2 id="the-two-boards">The two boards</h2>
+<p>The small one is for a single device on the bench. The large one is for test systems with several devices: port N for CAN sits directly opposite port N for isoSPI, and the same number appears on the board, in the schematic, and in the firmware.</p>
+<div class="table" tabindex="0"><table>
+<caption>Specifications of the two adapters</caption>
+<thead><tr><th scope="col">Property</th><th scope="col">Nano R4 adapter (V2)</th><th scope="col">Teensy 4.1 adapter (T41-R0D)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Controller</th><td>Arduino Nano R4, socketed</td><td>Teensy 4.1, socketed</td></tr>
+<tr><th scope="row">USB</th><td>USB-C of the Nano</td><td>USB-C on the board for power and data</td></tr>
+<tr><th scope="row">CAN ports</th><td>1, screw terminal</td><td>6, DSUB-9 with the CiA 303-1 pinout; port 3 can run CAN FD</td></tr>
+<tr><th scope="row">CAN isolation</th><td>ISO1042 with an isolated 5 V supply</td><td>ISO1042 and an isolated 5 V supply on every port</td></tr>
+<tr><th scope="row">CAN termination</th><td>120 Ω, slide switch</td><td>120 Ω, slide switch on every port</td></tr>
+<tr><th scope="row">isoSPI ports</th><td>2 (MAIN and AUX), one ADBMS6822</td><td>6, three ADBMS6822</td></tr>
+<tr><th scope="row">Board</th><td>82 × 64 mm, 4 layers</td><td>216 × 120 mm, 6 layers</td></tr>
+</tbody></table></div>
+
+<h2 id="talking-to-the-adapter">Talking to the adapter</h2>
+<p>The adapter appears as a serial port and answers to short lines of text. These commands open the CAN bus at 500 kbit/s, send one frame, and exchange twelve bytes with a cell monitor on the MAIN port:</p>
+<pre><code>CAN OPEN 500
+CAN TX S 123 AABB
+CAN RX
+ISO XFER MAIN 1000000 1 000407C2FFFFFFFFFFFFFFFF</code></pre>
+<p>The firmware only moves the bytes. Building the monitor commands and checking the checksums (PEC) is the job of the script on the computer. The repository has a user manual for each board, a guide to CAN, and a description of the protocol.</p>
+
+<h2 id="what-to-know">What to know before you build one</h2>
+<p class="notice">The insulation of these adapters is not guaranteed. Use them carefully with high-voltage systems.</p>
+<ul>
+  <li>The transformers are specified for 1,000 V DC working voltage with basic insulation. That is the rating of the part, not of the complete board.</li>
+  <li>The CAN ports are meant for low-voltage networks.</li>
+  <li>Use the files of V2 and T41-R0D only. Earlier revisions have a wiring fault at the isoSPI transformers, and the Teensy revisions R0A to R0C also connect 5 V outputs to 3.3 V inputs.</li>
+</ul>
+
+<h2 id="design-files">Design files</h2>
+<p>The repository contains the KiCad projects, the firmware, and fabrication files, together with the design decisions, the parts list, and the reports of the checks.</p>
+<p>A license for reuse has not been chosen yet. Until then, standard copyright applies: you can read and study everything, but please ask before you build on it.</p>
+<div class="actions"><a class="btn btn--primary" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter" target="_blank" rel="noopener noreferrer">Open the repository</a></div>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script type="module" src="../../js/post.js?v=20261225b"></script>
+  <script type="module" src="../../js/main.js?v=20261225b"></script>
+</body>
+</html>

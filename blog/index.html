@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-664GsIlhjCCMb+KZXDCkUdoHFSHAeGCOGH4NbJ8LfXU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Articles | Gökberk Katırcı</title>
+  <meta name="description" content="Detailed articles by Gökberk Katırcı about impedance spectroscopy, battery management, CAN and CANopen, and the electromagnetic compatibility of battery systems." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/blog/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="Articles by Gökberk Katırcı" />
+  <meta property="og:description" content="Detailed articles by Gökberk Katırcı about impedance spectroscopy, battery management, CAN and CANopen, and the electromagnetic compatibility of battery systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/blog/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/blog/chip-eis/figures/spectrum-frequency-state.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../css/home.css?v=20261225b" />
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Articles by Gökberk Katırcı",
+  "url": "https://gokberkkatirci.github.io/blog/",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Chip-level impedance spectroscopy in electric vehicles",
+      "url": "https://gokberkkatirci.github.io/blog/chip-eis/",
+      "datePublished": "2026-04-01",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Circuit, DRT, or physics? Choosing a model for impedance data",
+      "url": "https://gokberkkatirci.github.io/blog/eis-data-analysis-methods/",
+      "datePublished": "2026-05-01",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "A reproducible impedance workflow, step by step",
+      "url": "https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "What higher harmonics add to impedance spectroscopy",
+      "url": "https://gokberkkatirci.github.io/blog/nonlinear-harmonic-eis/",
+      "datePublished": "2026-05-01",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How a BMS estimates state of charge and state of health",
+      "url": "https://gokberkkatirci.github.io/blog/bms-soc-soh-estimation/",
+      "datePublished": "2026-05-01",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Battery chemistries compared, from zinc–carbon to sodium-ion",
+      "url": "https://gokberkkatirci.github.io/blog/battery-chemistries/",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "CAN explained: how the bus works and which variant fits where",
+      "url": "https://gokberkkatirci.github.io/blog/can-networks/",
+      "datePublished": "2026-05-19",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "CANopen: from bits and bytes to a working network",
+      "url": "https://gokberkkatirci.github.io/blog/canopen/",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "EMC for battery systems: how interference works and which standards apply",
+      "url": "https://gokberkkatirci.github.io/blog/bms-emc-basics/",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How to validate the EMC of a battery management system",
+      "url": "https://gokberkkatirci.github.io/blog/bms-emc-validation/",
+      "datePublished": "2026-06-04",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "What belongs in a BMS EMC test report",
+      "url": "https://gokberkkatirci.github.io/blog/bms-emc-report/",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../index.html#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="../index.html#projects" class="nav__link">Software</a></li>
+        <li><a href="../index.html#blog" class="nav__link" aria-current="true">Articles</a></li>
+        <li><a href="../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap page-head">
+      <h1>Articles</h1>
+      <p class="lede">Detailed guides from battery chemistry to the CAN bus. Each one starts with a short summary, so you can decide in a minute whether to read on.</p>
+    </div>
+    <section class="section" id="impedance-spectroscopy">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>Impedance spectroscopy</h2>
+          <p class="lede">Reading a cell by the way it answers a small alternating current.</p>
+        </div>
+        <div class="rows">
+            <article class="row">
+              <div class="plate"><img src="chip-eis/figures/frequency-coverage-and-timing.png" alt="Left: frequency ranges that are publicly documented for each device, sorted by type of evidence. Right: phase error against frequency for several timing skews, with markers where the error reaches one degree." width="1881" height="1425" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="chip-eis/index.html">Chip-level impedance spectroscopy in electric vehicles</a></h3>
+                <p>What the new battery monitors with impedance measurement can do, how good the public evidence is, and what limits them in a vehicle.</p>
+                <span class="row__meta">Updated <time datetime="2026-12-25">25 December 2026</time>, 64 min read</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate"><img src="eis-data-analysis-methods/figures/drt-smoothing.png" alt="Three relaxation-time distributions of the same spectrum: too little smoothing with false peaks, a suitable amount with two peaks, and too much with one merged peak. The fourth panel is the L-curve." width="1881" height="1236" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="eis-data-analysis-methods/index.html">Circuit, DRT, or physics? Choosing a model for impedance data</a></h3>
+                <p>Equivalent circuits, relaxation-time distributions, and physics-based models: what each one assumes, and how to pick the right one.</p>
+                <span class="row__meta">Updated <time datetime="2026-12-25">25 December 2026</time>, 50 min read</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate"><img src="eis-workflow-tutorial/figures/temperature-series.png" alt="Spectra of a cell from 0 to 50 °C, the fitted resistance of the slower arc with wide error bars, an Arrhenius plot with two straight lines, and the activation energy between neighboring temperatures, which is not constant." width="1881" height="1317" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="eis-workflow-tutorial/index.html">A reproducible impedance workflow, step by step</a></h3>
+                <p>Six steps from a raw file to a conclusion that survives a change of settings, with one synthetic and one real battery example.</p>
+                <span class="row__meta">Published <time datetime="2026-12-25">25 December 2026</time>, 17 min read</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate"><img src="nonlinear-harmonic-eis/figures/harmonic-nyquist.png" alt="Three Nyquist plots for different transfer coefficients. The fundamental is the same semicircle for all; the second harmonic changes sign with the asymmetry; the third is equal for 0.3 and 0.7." width="1881" height="726" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="nonlinear-harmonic-eis/index.html">What higher harmonics add to impedance spectroscopy</a></h3>
+                <p>Where higher harmonics come from, how to measure and plot them, and what they reveal about batteries, fuel cells, and corrosion.</p>
+                <span class="row__meta">Updated <time datetime="2026-12-25">25 December 2026</time>, 30 min read</span>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="batteries">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>Batteries</h2>
+          <p class="lede">What is inside a cell, and how a management system keeps track of it.</p>
+        </div>
+        <div class="rows">
+            <article class="row">
+              <div class="plate"><img src="bms-soc-soh-estimation/figures/ocv-curves.png" alt="Left: open-circuit voltage against state of charge; the LFP curve is almost flat between 20 and 80 percent. Right: the state-of-charge error caused by 5 millivolt is by far largest for LFP." width="1881" height="795" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="bms-soc-soh-estimation/index.html">How a BMS estimates state of charge and state of health</a></h3>
+                <p>BMS hardware, Coulomb counting, Kalman filters, machine learning, and impedance: how the methods work and how they compare.</p>
+                <span class="row__meta">Updated <time datetime="2026-12-25">25 December 2026</time>, 61 min read</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate"><img src="battery-chemistries/figures/discharge-curves.png" alt="Schematic discharge curves in two panels, for cells of 3 to 4 volt and of 1.2 to 2 volt. LFP, lithium-thionyl chloride, and nickel-metal hydride are flat; NMC, alkaline, and lead-acid slope down." width="1881" height="765" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="battery-chemistries/index.html">Battery chemistries compared, from zinc–carbon to sodium-ion</a></h3>
+                <p>Reactions, voltages, and discharge curves of primary, rechargeable, lithium-ion, and sodium-ion cells.</p>
+                <span class="row__meta">Published <time datetime="2026-12-25">25 December 2026</time>, 15 min read</span>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="can-and-canopen">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>CAN and CANopen</h2>
+          <p class="lede">How controllers in vehicles, machines, and battery packs talk to each other.</p>
+        </div>
+        <div class="rows">
+            <article class="row">
+              <div class="plate"><img src="can-networks/figures/arbitration.png" alt="Bit levels of two nodes and the bus during arbitration. At bit 6, node B sends a recessive bit but reads a dominant one, and stops." width="1881" height="765" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="can-networks/index.html">CAN explained: how the bus works and which variant fits where</a></h3>
+                <p>From bits on the wire to CAN FD, CAN XL, and the protocols on top, with one table that compares the whole family.</p>
+                <span class="row__meta">Updated <time datetime="2026-12-25">25 December 2026</time>, 34 min read</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate"><img src="canopen/figures/payload-and-files.png" alt="Top: the eight bytes of the example PDO with voltage, current, temperature, and state of charge. Bottom: what EDS, DCF, and .sym files are for." width="1881" height="885" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="canopen/index.html">CANopen: from bits and bytes to a working network</a></h3>
+                <p>Object dictionary, PDOs, SDOs, and network management, explained with a battery example down to the single byte.</p>
+                <span class="row__meta">Published <time datetime="2026-12-25">25 December 2026</time>, 19 min read</span>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="emc">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>EMC</h2>
+          <p class="lede">Keeping a battery system working next to fast-switching power electronics.</p>
+        </div>
+        <div class="rows">
+            <article class="row">
+              <div class="plate"><img src="bms-emc-basics/figures/fast-edges.png" alt="Left: spectrum envelopes of a 400 volt square wave for three rise times; faster edges keep more energy at high frequencies. Right: displacement current through a stray capacitance against voltage slope." width="1881" height="825" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="bms-emc-basics/index.html">EMC for battery systems: how interference works and which standards apply</a></h3>
+                <p>Source, path, and victim, five coupling mechanisms, and a map of the standards for vehicles, machines, and stationary storage.</p>
+                <span class="row__meta">Published <time datetime="2026-12-25">25 December 2026</time>, 35 min read</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate"><img src="bms-emc-validation/figures/acceptance-logic.png" alt="Decision tree with the acceptance questions in order: is the battery safe, is the requirement met, and is the deviation acceptable. The results are pass, conditional pass, and fail." width="1881" height="825" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="bms-emc-validation/index.html">How to validate the EMC of a battery management system</a></h3>
+                <p>An eight-phase process, the functions to monitor, and the main tests from conducted emissions to surge and magnetic fields.</p>
+                <span class="row__meta">Updated <time datetime="2026-12-25">25 December 2026</time>, 62 min read</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate"><img src="bms-emc-validation/figures/validation-workflow.png" alt="Flow chart of a validation process in eight phases" width="1881" height="816" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="bms-emc-report/index.html">What belongs in a BMS EMC test report</a></h3>
+                <p>Traceability, configuration, monitored signals, failures, and retests: the evidence behind a pass.</p>
+                <span class="row__meta">Published <time datetime="2026-12-25">25 December 2026</time>, 18 min read</span>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../blog/index.html">All articles</a>
+      <a href="../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/main.js?v=20261225b"></script>
+</body>
+</html>

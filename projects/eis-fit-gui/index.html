@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-G+gAjxdaR1Tk+/MY5abO082+LkSZg9wvemqeHS9ZhTo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>EIS Fit GUI | Gökberk Katırcı</title>
+  <meta name="description" content="Desktop app in Python and PyQt5 for Gamry impedance files: frequency selection, consistency check, circuit fitting, relaxation-time analysis, and export." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/projects/eis-fit-gui/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="EIS Fit GUI" />
+  <meta property="og:description" content="Desktop app in Python and PyQt5 for Gamry impedance files: frequency selection, consistency check, circuit fitting, relaxation-time analysis, and export." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/projects/eis-fit-gui/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/eis-fit-gui-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "EIS Fit GUI",
+  "description": "Desktop app in Python and PyQt5 for Gamry impedance files: frequency selection, consistency check, circuit fitting, relaxation-time analysis, and export.",
+  "url": "https://gokberkkatirci.github.io/projects/eis-fit-gui/",
+  "image": "https://gokberkkatirci.github.io/assets/images/eis-fit-gui-preview.png",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "programmingLanguage": "Python",
+  "license": "https://gokberkkatirci.github.io/LICENSE",
+  "dateModified": "2026-12-25"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link" aria-current="true">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../../index.html#projects" class="post__back">← Software</a>
+        <h1 class="post__title">EIS Fit GUI</h1>
+        <p class="post__lede">A desktop app for Gamry impedance files. Choose a file, check it, fit it, and export the result without touching the command line.</p>
+        <div class="actions"><a class="btn btn--primary" href="../../Codes/eis-fit-gui-source.zip" download>Download the source (ZIP)</a><a class="btn" href="../../Codes/eis-fit-gui/run_gui.py" target="_blank" rel="noopener noreferrer">run_gui.py</a><a class="btn" href="../../Codes/eis-fit-gui/requirements.txt" target="_blank" rel="noopener noreferrer">Requirements</a></div>
+        <p class="caption-note">Source code under the <a class="link" href="../../LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</p>
+      </header>
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#source-package">Source package</a></li>
+            <li><a href="#usage">Usage</a></li>
+            <li><a href="#outputs">Outputs</a></li>
+          </ol>
+        </details>
+        <div class="post__content">
+<p class="notice">A newer version is on GitHub: <a href="https://github.com/gokberkkatirci/Gamry-EIS-Fitter" target="_blank" rel="noopener noreferrer">Gamry EIS Fitter</a> brings the desktop app and the terminal tool together in one package. This page describes the earlier release.</p>
+<p class="notice">In earlier downloads of this app, the relaxation-time analysis stopped with an error. It has worked since 25 December 2026, so please use the current ZIP file.</p>
+<p>The app puts windows and buttons around the fitting engine <code>Gamry_fit_v_1_10.py</code>. It runs on your own computer, and the data stay there.</p>
+<h2 id="overview">Overview</h2>
+<figure class="fig" id="gui-preview">
+<div class="fig__plate"><img src="../../assets/images/eis-fit-gui-preview.png" alt="EIS Fit GUI with file browser and fit settings on the left, and Nyquist fit, Bode plot, relaxation-time distribution, and log on the right" width="1600" height="980" loading="lazy" decoding="async" /></div>
+<figcaption><strong>The main window.</strong> Files and settings are on the left, the results in tabs in the middle, and messages about the fit below.</figcaption>
+</figure>
+<dl class="specs">
+<div><dt>Application</dt><dd>Desktop, PyQt5</dd></div>
+<div><dt>Input</dt><dd>Gamry <code>.DTA</code> files</dd></div>
+<div><dt>Engine</dt><dd><code>Gamry_fit_v_1_10.py</code></dd></div>
+<div><dt>Export</dt><dd>CSV, TXT, PNG</dd></div>
+</dl>
+<h2 id="workflow">Workflow</h2>
+<ul>
+<li><strong>Import.</strong> Finds the <code>.DTA</code> files in a folder and reads the <code>ZCURVE</code> table.</li>
+<li><strong>Frequency range.</strong> Look at the spectrum and choose the range before you fit.</li>
+<li><strong>Consistency.</strong> An extended Lin-KK test shows whether the data can be trusted.</li>
+<li><strong>Circuit fit.</strong> Voigt circuit with a fixed number of elements, a number chosen by BIC or best R², or peaks you select.</li>
+<li><strong>Relaxation times.</strong> DRT with Tikhonov regularization, with the settings in the window.</li>
+</ul>
+<h2 id="source-package">Source package</h2>
+<p>Keep the folders as they are: the app looks for the engine one level above <code>eis_gui</code>.</p>
+<pre><code>eis-fit-gui/
+├── run_gui.py
+├── requirements.txt
+├── Gamry_fit_v_1_10.py
+└── eis_gui/
+    ├── main.py
+    ├── main_window.py
+    ├── engine_bridge.py
+    ├── plotting/
+    ├── widgets/
+    └── workers/</code></pre>
+<h2 id="usage">Usage</h2>
+<p>Unpack the ZIP file, open a terminal in the folder, and install the requirements, preferably in a virtual environment:</p>
+<pre><code>python3 -m pip install -r requirements.txt
+python3 run_gui.py</code></pre>
+<p>If a package is missing, the app tells you. It does not change your Python environment.</p>
+<h2 id="outputs">Outputs</h2>
+<p>Results go into the folder <code>EIS_Fit_Results</code> unless you choose another one.</p>
+<div class="table" tabindex="0"><table>
+<caption>Where to find each function</caption>
+<thead><tr><th scope="col">Function</th><th scope="col">Place in the app</th></tr></thead>
+<tbody>
+<tr><th scope="row">Import</th><td>File browser</td></tr>
+<tr><th scope="row">Frequency range</th><td>Frequency Selection tab</td></tr>
+<tr><th scope="row">Consistency test</th><td>Runs in the background and reports its status</td></tr>
+<tr><th scope="row">Circuit fit</th><td>ECM settings and ECM Fit Results tab</td></tr>
+<tr><th scope="row">Model selection</th><td>Fixed number, BIC scan, best R², or peaks you select</td></tr>
+<tr><th scope="row">Relaxation times</th><td>DRT settings, DRT Results tab, and peak selection</td></tr>
+<tr><th scope="row">Export</th><td>CSV, TXT, PNG, and a log of all fits</td></tr>
+</tbody></table></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script type="module" src="../../js/post.js?v=20261225b"></script>
+  <script type="module" src="../../js/main.js?v=20261225b"></script>
+</body>
+</html>

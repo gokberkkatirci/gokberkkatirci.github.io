@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-H9PKIUX8dwArKXSZOq9eJrBicljcw9zuvSlgOfP81ro='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>A reproducible impedance workflow, step by step | Gökberk Katırcı</title>
+  <meta name="description" content="A reproducible workflow for impedance data in six steps: clean records, consistency test, distribution of relaxation times, circuit fits, uncertainty and temperature series, with a synthetic and a real battery example." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="A reproducible impedance workflow, step by step" />
+  <meta property="og:description" content="A reproducible workflow for impedance data in six steps: clean records, consistency test, distribution of relaxation times, circuit fits, uncertainty and temperature series, with a synthetic and a real battery example." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/figures/workflow-steps.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=0.17.0" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A reproducible impedance workflow, step by step",
+  "description": "A reproducible workflow for impedance data in six steps: clean records, consistency test, distribution of relaxation times, circuit fits, uncertainty and temperature series, with a synthetic and a real battery example.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "image": "https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/figures/workflow-steps.png",
+  "mainEntityOfPage": "https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link" aria-current="true">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../index.html" class="post__back">← All articles</a>
+        <h1 class="post__title">A reproducible impedance workflow, step by step</h1>
+        <p class="post__lede">Two people can analyze the same spectrum and reach different conclusions, because many small choices are never written down. Here is a workflow in six steps that makes these choices visible and tests them.</p>
+        <p class="post__meta">
+          <span>Impedance spectroscopy</span>
+          <span>Published <time datetime="2026-12-25">25 December 2026</time></span>
+          <span>17 min read</span>
+        </p>
+      </header>
+
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#step-1-bring-the-data-into-a-clear-form">Step 1: Bring the data into a clear form</a></li>
+            <li><a href="#step-2-test-the-consistency-of-the-data">Step 2: Test the consistency of the data</a></li>
+            <li><a href="#step-3-calculate-a-distribution-of-relaxation-times">Step 3: Calculate a distribution of relaxation times</a><ol><li><a href="#practice-with-a-known-answer">Practice with a known answer</a></li><li><a href="#reading-the-result">Reading the result</a></li></ol></li>
+            <li><a href="#step-4-fit-a-small-family-of-circuits">Step 4: Fit a small family of circuits</a></li>
+            <li><a href="#step-5-estimate-the-uncertainty">Step 5: Estimate the uncertainty</a></li>
+            <li><a href="#step-6-follow-a-process-with-temperature">Step 6: Follow a process with temperature</a></li>
+            <li><a href="#use-the-workflow-for-your-own-data">Use the workflow for your own data</a></li>
+            <li><a href="#takeaways">Takeaways</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+
+        <div class="post__content">
+<div class="keypoints">
+<h2>In short</h2>
+<ul>
+<li>Write down the sign convention, frequency range, weighting, and smoothing. They change the result.</li>
+<li>Practice on a synthetic spectrum with a known answer. Missing low frequencies or unsuitable smoothing create features that do not exist.</li>
+<li>More arcs always fit better. Use the residuals, an information criterion, and the uncertainty to decide when to stop.</li>
+<li>A straight Arrhenius line is not enough. In the real battery example, the fitted resistance is too uncertain to support one activation energy, and the workflow stops there on purpose.</li>
+</ul>
+</div>
+
+<p>Electrochemical impedance spectroscopy (EIS) applies a small sine-wave voltage or current to a cell and records the response at many frequencies. Fast processes respond at high frequencies and slow processes at low frequencies. The result at each frequency is the impedance \(Z\), an extension of resistance that also contains the delay between voltage and current. In a <em>Nyquist plot</em>, a resistor in parallel with a capacitor appears as an arc. The width of the arc is the resistance, and its position in frequency gives the time constant \(\tau\), which tells how fast the process is. Textbooks explain these foundations in detail.<sup class="cite"><a href="#ref-1">1</a>–<a href="#ref-3">3</a></sup></p>
+<p>This article starts where such an introduction ends. It shows how to set up an analysis, how to test it, and how to transfer it to new data. Reviews of the distribution of relaxation times (DRT) and a tutorial on the program DRTtools cover that method in more depth.<sup class="cite"><a href="#ref-4">4</a>–<a href="#ref-8">8</a></sup></p>
+<p>Why is a workflow needed? Imagine two people with the same data file. One reads the imaginary part with the wrong sign. The other deletes a few points at high frequency, gives all points the same weight, and picks the circuit that looks best. Both obtain a smooth curve and a table of numbers, but the numbers differ. Nobody made an obvious mistake; the choices were simply not recorded. A reproducible analysis writes down every choice and tests whether the conclusion depends on it.</p>
+<p><a href="#figure-1">Figure 1</a> shows the steps. Three ideas guide them. First, never change the original data; work on a copy with clear units and signs. Second, check first and interpret later. Third, carry the uncertainty along to the final result.</p>
+<figure class="fig" id="figure-1">
+  <div class="plate"><a href="figures/workflow-steps.png" title="Open the figure at full size"><img src="figures/workflow-steps.png" alt="Flow chart of the workflow from reading the data to the temperature series. Each step writes results and warnings to a file. A dashed arrow leads back when a result is not stable." width="1881" height="927" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 1.</strong> Steps of the workflow. Each step writes its results and warnings to a file. The dashed arrow shows the way back when a result is not stable. Stopping early is a valid result.</figcaption>
+</figure>
+<p>The examples come from two Python scripts, one for a single spectrum and one for a temperature series. The same rules work in any language. All settings live in a configuration file, so a run can be repeated exactly. Each run writes a <em>manifest</em>, a record file with the settings, software versions, random seed, and a checksum (a fingerprint) of the input data.</p>
+<p>The workflow is allowed to stop. Data with errors go back to the measurement. An unstable DRT supports only a statement about a broad time range. A circuit with a poor fit is rejected. A process that cannot be followed with temperature does not get an activation energy. Stopping is better than a complete-looking table that the data do not support.</p>
+
+<h2 id="step-1-bring-the-data-into-a-clear-form">Step 1: Bring the data into a clear form</h2>
+<p>The scripts expect a table with three columns: <code>frequency_hz</code>, <code>z_real_ohm</code>, and <code>z_imag_ohm</code>. The last two are the real and imaginary parts of the impedance,</p>
+<div class="eq">$$Z(\omega)=Z'(\omega)+jZ''(\omega), \qquad \omega=2\pi f,$$</div>
+<p>where \(f\) is the frequency and \(j=\sqrt{-1}\). The sign is a frequent source of errors. For a capacitor, \(Z''\) is <em>negative</em>, and it must be stored that way. Many plots show \(-Z''\) so that arcs point upward, and some instruments also save \(-Z''\). In that case, the sign is changed once while reading the file, and the change is recorded.</p>
+<p>A small piece of code, an <em>adapter</em>, translates each file format into this table. Useful adapters are one for a standard CSV file and one for the text files of the instrument, such as Gamry files. A laboratory with a new instrument needs only a new adapter; the rest of the analysis stays the same. The scripts keep all values in ohms. They do not divide by an area or mass, because the correct area depends on the question. The outer area of an electrode, for example, is not the area of its pores.</p>
+<p>Next, the script looks for missing values, frequencies that are zero or negative, repeated frequencies, and an unusual order. Repeated points are marked but not averaged. Points outside the chosen frequency range are marked as “not used” and stay in the file. The reason for leaving them out should be written down.</p>
+<p>All settings are stored in one file: input, sign, frequency range, weighting, number of arcs, DRT grid, smoothing values, limits, random seed, and number of bootstrap repeats. The script stops at once if the settings contradict each other, for example if the lower frequency limit is above the upper one. It warns about conditions that are possible but suspicious, such as a parameter that ends at its limit. Circuits that failed to converge remain in the output tables but are not ranked.</p>
+<p>Some information cannot be recovered from the spectrum and must be noted during the measurement: the instrument, size of the signal, temperature, state of charge, rest time, cell geometry, and calibration. A record that openly says “unknown” is better than one filled with guesses.</p>
+<p>Before any fit, look at the data. Do repeated spectra agree? Did the cell change during the measurement? Does the impedance stay the same when the signal is made smaller? If the voltage and current waves are available, plots of one against the other (Lissajous plots) can reveal a nonlinear or drifting response.<sup class="cite"><a href="#ref-9">9</a></sup> A good fit cannot replace these tests.</p>
+
+<h2 id="step-2-test-the-consistency-of-the-data">Step 2: Test the consistency of the data</h2>
+<p>If a system is linear, stable, and responds only to the applied signal, the real and imaginary parts of its impedance are linked by the <em>Kramers–Kronig (KK) relations</em>. One part can be calculated from the other. If the two measured parts do not fit together, something is wrong with the data. In practice, one fits a flexible model that always obeys the relations and looks at the misfit.<sup class="cite"><a href="#ref-10">10</a>–<a href="#ref-13">13</a></sup></p>
+<p>The scripts use the linear KK test (Lin-KK) of the Python package <code>impedance.py</code>, version 1.7.1.<sup class="cite"><a href="#ref-14">14</a>, <a href="#ref-15">15</a></sup> It fits a chain of resistor–capacitor pairs and reports their number, a value µ that warns of too many pairs, and the misfit at every frequency. The script does not turn this into “pass” or “fail.” Four questions help to judge the result:</p>
+<ol>
+  <li>Is the misfit about as small as the difference between repeated measurements?</li>
+  <li>Does it scatter randomly, or does it form a wave or a drift?</li>
+  <li>Does the result change much if a few more or fewer pairs are used?</li>
+  <li>Do the suspicious points belong to a change of the current range, a cable effect, or the slow end of the measurement, where the cell may have changed?</li>
+</ol>
+<p>A passed test is a good sign but not a proof. In simulations, some strongly nonlinear systems obeyed the KK relations,<sup class="cite"><a href="#ref-16">16</a></sup> and spectra measured with many frequencies at once passed although the system was nonlinear and changing.<sup class="cite"><a href="#ref-17">17</a></sup> Linearity must therefore be tested directly by changing the size of the signal.</p>
+<p>Suspicious points should not be deleted only because they look wrong. A loop at high frequency can come from a cable or from the cell. A misfit at low frequency can mean that the cell drifted. Repeating the measurement with a changed setup gives a better answer than choosing a limit after seeing the result. If a part of the spectrum is left out, run the test once with and once without it, and keep both results.</p>
+
+<h2 id="step-3-calculate-a-distribution-of-relaxation-times">Step 3: Calculate a distribution of relaxation times</h2>
+<p>A DRT describes the spectrum as the sum of many simple arcs with different time constants:</p>
+<div class="eq">$$Z(\omega)=R_{\infty}+j\omega L+
+ \int_{-\infty}^{\infty}
+ \frac{\gamma(\ln\tau)}{1+j\omega\tau}\,d\ln\tau.$$</div>
+<p>Here \(R_\infty\) is the resistance at very high frequency, \(L\) is the inductance of cables and cell, and \(\gamma\) shows how strongly the system responds at each time constant \(\tau\). A peak marks an important time scale, and the area under the curve is the total resistance of all arcs, the <em>polarization resistance</em>. A DRT does not need a circuit, but it is not free of assumptions: it assumes simple arcs of positive strength.</p>
+<p>Calculating \(\gamma\) from noisy data is difficult, because very different curves can give almost the same impedance. The usual solution is to prefer a smooth curve (Tikhonov regularization). The script builds the curve from bell-shaped functions with coefficients \(\mathbf x\) and solves</p>
+<div class="eq">$$\widehat{\mathbf x}_{\lambda}=
+ \arg\min_{\mathbf x\geq0}
+ \left\|\mathbf W(\mathbf A\mathbf x-\mathbf z)\right\|_2^2+
+ \lambda\left\|\mathbf D_2\mathbf x\right\|_2^2.$$</div>
+<p>The first term is the misfit to the data \(\mathbf z\), weighted by \(\mathbf W\); the matrix \(\mathbf A\) turns the coefficients into an impedance. The second term measures how strongly the curve bends. The number \(\lambda\) sets the amount of smoothing, like the noise filter of a camera: too little leaves grain, and too much blurs the picture.</p>
+<p>To choose \(\lambda\), the script calculates the DRT for many values and plots the roughness of each curve against its misfit. This plot is called the <em>L-curve</em>. The script takes the point of strongest bending as a compromise, saves the full L-curve and the neighboring solutions, and warns if the corner is unclear or lies at the end of the tested range. Other rules exist. Cross-validation and Bayesian methods can perform better, depending on the data.<sup class="cite"><a href="#ref-18">18</a>–<a href="#ref-21">21</a></sup></p>
+
+<h3 id="practice-with-a-known-answer">Practice with a known answer</h3>
+<p>The best way to learn what the settings do is to use data for which the answer is known. I calculated a spectrum with two arcs,</p>
+<div class="eq">$$Z_{\mathrm{syn}}(\omega)=j\omega L+R_s+
+ \sum_{m=1}^{2}\frac{R_m}{1+(j\omega\tau_m)^{\alpha_m}},$$</div>
+<p>at 61 frequencies from 10 kHz to 10 mHz and added 0.15% random noise. The fast arc has \(R_1=21\,\text{m}\Omega \) and \(\tau_1=2.5\,\text{ms}\). The slow arc has \(R_2=47\,\text{m}\Omega \) and \(\tau_2=0.28\,\text{s}\). The exponents \(\alpha_m\) (0.92 and 0.84) make the arcs slightly flat, as in real cells. <a href="#figure-2">Figure 2</a> changes one setting at a time.</p>
+<figure class="fig" id="figure-2">
+  <div class="plate"><a href="figures/what-the-settings-do.png" title="Open the figure at full size"><img src="figures/what-the-settings-do.png" alt="Six panels for a synthetic spectrum with two arcs: the spectrum with missing low frequencies, their effect on the DRT, three smoothing levels, the L-curve, the misfit for two weighting rules, and the information criterion for one to four arcs." width="1881" height="1223" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 2.</strong> What the settings do, tested with a synthetic spectrum of two arcs. (A) The spectrum. Open circles are the points that are missing when the measurement stops at 1 Hz. (B) Effect of missing low frequencies on the DRT; gray is the exact answer. (C) Effect of the smoothing parameter \(\lambda\). (D) L-curve with the chosen \(\lambda\). (E) Misfit of the two-arc circuit with two weighting rules; here they give nearly the same result. (F) Number of arcs, compared with the Bayesian information criterion (BIC). Lower is better; the first bar is cut because its value, 851, is far above the others.</figcaption>
+</figure>
+<p><em>Smoothing</em> (panel C). With \(\lambda=10^{-6}\), the DRT shows six clear peaks although only two are real. With \(\lambda=10^{4}\), only one broad hump remains. The value chosen by the L-curve, \(2.2\times10^{-2}\), gives two main peaks at 2.7 ms and 0.29 s, two very small extra ones, and a total resistance of 68.0 m Ω; the true value is 68 m Ω. The peaks are lower and wider than the exact ones, but their positions and areas are right.</p>
+<p><em>Frequency range</em> (panel B). Removing all points below 0.1 Hz changes little, because the slow arc is still almost complete. Removing all points below 1 Hz cuts this arc just before its top. The slow peak then moves to 0.45 s and piles up at the edge of the time range, and the total resistance falls to 63.5 m Ω. The script warns that the curve reaches the edge. Such a peak should not be interpreted.</p>
+<p>These results hold for this spectrum and this noise. They are not general limits of the DRT. Before measuring a new system, repeat the exercise with time constants, noise, and frequencies that match your experiment, and with several random seeds. Make the two arcs more similar or the noise larger until the result fails. This shows what your experiment can and cannot resolve.</p>
+
+<h3 id="reading-the-result">Reading the result</h3>
+<p>Always calculate the impedance back from the DRT and plot the misfit. A nice curve with a wavy misfit is not acceptable. Peaks that vanish with a slightly different \(\lambda\) or frequency range, and peaks at the edge, should be called unresolved. A stable peak tells that the cell responds on this time scale. It does not tell which electrode or reaction is responsible. That needs an experiment that changes one thing at a time, such as temperature, state of charge, gas composition, or electrode thickness.</p>
+<p>Always report the time grid, the width of the functions, the tested and chosen values of \(\lambda\), the weighting, and the treatment of \(R_\infty\) and \(L\).</p>
+
+<h2 id="step-4-fit-a-small-family-of-circuits">Step 4: Fit a small family of circuits</h2>
+<p>The DRT shows the time scales. A circuit turns them into a few numbers. The script does not search through all possible circuits. It compares four simple ones: a resistor and an optional inductor in series with one, two, three, or four arcs. Each arc is a ZARC element,</p>
+<div class="eq">$$Z_m(\omega)=\frac{R_m}{1+(j\omega\tau_m)^{\alpha_m}},
+ \qquad 0&lt;\alpha_m\leq1,$$</div>
+<p>where \(R_m\) is the width of the arc, \(\tau_m\) its time constant, and \(\alpha_m\) its shape; \(\alpha_m=1\) gives a perfect half circle. These circuits describe a spectrum. They do not claim that one arc is one chemical process. If the question concerns diffusion, porous electrodes, or adsorption, a circuit or model made for that purpose should be used instead.</p>
+<p>The fit makes the weighted residuals small. Residuals are the differences between the measured values \(\mathbf Z\) and the calculated values \(\widehat{\mathbf Z}\), with real and imaginary parts in one list:</p>
+<div class="eq">$$\mathbf r(\boldsymbol\theta)=
+ \begin{bmatrix}
+ \operatorname{Re}(\mathbf Z-\widehat{\mathbf Z})\\
+ \operatorname{Im}(\mathbf Z-\widehat{\mathbf Z})
+ \end{bmatrix},
+ \qquad
+ \Phi=\|\mathbf W\mathbf r\|_2^2.$$</div>
+<p>The weights \(\mathbf W\) decide how much each point counts. With equal weights, large impedances dominate. With relative (modulus) weights, each residual is divided by \(|Z|\). If the noise is known from repeated measurements, it should be used instead. In this example, the choice hardly matters: \(R_2\) is 47.0 m Ω with either rule (<a href="#figure-2">Figure 2</a>E). The impedance varies only by a factor of about seven here. In a spectrum that covers several powers of ten, the choice can be decisive.</p>
+<p>The search starts from several points, because a single start may end in a solution that is only locally the best. Each arc has its own range (<em>window</em>) of time constants, so that two arcs cannot swap places. Without other instructions, the script divides the measured time range into equal parts on a logarithmic scale. Better windows can be entered by hand after looking at the DRT.</p>
+<p>More arcs always give a closer fit. The Bayesian information criterion (BIC)<sup class="cite"><a href="#ref-22">22</a></sup> therefore adds a price for each parameter,</p>
+<div class="eq">$$\mathrm{BIC}=2N_f\ln\!\left(\frac{\mathrm{RSS}}{2N_f}\right)
+ +k\ln(2N_f),$$</div>
+<p>where RSS is the sum of the squared weighted residuals, \(N_f\) the number of frequencies, and \(k\) the number of parameters. The lowest value wins. The comparison is fair only if all circuits use the same points and weights, and it assumes independent, normally distributed errors. In this example, two arcs win; one, three, and four arcs are higher by 851, 13, and 26 (<a href="#figure-2">Figure 2</a>F). The common \(R^2\) value should not be used for this choice, because it ignores the number of parameters.</p>
+<p><em>Look at the warnings before the ranking.</em> The shortened spectrum shows why. With only the points above 1 Hz, the default windows move, and the window of the first arc no longer contains its true time constant. The two-arc circuit then cannot fit well, and the BIC prefers three arcs, which is wrong. The script reports that a parameter reached its limit. With windows of 0.01 ms to 20 ms and 20 ms to 20 s, two arcs win again. The resistance of the slow arc is then 46.3 m Ω, but its 95% interval has grown from about ±0.2 to \(\pm2\,\text{m}\Omega \). This is the honest price of the missing data.</p>
+<p>A circuit should be accepted only if its residuals look random, no parameter sits at a limit, different starting points give the same result, and small changes of the frequency range do not change the conclusion. If no circuit passes, report this instead of the least bad one. Arcs should be named “fast” or “slow” until an independent experiment supports a chemical name.</p>
+<p><a href="#table-1">Table 1</a> collects the settings that should be checked and reported.</p>
+<div class="table" id="table-1" tabindex="0"><table><caption><span>Table 1.</span> Checklist: what to test and what to report.</caption><thead><tr><th scope="col">Step</th><th scope="col">Test or inspect</th><th scope="col">Report</th></tr></thead><tbody>
+<tr><th scope="row">Data</th><td>Sign, units, repeated points, frequency range</td><td>Clean table, measurement conditions, checksum, excluded points</td></tr>
+<tr><th scope="row">Consistency test</th><td>Number of pairs, µ, frequency range</td><td>Calculated spectrum and misfit of both parts</td></tr>
+<tr><th scope="row">DRT</th><td>Time grid, function width, smoothing</td><td>L-curve, chosen and neighboring \(\lambda\), total resistance</td></tr>
+<tr><th scope="row">Circuit</th><td>Number of arcs, limits, starts, weights, windows</td><td>All circuits including failed ones, residuals, warnings, intervals</td></tr>
+<tr><th scope="row">Temperature</th><td>Same circuit throughout, windows, valid range</td><td>Excluded points and reasons, weighted and unweighted result</td></tr>
+</tbody></table></div>
+
+<h2 id="step-5-estimate-the-uncertainty">Step 5: Estimate the uncertainty</h2>
+<p>A fitting program usually prints an error for each parameter. This error answers a narrow question: how precise is the value <em>if the circuit is right</em>? It does not include the possibility that another circuit, another frequency range, or another smoothing would change the result.</p>
+<p>The script adds a second estimate, the <em>bootstrap</em>. Residuals are drawn at random from the fit and added back to the fitted curve, which gives a new artificial spectrum. This spectrum is fitted again. After many repeats, the spread of the results shows the uncertainty. This is allowed only if the residuals are independent of each other. If they form waves, a different method is needed, such as drawing whole blocks of neighboring residuals or using repeated measurements.</p>
+<p>Two parameters can also compensate for each other. If only half of an arc was measured, a larger resistance and a longer time constant give nearly the same curve. The script warns if the correlation between two parameters reaches 0.98. If such a parameter is important for the conclusion, a <em>profile</em> should be calculated: fix the parameter at several values, fit all others again, and see how fast the misfit grows.<sup class="cite"><a href="#ref-23">23</a></sup></p>
+<p>The effect of the settings must be tested separately. Change the frequency range, the weights, and the smoothing one by one, and report whether the conclusion changes. A small error bar is of little value if a different but equally reasonable setting gives another answer.</p>
+
+<h2 id="step-6-follow-a-process-with-temperature">Step 6: Follow a process with temperature</h2>
+<p>The last example uses real data. The public data set of Sailer and co-workers (DOI <a href="https://doi.org/10.17632/zdpxdkx6rn.1" target="_blank" rel="noopener noreferrer">10.17632/zdpxdkx6rn.1</a>, license CC BY 4.0) contains spectra of commercial batteries.<sup class="cite"><a href="#ref-24">24</a>, <a href="#ref-25">25</a></sup> The example uses Cell E, a cylindrical Molicel INR18650-M35A cell with a graphite–silicon negative and an NMC positive electrode. It was measured at 50% state of charge from 0 to 50 °C in steps of 5 °C. The aim is to test the workflow and not to explain this battery completely.</p>
+<p>First, a DRT at one temperature suggests the windows for the time constants. The user enters them in the settings file. Then <em>the same</em> circuit and weights are used at every temperature. If the number of arcs could change from one temperature to the next, “arc 2” would not mean the same thing throughout. The script marks a temperature if two arcs come too close to each other or if a parameter reaches its limit. Marked points stay visible in the plot but are not used in the next step.</p>
+<p>Many processes become faster with temperature according to the Arrhenius law. For a resistance \(R_p\) that falls as the process becomes faster, this gives a straight line,</p>
+<div class="eq">$$\ln\!\left(\frac{R_p}{R_{\mathrm{ref}}}\right)
+ = a+\frac{E_{a,\mathrm{app}}}{R_gT},
+ \qquad R_{\mathrm{ref}}=1\,\Omega ,$$</div>
+<p>where \(R_g\) is the gas constant and \(T\) the temperature in kelvin. The slope gives the apparent activation energy \(E_{a,\mathrm{app}}\), which describes how strongly the resistance depends on temperature. If \(R_p\) is a charge-transfer resistance, theory adds a factor of \(T\). Plotting \(\ln(R_p/T)\) takes this into account and raises the result by about 2.5 kJ·mol^{-1}. The script needs at least five valid temperatures. It fits the line twice, once with weights from the uncertainties and once without.</p>
+<figure class="fig" id="figure-3">
+  <div class="plate"><a href="figures/temperature-series.png" title="Open the figure at full size"><img src="figures/temperature-series.png" alt="Spectra of a cell from 0 to 50 °C, the fitted resistance of the slower arc with wide error bars, an Arrhenius plot with two straight lines, and the activation energy between neighboring temperatures, which is not constant." width="1881" height="1317" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 3.</strong> Temperature series of the public Cell E data. (A) Spectra from 0 to 50 °C. (B) Resistance \(R_2\) of the slower arc with 95% intervals. Arrows mean that the interval is wider than the plot. Crosses mark temperatures that were excluded by a warning; their height has no meaning. (C) Arrhenius plot with a weighted and an unweighted straight line. (D) Activation energy calculated from each pair of neighboring temperatures. For a single activated process, the points would lie on a horizontal line.</figcaption>
+</figure>
+<p><a href="#figure-3">Figure 3</a> shows the result for the slower arc. At first sight it looks good. Seven temperatures from 0 to 30 °C pass the automatic checks, and the resistance falls smoothly from 38 to 0.1 m Ω. A closer look gives three reasons to stop:</p>
+<ol>
+  <li><em>The values are too uncertain.</em> At 15 °C, the resistance is 5.7 m Ω with a standard error of 11 m Ω. At higher temperatures the error is larger still. The automatic warnings test only limits and the distance between arcs, so they did not catch this.</li>
+  <li><em>The result depends on the weights.</em> The weighted line gives 73 kJ·mol^{-1} (95% bootstrap interval 70–127), and the unweighted line gives 128 kJ·mol^{-1} (91–178). The weighted line depends almost entirely on the point at 0 °C.</li>
+  <li><em>The points do not follow one line.</em> The slope between neighboring temperatures rises from 70 to almost 300 kJ·mol^{-1} (panel D).</li>
+</ol>
+<p>The data therefore support the statement “this resistance falls strongly with temperature.” They do not support one activation energy, and no such number should be reported. A better experiment would measure the slow arc with less overlap, for example with a reference electrode, or would repeat the spectra to reduce the noise. This is what a useful stop looks like: it says what is known, what is not, and what to do next.</p>
+<p>The script saves the fitted values, intervals, excluded points with reasons, both regressions, the figures, and the manifest. A changed setting creates a new run and does not overwrite the old one.</p>
+
+<h2 id="use-the-workflow-for-your-own-data">Use the workflow for your own data</h2>
+<p>This order works well. First, run the synthetic example and check that your computer gives the stored results. Second, write an adapter for your files and check signs and units with a simple test circuit made of real resistors and a capacitor. Third, analyze one typical spectrum and adjust the settings. Fourth, freeze the settings and analyze the whole series. Adjusting the settings separately for each spectrum would hide the differences you are looking for.</p>
+<p>The synthetic generator also helps to plan experiments. Enter the time constants and the noise that you expect. If the workflow cannot separate the two processes in the simulation, it will not do so in the laboratory either. A wider frequency range, better repeatability, or a different cell design then helps more than additional points.</p>
+<p>Each step answers only one question. The KK test shows whether the data are consistent. A DRT shows time scales. A circuit gives a compact description. An Arrhenius plot shows how a fitted value changes with temperature. None of them alone identifies a chemical mechanism.</p>
+<p>If the question concerns internal concentrations, material properties, or predictions, a physics-based model is needed. Such models calculate the impedance from transport and reaction laws. They also have more parameters, and impedance alone often cannot determine all of them.<sup class="cite"><a href="#ref-26">26</a>–<a href="#ref-28">28</a></sup> The same is true for fuel cells, corrosion, and electrocatalysis, where gas transport, changing surfaces, or adsorbed molecules require their own models. What carries over from one field to the next is not the circuit but the habit of recording and testing each choice.</p>
+
+<h2 id="takeaways">Takeaways</h2>
+<p>A fitted number is only as good as the record behind it. The workflow described here keeps the data, the settings, the warnings, and the uncertainty together, and it tests whether the conclusion survives a change of settings. The synthetic example showed that missing low frequencies, unsuitable smoothing, or a badly placed limit can each create features that do not exist. The battery example showed that a smooth trend and a straight line can still be too weak for a physical number.</p>
+<p>The workflow does not name chemical processes automatically. It shows how far the data reach and where a new experiment is needed. That makes impedance analysis easier to learn, easier to check, and easier to repeat.</p>
+
+<h2 id="sources">Sources</h2>
+<details class="sources">
+  <summary>Show the 28 sources</summary>
+  <ol>
+              <li id="ref-1">M. E. Orazem and B. Tribollet, <em>Electrochemical Impedance Spectroscopy</em>, John Wiley &amp; Sons, 2nd ed., 2017. <a href="https://doi.org/10.1002/9781119363682" target="_blank" rel="noopener noreferrer">doi:10.1002/9781119363682</a></li>
+              <li id="ref-2">A. Lasia, <em>Electrochemical Impedance Spectroscopy and its Applications</em>, Springer, 2014. <a href="https://doi.org/10.1007/978-1-4614-8933-7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-1-4614-8933-7</a></li>
+              <li id="ref-3">E. Barsoukov and J. R. Macdonald (eds.), <em>Impedance Spectroscopy: Theory, Experiment, and Applications</em>, Wiley, 3 ed., 2018. <a href="https://doi.org/10.1002/9781119381860" target="_blank" rel="noopener noreferrer">doi:10.1002/9781119381860</a></li>
+              <li id="ref-4">F. Ciucci, “Modeling electrochemical impedance spectroscopy,” <em>Current Opinion in Electrochemistry</em> 13, 132–139, 2019. <a href="https://doi.org/10.1016/j.coelec.2018.12.003" target="_blank" rel="noopener noreferrer">doi:10.1016/j.coelec.2018.12.003</a></li>
+              <li id="ref-5">A. Maradesa et al., “Advancing Electrochemical Impedance Analysis through Innovations in the Distribution of Relaxation Times Method,” <em>Joule</em> 8(7), 1958–1981, 2024. <a href="https://doi.org/10.1016/j.joule.2024.05.008" target="_blank" rel="noopener noreferrer">doi:10.1016/j.joule.2024.05.008</a></li>
+              <li id="ref-6">C. Plank et al., “A Review on the Distribution of Relaxation Times Analysis: A Powerful Tool for Process Identification of Electrochemical Systems,” <em>Journal of Power Sources</em> 594, 233845, 2024. <a href="https://doi.org/10.1016/j.jpowsour.2023.233845" target="_blank" rel="noopener noreferrer">doi:10.1016/j.jpowsour.2023.233845</a></li>
+              <li id="ref-7">Z. Wang et al., “DRTtools: Freely Accessible Distribution of Relaxation Times Analysis for Electrochemical Impedance Spectroscopy,” <em>ACS Electrochemistry</em> 1(12), 2680–2689, 2025. <a href="https://doi.org/10.1021/acselectrochem.5c00334" target="_blank" rel="noopener noreferrer">doi:10.1021/acselectrochem.5c00334</a></li>
+              <li id="ref-8">M. E. Orazem and Ülgüt, Burak, “The Utility and Limitations of Distribution of Relaxation Times (DRT) Methods for Impedance Analysis,” <em>Journal of the Electrochemical Society</em> 172(7), 073505, 2025. <a href="https://doi.org/10.1149/1945-7111/adecc8" target="_blank" rel="noopener noreferrer">doi:10.1149/1945-7111/adecc8</a></li>
+              <li id="ref-9">M. A. Zabara, J. M. Goh, V. M. Gaudio, L. Zou, M. E. Orazem and Ülgüt, Burak, “Utility of Lissajous Plots for Electrochemical Impedance Spectroscopy Measurements: Detection of Non-Linearity and Non-Stationarity,” <em>Journal of the Electrochemical Society</em> 171(1), 010507, 2024. <a href="https://doi.org/10.1149/1945-7111/ad19eb" target="_blank" rel="noopener noreferrer">doi:10.1149/1945-7111/ad19eb</a></li>
+              <li id="ref-10">P. Agarwal, M. E. Orazem and L. H. Garcia-Rubio, “Application of Measurement Models to Impedance Spectroscopy: III. Evaluation of Consistency with the Kramers–Kronig Relations,” <em>Journal of the Electrochemical Society</em> 142(12), 4159–4168, 1995. <a href="https://doi.org/10.1149/1.2048479" target="_blank" rel="noopener noreferrer">doi:10.1149/1.2048479</a></li>
+              <li id="ref-11">B. A. Boukamp, “A Linear Kronig–Kramers Transform Test for Immittance Data Validation,” <em>Journal of the Electrochemical Society</em> 142(6), 1885–1894, 1995. <a href="https://doi.org/10.1149/1.2044210" target="_blank" rel="noopener noreferrer">doi:10.1149/1.2044210</a></li>
+              <li id="ref-12">M. Schönleber, D. Klotz and E. Ivers-Tiffée, “A Method for Improving the Robustness of linear Kramers–Kronig Validity Tests,” <em>Electrochimica Acta</em> 131, 20–27, 2014. <a href="https://doi.org/10.1016/j.electacta.2014.01.034" target="_blank" rel="noopener noreferrer">doi:10.1016/j.electacta.2014.01.034</a></li>
+              <li id="ref-13">M. E. Orazem, “Measurement Model for Analysis of Electrochemical Impedance Data,” <em>Journal of Solid State Electrochemistry</em> 28(3–4), 1273–1289, 2024. <a href="https://doi.org/10.1007/s10008-023-05755-9" target="_blank" rel="noopener noreferrer">doi:10.1007/s10008-023-05755-9</a></li>
+              <li id="ref-14">M. D. Murbach, B. Gerwe, N. Dawson-Elli and L.-k. Tsui, “impedance.py: A Python package for electrochemical impedance analysis,” <em>Journal of Open Source Software</em> 5(52), 2349, 2020. <a href="https://doi.org/10.21105/joss.02349" target="_blank" rel="noopener noreferrer">doi:10.21105/joss.02349</a></li>
+              <li id="ref-15">impedance.py Developers, “impedance.py Documentation and Release 1.7.1,” 2026. <a href="https://impedancepy.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">impedancepy.readthedocs.io/en/latest/</a></li>
+              <li id="ref-16">B. Hirschorn and M. E. Orazem, “On the Sensitivity of the Kramers–Kronig Relations to Nonlinear Effects in Impedance Measurements,” <em>Journal of the Electrochemical Society</em> 156(10), C345, 2009. <a href="https://doi.org/10.1149/1.3190160" target="_blank" rel="noopener noreferrer">doi:10.1149/1.3190160</a></li>
+              <li id="ref-17">C. You, M. A. Zabara, M. E. Orazem and Ülgüt, Burak, “Application of the Kramers–Kronig Relations to Multi-Sine Electrochemical Impedance Measurements,” <em>Journal of the Electrochemical Society</em> 167(2), 020515, 2020. <a href="https://doi.org/10.1149/1945-7111/ab6824" target="_blank" rel="noopener noreferrer">doi:10.1149/1945-7111/ab6824</a></li>
+              <li id="ref-18">M. Saccoccio, T. H. Wan, C. Chen and F. Ciucci, “Optimal Regularization in Distribution of Relaxation Times applied to Electrochemical Impedance Spectroscopy: Ridge and Lasso Regression Methods—A Theoretical and Experimental Study,” <em>Electrochimica Acta</em> 147, 470–482, 2014. <a href="https://doi.org/10.1016/j.electacta.2014.09.058" target="_blank" rel="noopener noreferrer">doi:10.1016/j.electacta.2014.09.058</a></li>
+              <li id="ref-19">F. Ciucci and C. Chen, “Analysis of Electrochemical Impedance Spectroscopy Data Using the Distribution of Relaxation Times: A Bayesian and Hierarchical Bayesian Approach,” <em>Electrochimica Acta</em> 167, 439–454, 2015. <a href="https://doi.org/10.1016/j.electacta.2015.03.123" target="_blank" rel="noopener noreferrer">doi:10.1016/j.electacta.2015.03.123</a></li>
+              <li id="ref-20">M. B. Effat and F. Ciucci, “Bayesian and Hierarchical Bayesian Based Regularization for Deconvolving the Distribution of Relaxation Times from Electrochemical Impedance Spectroscopy Data,” <em>Electrochimica Acta</em> 247, 1117–1129, 2017. <a href="https://doi.org/10.1016/j.electacta.2017.07.050" target="_blank" rel="noopener noreferrer">doi:10.1016/j.electacta.2017.07.050</a></li>
+              <li id="ref-21">A. Maradesa, B. Py, T. H. Wan, M. B. Effat and F. Ciucci, “Selecting the Regularization Parameter in the Distribution of Relaxation Times,” <em>Journal of the Electrochemical Society</em> 170(3), 030502, 2023. <a href="https://doi.org/10.1149/1945-7111/acbca4" target="_blank" rel="noopener noreferrer">doi:10.1149/1945-7111/acbca4</a></li>
+              <li id="ref-22">G. Schwarz, “Estimating the Dimension of a Model,” <em>The Annals of Statistics</em> 6(2), 461–464, 1978. <a href="https://doi.org/10.1214/aos/1176344136" target="_blank" rel="noopener noreferrer">doi:10.1214/aos/1176344136</a></li>
+              <li id="ref-23">A. Raue et al., “Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood,” <em>Bioinformatics</em> 25(15), 1923–1929, 2009. <a href="https://doi.org/10.1093/bioinformatics/btp358" target="_blank" rel="noopener noreferrer">doi:10.1093/bioinformatics/btp358</a></li>
+              <li id="ref-24">N. Sailer, C. Steffan and J. P. Schmidt, “Dataset: Practical Considerations and Limitations of Online EIS-Based Battery Internal Temperature Estimation in Traction Applications,” Mendeley Data, 2025. <a href="https://doi.org/10.17632/zdpxdkx6rn.1" target="_blank" rel="noopener noreferrer">doi:10.17632/zdpxdkx6rn.1</a></li>
+              <li id="ref-25">N. Sailer, C. Steffan and J. P. Schmidt, “Practical Considerations and Limitations of Online EIS-Based Battery Internal Temperature Estimation in Traction Applications,” <em>Journal of Power Sources</em> 667, 239111, 2026. <a href="https://doi.org/10.1016/j.jpowsour.2025.239111" target="_blank" rel="noopener noreferrer">doi:10.1016/j.jpowsour.2025.239111</a></li>
+              <li id="ref-26">M. Doyle, J. P. Meyers and J. Newman, “Computer Simulations of the Impedance Response of Lithium Rechargeable Batteries,” <em>Journal of the Electrochemical Society</em> 147(1), 99–110, 2000. <a href="https://doi.org/10.1149/1.1393162" target="_blank" rel="noopener noreferrer">doi:10.1149/1.1393162</a></li>
+              <li id="ref-27">A. M. Bizeray, J.-H. Kim, S. R. Duncan and D. A. Howey, “Identifiability and Parameter Estimation of the Single Particle Lithium-Ion Battery Model,” <em>IEEE Transactions on Control Systems Technology</em> 27(5), 1862–1877, 2019. <a href="https://doi.org/10.1109/TCST.2018.2838097" target="_blank" rel="noopener noreferrer">doi:10.1109/TCST.2018.2838097</a></li>
+              <li id="ref-28">N. Hallemans et al., “Physics-Based Battery Model Parametrisation from Impedance Data,” <em>Journal of the Electrochemical Society</em> 172(6), 060507, 2025. <a href="https://doi.org/10.1149/1945-7111/add41b" target="_blank" rel="noopener noreferrer">doi:10.1149/1945-7111/add41b</a></li>
+  </ol>
+</details>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="More articles">
+        <a href="../eis-data-analysis-methods/index.html"><span>Previous</span>Circuit, DRT, or physics? Choosing a model for impedance data</a>
+        <a href="../nonlinear-harmonic-eis/index.html"><span>Next</span>What higher harmonics add to impedance spectroscopy</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script defer src="../../assets/vendor/katex/katex.min.js?v=0.17.0"></script>
+  <script defer src="../../assets/vendor/katex/contrib/auto-render.min.js?v=0.17.0"></script>
+  <script defer src="../../js/math.js?v=20261225b"></script>
+  <script type="module" src="../../js/post.js?v=20261225b"></script>
+  <script type="module" src="../../js/main.js?v=20261225b"></script>
+</body>
+</html>

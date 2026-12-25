@@ -1,0 +1,163 @@
+/* Tokens, reset and page layout. The colours follow the house style of the figures:
+   blue for data, orange for the point of interest, green for slow processes. */
+@view-transition { navigation: auto; }
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f2f5f8, #0a111a);
+  --surface: light-dark(#ffffff, #111b27);
+  --surface-2: light-dark(#e6ebf1, #182534);
+  --bench: light-dark(#d9e1ea, #060b12);
+  --ink: light-dark(#0e1824, #eaf0f6);
+  --ink-2: light-dark(#3f4d60, #b0bdcb);
+  --ink-3: light-dark(#576579, #8b9aac);
+  --line: light-dark(#d0d9e3, #22303f);
+  --line-strong: light-dark(#a9b7c7, #3a4c60);
+
+  --blue: light-dark(#0f4a96, #7fb8ff);
+  --blue-hover: light-dark(#0a3670, #a9d0ff);
+  --blue-wash: light-dark(#dfebfa, #13273d);
+  --orange: light-dark(#b8430a, #ff9a66);
+  --green: light-dark(#007a62, #43d3b1);
+  --on-blue: light-dark(#ffffff, #0a111a);
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.15rem, 1.1rem + 0.25vw, 1.3125rem);
+  --step-2: clamp(1.3rem, 1.2rem + 0.5vw, 1.625rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
+  --step-4: clamp(2.6rem, 1.7rem + 3.7vw, 5rem);
+
+  --gap: clamp(1rem, 0.7rem + 1.2vw, 2rem);
+  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --nav: 4rem;
+  --round: 0.5rem;
+  --round-lg: 1rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  font-optical-sizing: auto;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, picture, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+summary { cursor: pointer; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+
+h2 {
+  font-size: var(--step-3);
+  font-weight: 620;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+}
+
+h3 {
+  font-size: var(--step-1);
+  font-weight: 620;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+
+::selection { background: var(--blue); color: var(--on-blue); }
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+}
+
+.section { padding-block: var(--section); }
+.section + .section { border-top: 1px solid var(--line); }
+
+.lede {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* Heading on the left, content on the right */
+.split { display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem); }
+
+@media (min-width: 64rem) {
+  .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .split__head { position: sticky; top: calc(var(--nav) + 2rem); align-self: start; }
+}
+
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: var(--round);
+  background: var(--blue);
+  color: var(--on-blue);
+  font-weight: 600;
+}
+.skip-link:focus { top: 0.75rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-header, .site-footer, .toc, .post-nav, .progress { display: none !important; }
+  body { background: #fff; color: #000; }
+}

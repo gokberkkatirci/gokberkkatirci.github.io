@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-7cR5zxfSToF0Fp4xzyHXu0Ew+2Ya5LsEdxEmNHSlgzQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Multisine EIS dashboard | Gökberk Katırcı</title>
+  <meta name="description" content="Interactive Python dashboard for multisine impedance spectroscopy: excitation signal, measurement time, and the simulated response of an equivalent circuit." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/projects/multisine-eis/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="Multisine EIS dashboard" />
+  <meta property="og:description" content="Interactive Python dashboard for multisine impedance spectroscopy: excitation signal, measurement time, and the simulated response of an equivalent circuit." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/projects/multisine-eis/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/multisine-eis-dashboard.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=0.17.0" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Multisine EIS dashboard",
+  "description": "Interactive Python dashboard for multisine impedance spectroscopy: excitation signal, measurement time, and the simulated response of an equivalent circuit.",
+  "url": "https://gokberkkatirci.github.io/projects/multisine-eis/",
+  "image": "https://gokberkkatirci.github.io/assets/images/multisine-eis-dashboard.png",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "programmingLanguage": "Python",
+  "license": "https://gokberkkatirci.github.io/LICENSE",
+  "dateModified": "2026-12-25"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link" aria-current="true">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../../index.html#projects" class="post__back">← Software</a>
+        <h1 class="post__title">Multisine EIS dashboard</h1>
+        <p class="post__lede">Measure all frequencies at once instead of one after the other. The dashboard shows what such a signal looks like, how much time it saves, and how a cell answers.</p>
+        <div class="actions"><a class="btn btn--primary" href="../../Codes/Multisine_EIS_excitation_code_v2.py" download>Download the script</a><a class="btn" href="../../Codes/Multisine_EIS_excitation_code_v2.py" target="_blank" rel="noopener noreferrer">Read the source</a></div>
+        <p class="caption-note">Source code under the <a class="link" href="../../LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</p>
+      </header>
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#implementation">How it works</a></li>
+            <li><a href="#usage">Usage</a></li>
+            <li><a href="#technical-notes">Limits and defaults</a></li>
+          </ol>
+        </details>
+        <div class="post__content">
+<p>A classic impedance measurement steps through the frequencies one by one, and the slow ones take most of the time. A multisine signal plays them together. This script builds such a signal, calculates the response of a cell model, and compares the measurement time with a stepped sweep.</p>
+<h2 id="overview">Overview</h2>
+<p>All frequencies run at the same time. The dashboard follows when each of them has completed the requested number of cycles and fills in the impedance plots as the simulated measurement goes on.</p>
+<figure class="fig" id="dashboard-preview">
+<div class="fig__plate"><img src="../../assets/images/multisine-eis-dashboard.png" alt="Dashboard with settings on the left, multisine current and progress in the middle, and Nyquist and Bode plots on the right" width="3184" height="1304" loading="lazy" decoding="async" /></div>
+<figcaption><strong>The dashboard.</strong> Settings for the sweep and the cell model, the current signal, the progress of the measurement, and the Nyquist and Bode plots.</figcaption>
+</figure>
+<dl class="specs">
+<div><dt>Source</dt><dd>One Python script</dd></div>
+<div><dt>Needs</dt><dd>NumPy, Matplotlib</dd></div>
+<div><dt>Frequencies</dt><dd>10 mHz to 100 kHz by default</dd></div>
+<div><dt>Cell model</dt><dd>R<sub>s</sub>, L, R<sub>ct</sub>, CPE, Warburg</dd></div>
+</dl>
+<h2 id="implementation">How it works</h2>
+<p>The code has three parts:</p>
+<ul>
+<li><strong><code>SweepConfig</code></strong> holds the frequency range, points per decade, cycles per point, current amplitude, and display settings.</li>
+<li><strong><code>ECMParameters</code></strong> holds the values of the cell model: inductance, ohmic and charge-transfer resistance, constant-phase element, and Warburg coefficient.</li>
+<li><strong><code>MultisineEISDashboard</code></strong> draws the window, checks your entries, generates the signal, and updates the plots.</li>
+</ul>
+<p>The response of the cell model is:</p>
+<div class="eq">$$Z(\omega) = R_s + j\omega L + \left((R_{ct} + Z_W) \parallel Z_{CPE}\right)$$</div>
+<p>When many sines add up, their peaks can pile up into one large spike. The script therefore shifts the sines against each other (Schroeder phases) and scales the sum, so that the current stays close to the amplitude you set.</p>
+<h2 id="usage">Usage</h2>
+<pre><code>python3 -m pip install numpy matplotlib
+python3 "Codes/Multisine_EIS_excitation_code_v2.py"</code></pre>
+<p>Change the values on the left and press <strong>Re-run simulation</strong>. The status line shows the length of the multisine record and the estimated duration of a stepped sweep.</p>
+<h2 id="technical-notes">Limits and defaults</h2>
+<p>This is a simulation, not a driver for an instrument. A real measurement also needs the output, sampling, synchronization, and calibration of the hardware.</p>
+<div class="table" tabindex="0"><table>
+<caption>Default values</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frequency range</th><td>0.01 Hz to 100,000 Hz</td></tr>
+<tr><th scope="row">Resolution</th><td>20 points per decade</td></tr>
+<tr><th scope="row">Cycles per point</th><td>5</td></tr>
+<tr><th scope="row">Current amplitude</th><td>1 A</td></tr>
+<tr><th scope="row">R<sub>s</sub> / R<sub>ct</sub></th><td>0.11 Ω / 0.5 Ω</td></tr>
+<tr><th scope="row">CPE Q / α</th><td>0.01 / 0.8</td></tr>
+<tr><th scope="row">Warburg σ / L</th><td>0.02 / 1e-7 H</td></tr>
+</tbody></table></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script defer src="../../assets/vendor/katex/katex.min.js?v=0.17.0"></script>
+  <script defer src="../../assets/vendor/katex/contrib/auto-render.min.js?v=0.17.0"></script>
+  <script defer src="../../js/math.js?v=20261225b"></script>
+  <script type="module" src="../../js/post.js?v=20261225b"></script>
+  <script type="module" src="../../js/main.js?v=20261225b"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+# Local/system files
+.DS_Store
+.claude/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+
+# Build and generated output
+build/
+dist/
+*.egg-info/
+EIS_Fit_Results/
+Converted_for_DRTtools/
+
+# Private documents, manuscript sources, and datasets
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.tex
+*.bib
+*.bbl
+*.aux
+*.synctex*
+*.dta
+*.DTA
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.db
+*.sqlite
+*.sqlite3
+*.ods
+*.ppt
+*.pptx
+*.eml
+*.msg
+
+# CAN databases and bus recordings
+*.dbc
+*.arxml
+*.asc
+*.blf
+*.mf4
+
+*.log
+*.out
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+id_rsa*
+id_ed25519*
+
+# Local editor backups
+*.bak
+*.swp
+*~
+
+# Original local profile assets (the optimized public image lives in assets/images)
+GK_profile_photo.png
+assets/images/profile.jpg
+
+# Private CV/resume exports
+*CV*.pdf
+*cv*.pdf
+*Resume*.pdf
+*resume*.pdf
+*Lebenslauf*.pdf
+*lebenslauf*.pdf

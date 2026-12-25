@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-9lGDpHbf6wfzmE2hxhJ8rfJXtawlvC4szxhgJsITggg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Battery chemistries compared, from zinc–carbon to sodium-ion | Gökberk Katırcı</title>
+  <meta name="description" content="Primary and rechargeable battery chemistries compared: reactions, voltage, specific energy, cycle life and discharge curves for zinc-carbon, alkaline, lithium, lead-acid, NiMH, lithium-ion and sodium-ion cells." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/blog/battery-chemistries/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="Battery chemistries compared, from zinc–carbon to sodium-ion" />
+  <meta property="og:description" content="Primary and rechargeable battery chemistries compared: reactions, voltage, specific energy, cycle life and discharge curves for zinc-carbon, alkaline, lithium, lead-acid, NiMH, lithium-ion and sodium-ion cells." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/blog/battery-chemistries/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/blog/battery-chemistries/figures/classification.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=0.17.0" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Battery chemistries compared, from zinc–carbon to sodium-ion",
+  "description": "Primary and rechargeable battery chemistries compared: reactions, voltage, specific energy, cycle life and discharge curves for zinc-carbon, alkaline, lithium, lead-acid, NiMH, lithium-ion and sodium-ion cells.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "image": "https://gokberkkatirci.github.io/blog/battery-chemistries/figures/classification.png",
+  "mainEntityOfPage": "https://gokberkkatirci.github.io/blog/battery-chemistries/"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link" aria-current="true">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../index.html" class="post__back">← All articles</a>
+        <h1 class="post__title">Battery chemistries compared, from zinc–carbon to sodium-ion</h1>
+        <p class="post__lede">Reactions, voltages, energy densities, and discharge curves of the common primary and rechargeable batteries, and why the shape of a voltage curve decides how well the charge level can be estimated.</p>
+        <p class="post__meta">
+          <span>Batteries</span>
+          <span>Published <time datetime="2026-12-25">25 December 2026</time></span>
+          <span>15 min read</span>
+        </p>
+      </header>
+
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#two-families-of-batteries">Two families of batteries</a></li>
+            <li><a href="#primary-batteries">Primary batteries</a></li>
+            <li><a href="#rechargeable-batteries">Rechargeable batteries</a></li>
+            <li><a href="#lithium-ion-chemistries-in-detail">Lithium-ion chemistries in detail</a></li>
+            <li><a href="#sodium-ion-batteries">Sodium-ion batteries</a></li>
+            <li><a href="#discharge-curves-and-why-they-matter">Discharge curves and why they matter</a></li>
+            <li><a href="#takeaways">Takeaways</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+
+        <div class="post__content">
+<div class="keypoints">
+<h2>In short</h2>
+<ul>
+<li>Primary cells are used once; secondary cells rely on reactions that can be reversed hundreds to thousands of times.</li>
+<li>“Lithium-ion” is a family. LCO, NMC, NCA, LFP, LMO, and LTO cells trade energy, power, life, cost, and safety against each other.</li>
+<li>Flat voltage curves (LFP, NiMH, Li–SOCl<sub>2</sub>) make it hard to read the state of charge from the voltage. Sloping curves (NMC, alkaline, lead–acid) make it easier.</li>
+</ul>
+</div>
+
+<p>A battery management system can only estimate what the chemistry reveals. Before any algorithm comes the cell: its electrode reactions, its voltage window, and the shape of its discharge curve. This article collects these basics for the common battery types. How the estimation itself works is the subject of <a href="../bms-soc-soh-estimation/">How a BMS estimates state of charge and state of health</a>.</p>
+
+<h2 id="two-families-of-batteries">Two families of batteries</h2>
+<p>Electrochemical cells can be broadly classified into two families based on the reversibility of their electrode reactions (<a href="#figure-1">Figure 1</a>). <em>Primary</em> (non-rechargeable) batteries are designed for single use: once the active materials have been consumed by the discharge reaction, the cell cannot be restored to its original state by the application of an external current. <em>Secondary</em> (rechargeable) batteries, by contrast, employ electrode reactions that are sufficiently reversible to permit repeated charge–discharge cycling over hundreds to thousands of cycles<sup class="cite"><a href="#ref-1">1</a></sup>. Although the majority of BMS research targets secondary batteries, particularly lithium-ion chemistries for EV and grid storage applications, primary batteries also merit consideration in the context of state estimation. Long-life primary cells such as lithium–thionyl chloride (Li–SOCl<sub>2</sub>) are deployed in remote sensors, metering infrastructure, and medical devices with service lives of 10–20 years, during which the remaining capacity must be estimated to plan maintenance and replacement<sup class="cite"><a href="#ref-1">1</a></sup>. Understanding the electrochemical characteristics and discharge behavior of both families is therefore essential for the design of appropriate BMS algorithms.</p>
+<figure class="fig" id="figure-1">
+  <div class="plate"><a href="figures/classification.png" title="Open the figure at full size"><img src="figures/classification.png" alt="Tree of battery types. Primary: zinc-carbon, alkaline, lithium, silver oxide, zinc-air. Secondary: lead-acid, nickel-cadmium, nickel-metal hydride, lithium-ion, sodium-ion." width="1881" height="786" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 1.</strong> Classification of battery systems into primary (non-rechargeable) and secondary (rechargeable) families, with the main chemistries of each branch.</figcaption>
+</figure>
+
+<h2 id="primary-batteries">Primary batteries</h2>
+<p>Six primary chemistries are widely used. The emphasis here is on their governing electrochemical reactions, nominal voltages, gravimetric energy densities, and discharge curve shapes. A summary of key specifications is provided in <a href="#table-1">Table 1</a>; the electrochemical reactions given below follow the conventions of Linden’s Handbook<sup class="cite"><a href="#ref-1">1</a></sup> and Huggins<sup class="cite"><a href="#ref-2">2</a></sup>.</p>
+<h3>Zinc–Carbon (Leclanché cell)</h3>
+<p>The zinc–carbon cell is the oldest and most economical primary battery. It employs a zinc anode, a manganese dioxide cathode, and an ammonium chloride (or zinc chloride) paste electrolyte. The half-cell reactions are:</p>
+<div class="eq">$$\begin{aligned}
+\text{Anode:} \quad &amp; \text{Zn} \rightarrow \text{Zn}^{2+} + 2e^{-} \\
+\text{Cathode:} \quad &amp; 2\text{MnO}_2 + 2\text{NH}_4^{+} + 2e^{-} \rightarrow 2\text{MnOOH} + 2\text{NH}_3
+\end{aligned}$$</div>
+<p>The nominal cell voltage is 1.5 V and the gravimetric energy density is in the range of 55–75 Wh/kg. The discharge profile is characteristically sloping, with the terminal voltage declining steadily throughout discharge. This gradual voltage decay can, in principle, be exploited for approximate SoC estimation by voltage measurement, although the relationship is sensitive to load current and temperature.</p>
+<h3>Alkaline (Zn–MnO<sub>2</sub> in KOH)</h3>
+<p>The alkaline cell uses the same active materials as the zinc–carbon cell but replaces the acidic electrolyte with a concentrated potassium hydroxide (KOH) solution, which provides substantially higher ionic conductivity and, consequently, better high-rate performance. The half-cell reactions in alkaline electrolyte are:</p>
+<div class="eq">$$\begin{aligned}
+\text{Anode:} \quad &amp; \text{Zn} + 2\text{OH}^{-} \rightarrow \text{ZnO} + \text{H}_2\text{O} + 2e^{-} \\
+\text{Cathode:} \quad &amp; 2\text{MnO}_2 + \text{H}_2\text{O} + 2e^{-} \rightarrow \text{Mn}_2\text{O}_3 + 2\text{OH}^{-}
+\end{aligned}$$</div>
+<p>An important feature of this chemistry is that the hydroxide ions consumed at the anode are regenerated at the cathode, so the KOH electrolyte is not consumed in the net cell reaction. The nominal voltage is 1.5 V, with gravimetric energy densities of 80–120 Wh/kg, generally higher than that of a zinc–carbon cell of similar size. The discharge profile is gently sloping, somewhat flatter than that of the zinc–carbon cell<sup class="cite"><a href="#ref-1">1</a></sup>.</p>
+<h3>Lithium–Thionyl Chloride (Li–SOCl<sub>2</sub>)</h3>
+<p>Among primary chemistries, Li–SOCl<sub>2</sub> offers the highest practical energy density (500–650 Wh/kg) and the longest shelf life (up to 20 years in some designs). The cell employs a lithium metal anode, a liquid thionyl chloride cathode–solvent, and a porous carbon current collector. The overall cell reaction is:</p>
+<div class="eq">$$4\text{Li} + 2\text{SOCl}_2 \rightarrow 4\text{LiCl} + \text{S} + \text{SO}_2$$</div>
+<p>The nominal voltage is 3.6 V (open-circuit voltage approximately 3.67 V). The discharge profile exhibits a very flat plateau at approximately 3.3–3.5 V for the majority of the capacity, followed by a sharp drop near end-of-discharge. This flatness, while desirable from a load regulation perspective, makes voltage-based SoC estimation extremely difficult and motivates the use of Coulomb counting or impedance-based methods in long-life monitoring applications<sup class="cite"><a href="#ref-1">1</a></sup>.</p>
+<h3>Lithium–Manganese Dioxide (Li–MnO<sub>2</sub>)</h3>
+<p>The Li–MnO<sub>2</sub> cell is the most widely used consumer-grade primary lithium battery, commonly found in coin cell (CR series) and cylindrical formats. The cathode reaction proceeds via lithium intercalation into the MnO<sub>2</sub> crystal lattice:</p>
+<div class="eq">$$\begin{aligned}
+\text{Anode:} \quad &amp; \text{Li} \rightarrow \text{Li}^{+} + e^{-} \\
+\text{Cathode:} \quad &amp; \text{MnO}_2 + \text{Li}^{+} + e^{-} \rightarrow \text{LiMnO}_2
+\end{aligned}$$</div>
+<p>The nominal voltage is 3.0 V and the energy density is typically 200–330 Wh/kg. The discharge profile is gently sloping from approximately 3.0 V to 2.0 V, which provides reasonable observability for voltage-based SoC estimation<sup class="cite"><a href="#ref-1">1</a></sup>.</p>
+<h3>Silver Oxide (Zn–Ag<sub>2</sub>O)</h3>
+<p>Silver oxide cells are widely used in miniature button-cell applications (watches, hearing aids, medical devices) where a stable output voltage is critical. The cell reactions are:</p>
+<div class="eq">$$\begin{aligned}
+\text{Anode:} \quad &amp; \text{Zn} + 2\text{OH}^{-} \rightarrow \text{ZnO} + \text{H}_2\text{O} + 2e^{-} \\
+\text{Cathode:} \quad &amp; \text{Ag}_2\text{O} + \text{H}_2\text{O} + 2e^{-} \rightarrow 2\text{Ag} + 2\text{OH}^{-}
+\end{aligned}$$</div>
+<p>The nominal voltage is 1.55 V (open-circuit voltage approximately 1.6 V). The discharge profile is among the flattest of all battery chemistries: the terminal voltage remains nearly constant at 1.55 V until the cell is almost fully depleted, at which point the voltage drops abruptly. The gravimetric energy density is approximately 130 Wh/kg, but the volumetric energy density is notably high at approximately 500 Wh/L<sup class="cite"><a href="#ref-1">1</a></sup>.</p>
+<h3>Zinc–Air</h3>
+<p>Zinc–air batteries exploit atmospheric oxygen as the cathode reactant, which allows a large fraction of the cell volume and mass to be dedicated to the zinc anode, yielding very high practical energy densities exceeding 700 Wh/kg. The cell reactions are:</p>
+<div class="eq">$$\begin{aligned}
+\text{Anode:} \quad &amp; \text{Zn} + 2\text{OH}^{-} \rightarrow \text{ZnO} + \text{H}_2\text{O} + 2e^{-} \\
+\text{Cathode:} \quad &amp; \text{O}_2 + 2\text{H}_2\text{O} + 4e^{-} \rightarrow 4\text{OH}^{-} \\
+\text{Overall:} \quad &amp; 2\text{Zn} + \text{O}_2 \rightarrow 2\text{ZnO}
+\end{aligned}$$</div>
+<p>The practical operating voltage is 1.35–1.4 V. The discharge profile is very flat, with a plateau at approximately 1.2–1.3 V. A distinguishing operational characteristic is that the cell begins to discharge as soon as it is exposed to air (i.e., when the sealing tab is removed), which means the shelf life is limited once activated<sup class="cite"><a href="#ref-1">1</a></sup>.</p>
+<div class="table table--wide" id="table-1" tabindex="0"><table><caption><span>Table 1.</span> Specifications of common primary battery chemistries.</caption><thead><tr><th scope="col">Chemistry</th><th scope="col">Electrochemical couple</th><th scope="col">Nom. V</th><th scope="col">Energy density</th><th scope="col">Discharge</th><th scope="col">Typical</th></tr><tr><th scope="col"></th><th scope="col"></th><th scope="col">(V)</th><th scope="col">(Wh/kg)</th><th scope="col">profile</th><th scope="col">applications</th></tr></thead><tbody>
+<tr><th scope="row">Zinc–Carbon</th><td>Zn \(\vert\) MnO<sub>2</sub></td><td>1.5</td><td>55–75</td><td>Sloping</td><td>Low-drain devices</td></tr>
+<tr><th scope="row">Alkaline</th><td>Zn \(\vert\) MnO<sub>2</sub> (KOH)</td><td>1.5</td><td>80–120</td><td>Gently sloping</td><td>Medium-drain devices</td></tr>
+<tr><th scope="row">Li–SOCl<sub>2</sub></th><td>Li \(\vert\) SOCl<sub>2</sub></td><td>3.6</td><td>500–650</td><td>Very flat</td><td>Industrial, sensors</td></tr>
+<tr><th scope="row">Li–MnO<sub>2</sub></th><td>Li \(\vert\) MnO<sub>2</sub></td><td>3.0</td><td>200–330</td><td>Gently sloping</td><td>Coin cells, cameras</td></tr>
+<tr><th scope="row">Silver oxide</th><td>Zn \(\vert\) Ag<sub>2</sub>O</td><td>1.55</td><td>~130</td><td>Extremely flat</td><td>Watches, hearing aids</td></tr>
+<tr><th scope="row">Zinc–air</th><td>Zn \(\vert\) O<sub>2</sub></td><td>1.35–1.4</td><td>&gt;700</td><td>Very flat</td><td>Hearing aids, medical</td></tr>
+</tbody></table></div>
+
+<h2 id="rechargeable-batteries">Rechargeable batteries</h2>
+<p>Secondary batteries are the principal targets of BMS design, as they must be managed over hundreds to thousands of charge–discharge cycles to ensure longevity, safety, and performance. Three historically important rechargeable chemistries either preceded lithium-ion technology or continue to coexist with it. Lithium-ion chemistries, which dominate modern BMS applications, are treated separately under <a href="#lithium-ion-chemistries-in-detail">Lithium-ion chemistries in detail</a>. Key specifications are summarized in <a href="#table-2">Table 2</a>.</p>
+<h3>Lead–Acid</h3>
+<p>The lead–acid battery, invented by Gaston Planté in 1859, remains the most widely deployed rechargeable battery by installed capacity, owing to its low cost, mature manufacturing base, and tolerance to abuse. The cell employs a lead dioxide (PbO<sub>2</sub>) positive electrode, a metallic lead (Pb) negative electrode, and a sulfuric acid (H<sub>2</sub>SO<sub>4</sub>) electrolyte. The half-cell and overall reactions are:</p>
+<div class="eq">$$\begin{aligned}
+\text{Positive:} \quad &amp; \text{PbO}_2 + \text{HSO}_4^{-} + 3\text{H}^{+} + 2e^{-} \rightleftharpoons \text{PbSO}_4 + 2\text{H}_2\text{O} \\
+\text{Negative:} \quad &amp; \text{Pb} + \text{HSO}_4^{-} \rightleftharpoons \text{PbSO}_4 + \text{H}^{+} + 2e^{-} \\
+\text{Overall:} \quad &amp; \text{PbO}_2 + \text{Pb} + 2\text{H}_2\text{SO}_4 \rightleftharpoons 2\text{PbSO}_4 + 2\text{H}_2\text{O}
+\end{aligned}$$</div>
+<p>This is known as the “double sulfate” reaction, as lead sulfate (PbSO<sub>4</sub>) forms at both electrodes during discharge. A notable feature is that the sulfuric acid electrolyte is consumed during discharge, causing the electrolyte specific gravity to decrease; this property has historically been exploited as a direct SoC indicator (hydrometer measurement). The nominal cell voltage is 2.0 V (open-circuit voltage approximately 2.05 V), the gravimetric energy density is 30–50 Wh/kg, and the typical deep-cycle life is 200–500 cycles at 80% depth of discharge<sup class="cite"><a href="#ref-1">1</a></sup>. The discharge profile is gently sloping from approximately 2.1 V to a cutoff of 1.75 V.</p>
+<h3>Nickel–Cadmium (NiCd)</h3>
+<p>The NiCd cell uses a nickel oxyhydroxide (NiOOH) positive electrode, a cadmium (Cd) negative electrode, and a potassium hydroxide (KOH) electrolyte. The reactions are:</p>
+<div class="eq">$$\begin{aligned}
+\text{Positive:} \quad &amp; 2\text{NiOOH} + 2\text{H}_2\text{O} + 2e^{-} \rightleftharpoons 2\text{Ni(OH)}_2 + 2\text{OH}^{-} \\
+\text{Negative:} \quad &amp; \text{Cd} + 2\text{OH}^{-} \rightleftharpoons \text{Cd(OH)}_2 + 2e^{-}
+\end{aligned}$$</div>
+<p>The KOH electrolyte is not consumed in the net cell reaction, which contributes to the chemistry’s good cycle life (2000–2500 cycles) and tolerance to deep discharge. The nominal cell voltage is 1.2 V and the energy density is 50–75 Wh/kg. The discharge profile is very flat, with a nearly constant plateau at 1.2 V followed by a sharp “knee” near end-of-discharge. This flatness, while advantageous for load regulation, presents the same SoC estimation challenge as LFP lithium-ion cells. NiCd cells are known to exhibit a “memory effect,” where repeated partial discharge can temporarily reduce the accessible capacity, although this effect is often overstated in practice. The toxicity of cadmium has led to regulatory restrictions (e.g., Regulation (EU) 2023/1542, which replaced the former Battery Directive<sup class="cite"><a href="#ref-3">3</a></sup>), limiting new NiCd deployments to specialized applications such as aviation and emergency lighting<sup class="cite"><a href="#ref-1">1</a></sup>.</p>
+<h3>Nickel–Metal Hydride (NiMH)</h3>
+<p>The NiMH cell was developed as a cadmium-free alternative to NiCd, retaining the nickel oxyhydroxide positive electrode and KOH electrolyte while replacing the cadmium negative electrode with a metal hydride alloy (denoted MH, where M is typically an AB<sub>5</sub>-type or AB<sub>2</sub>-type alloy such as LaNi<sub>5</sub> or TiZr-based compositions). The reactions are:</p>
+<div class="eq">$$\begin{aligned}
+\text{Positive:} \quad &amp; \text{NiOOH} + \text{H}_2\text{O} + e^{-} \rightleftharpoons \text{Ni(OH)}_2 + \text{OH}^{-} \\
+\text{Negative:} \quad &amp; \text{MH} + \text{OH}^{-} \rightleftharpoons \text{M} + \text{H}_2\text{O} + e^{-}
+\end{aligned}$$</div>
+<p>The nominal voltage is 1.2 V, the same as NiCd, with a gravimetric energy density of 60–120 Wh/kg, generally higher than that of NiCd. Cycle life is typically 500–1000 cycles under standard conditions, though high-durability variants can exceed 2000 cycles. The discharge profile is very similar to that of NiCd, with a flat plateau at approximately 1.2 V and a sharp knee at end-of-discharge. NiMH batteries were the dominant technology in hybrid electric vehicles (e.g., Toyota Prius) before being largely supplanted by lithium-ion in plug-in and battery electric vehicles<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-4">4</a></sup>.</p>
+<div class="table table--wide" id="table-2" tabindex="0"><table><caption><span>Table 2.</span> Specifications of common secondary battery chemistries.</caption><thead><tr><th scope="col">Chemistry</th><th scope="col">Nom. V</th><th scope="col">Energy density</th><th scope="col">Cycle life</th><th scope="col">Discharge</th><th scope="col">Key advantage</th></tr><tr><th scope="col"></th><th scope="col">(V)</th><th scope="col">(Wh/kg)</th><th scope="col"></th><th scope="col">profile</th><th scope="col"></th></tr></thead><tbody>
+<tr><th scope="row">Lead–acid</th><td>2.0</td><td>30–50</td><td>200–500</td><td>Gently sloping</td><td>Low cost, mature</td></tr>
+<tr><th scope="row">NiCd</th><td>1.2</td><td>50–75</td><td>2000–2500</td><td>Flat w/ knee</td><td>High cycle life</td></tr>
+<tr><th scope="row">NiMH</th><td>1.2</td><td>60–120</td><td>500–1000</td><td>Flat w/ knee</td><td>Higher energy than NiCd</td></tr>
+</tbody></table></div>
+
+<h2 id="lithium-ion-chemistries-in-detail">Lithium-ion chemistries in detail</h2>
+<p>Lithium-ion batteries are the dominant rechargeable chemistry for applications ranging from consumer electronics to electric vehicles and grid-scale storage. The unifying operating principle is the reversible intercalation and de-intercalation of lithium ions (Li<sup>+</sup>) between a lithium-containing cathode and a carbonaceous or oxide-based anode, with a non-aqueous electrolyte (typically a lithium salt such as LiPF<sub>6</sub> dissolved in a mixture of organic carbonates) serving as the ionic conductor<sup class="cite"><a href="#ref-4">4</a>–<a href="#ref-6">6</a></sup>. The most common anode material is graphite (C<sub>6</sub>), whose intercalation reaction is:</p>
+<div class="eq">$$\text{Li}_x\text{C}_6 \rightleftharpoons x\text{Li}^{+} + xe^{-} + \text{C}_6$$</div>
+<p>where \(x\) ranges from 0 (fully de-lithiated) to approximately 1 (fully lithiated, corresponding to the stoichiometric compound LiC<sub>6</sub>). The choice of cathode material determines the cell voltage, energy density, power capability, cycle life, thermal stability, cost, and, critically for BMS design, the shape of the open-circuit voltage vs. SoC curve. The major cathode chemistries and the alternative lithium titanate (LTO) anode are described below and compared in <a href="#table-3">Table 3</a>.</p>
+<h3>Lithium Cobalt Oxide (LCO, LiCoO<sub>2</sub>)</h3>
+<p>LCO was the first commercially successful lithium-ion cathode (Sony, 1991) and retains a large market share in portable electronics. It has a layered \(\alpha\)-NaFeO<sub>2</sub>-type crystal structure. The cathode reaction is:</p>
+<div class="eq">$$\text{LiCoO}_2 \rightleftharpoons \text{Li}_{1-x}\text{CoO}_2 + x\text{Li}^{+} + xe^{-}$$</div>
+<p>In practice, only about half of the lithium can be reversibly extracted (\(x \leq 0.5\)) before the layered structure becomes unstable. The nominal cell voltage is 3.7 V (charging to 4.2 V), and the gravimetric energy density is 150–200 Wh/kg. Cycle life is typically 500–1500 cycles. The discharge profile is smoothly sloping from 4.2 V to approximately 3.0 V, which provides good voltage-to-SoC observability. The primary limitations are the high cost of cobalt and moderate thermal stability<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-6">6</a></sup>.</p>
+<h3>Lithium Iron Phosphate (LFP, LiFePO<sub>4</sub>)</h3>
+<p>LFP has an olivine crystal structure and undergoes a <em>two-phase</em> reaction during charge and discharge:</p>
+<div class="eq">$$\text{LiFePO}_4 \rightleftharpoons \text{FePO}_4 + \text{Li}^{+} + e^{-}$$</div>
+<p>The two-phase nature of this reaction produces a very flat voltage plateau at approximately 3.2–3.3 V over roughly 80% of the usable capacity. While this flatness is desirable for power delivery, it poses a well-known challenge for BMS design: the open-circuit voltage varies by only a few millivolts per percent SoC in the plateau region, rendering voltage-based SoC estimation unreliable. Model-based or impedance-based estimation methods are therefore preferred for LFP cells. The nominal cell voltage is 3.2 V and the energy density is 90–160 Wh/kg. The strong phosphate (P–O) bonds in the olivine lattice confer excellent thermal stability, making LFP one of the safest lithium-ion chemistries. Cycle life is also superior, typically 3000–5000 cycles under standard conditions<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-6">6</a></sup>.</p>
+<h3>Lithium Nickel Manganese Cobalt Oxide (NMC, Li(Ni<sub>x</sub>Mn<sub>y</sub>Co<sub>z</sub>)O<sub>2</sub>)</h3>
+<p>NMC cathodes share the layered structure of LCO but substitute a portion of the cobalt with nickel and manganese. The general cathode reaction is:</p>
+<div class="eq">$$\text{Li(Ni}_x\text{Mn}_y\text{Co}_z\text{)O}_2 \rightleftharpoons \text{Li}_{1-a}\text{(Ni}_x\text{Mn}_y\text{Co}_z\text{)O}_2 + a\text{Li}^{+} + ae^{-}$$</div>
+<p>The stoichiometric ratios \(x\):\(y\):\(z\) can be tuned to balance energy density, power, stability, and cost. Common variants include NMC111 (equal parts), NMC532, NMC622, and NMC811. Higher nickel content increases energy density (up to 220 Wh/kg for NMC811) but reduces thermal stability and cycle life. The nominal voltage is 3.6–3.7 V and typical cycle life is 1000–2000 cycles. The discharge profile is moderately sloping, which provides adequate SoC observability from voltage<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-6">6</a></sup>.</p>
+<h3>Lithium Nickel Cobalt Aluminum Oxide (NCA, LiNi<sub>0.8</sub>Co<sub>0.15</sub>Al<sub>0.05</sub>O<sub>2</sub>)</h3>
+<p>NCA also has a layered structure and achieves the highest energy density among mainstream commercial cathodes: 200–260 Wh/kg. The aluminum doping stabilizes the crystal structure and improves thermal properties relative to unsubstituted nickel-rich cathodes. The cathode reaction follows the same general form as NMC. The nominal voltage is 3.6 V and cycle life is approximately 2000 cycles, though this is sensitive to operating conditions. NCA has been used extensively in cylindrical cells for electric vehicles. The discharge profile is moderately sloping, similar to NMC<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-6">6</a></sup>.</p>
+<h3>Lithium Manganese Oxide (LMO, LiMn<sub>2</sub>O<sub>4</sub>)</h3>
+<p>LMO has a three-dimensional spinel crystal structure, which provides good Li<sup>+</sup> diffusion pathways and hence good rate capability. The cathode reaction is:</p>
+<div class="eq">$$\text{LiMn}_2\text{O}_4 \rightleftharpoons \text{Li}_{1-x}\text{Mn}_2\text{O}_4 + x\text{Li}^{+} + xe^{-}$$</div>
+<p>The nominal voltage is 3.8–3.9 V and the energy density is 100–150 Wh/kg. Cycle life is typically limited to 300–700 cycles, primarily due to manganese dissolution into the electrolyte at elevated temperatures. The discharge profile exhibits a two-step sloping characteristic with slight plateaus near 4.0 V and 3.9 V, corresponding to the two distinct lithium extraction stages in the spinel lattice<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-6">6</a></sup>.</p>
+<h3>Lithium Titanate (LTO, Li<sub>4</sub>Ti<sub>5</sub>O<sub>12</sub>) as Anode</h3>
+<p>LTO is an alternative anode material that intercalates lithium at approximately 1.55 V vs. Li/Li<sup>+</sup>, which is significantly higher than graphite (~0.1 V vs. Li/Li<sup>+</sup>). The anode reaction is:</p>
+<div class="eq">$$\text{Li}_4\text{Ti}_5\text{O}_{12} + 3\text{Li}^{+} + 3e^{-} \rightleftharpoons \text{Li}_7\text{Ti}_5\text{O}_{12}$$</div>
+<p>The higher anode potential reduces the full-cell voltage to approximately 2.2–2.4 V (when paired with a typical cathode), which lowers the cell-level energy density. However, LTO is classified as a “zero-strain” material because the lattice parameter change upon lithiation is negligible (&lt;0.1%), enabling exceptional cycle life (3000–8000+ cycles demonstrated) and very high charge/discharge rates (5C–20C). The two-phase nature of the Li<sub>4</sub>Ti<sub>5</sub>O<sub>12</sub>/Li<sub>7</sub>Ti<sub>5</sub>O<sub>12</sub> transition produces an extremely flat voltage plateau, similar in character to LFP, with the same implications for SoC estimation<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-4">4</a>, <a href="#ref-6">6</a></sup>.</p>
+<div class="table table--wide" id="table-3" tabindex="0"><table><caption><span>Table 3.</span> Comparison of lithium-ion cathode materials and the LTO anode.</caption><thead><tr><th scope="col">Material</th><th scope="col">Structure</th><th scope="col">Nom. V</th><th scope="col">Energy density</th><th scope="col">Cycle life</th><th scope="col">Thermal</th><th scope="col">Relative</th></tr><tr><th scope="col"></th><th scope="col"></th><th scope="col">(V)</th><th scope="col">(Wh/kg)</th><th scope="col"></th><th scope="col">stability</th><th scope="col">cost</th></tr></thead><tbody>
+<tr><th scope="row">LCO (LiCoO<sub>2</sub>)</th><td>Layered</td><td>3.7</td><td>150–200</td><td>500–1500</td><td>Moderate</td><td>High</td></tr>
+<tr><th scope="row">LFP (LiFePO<sub>4</sub>)</th><td>Olivine</td><td>3.2</td><td>90–160</td><td>3000–5000</td><td>Excellent</td><td>Low</td></tr>
+<tr><th scope="row">NMC</th><td>Layered</td><td>3.6–3.7</td><td>150–220</td><td>1000–2000</td><td>Good</td><td>Medium</td></tr>
+<tr><th scope="row">NCA</th><td>Layered</td><td>3.6</td><td>200–260</td><td>~2000</td><td>Moderate</td><td>High</td></tr>
+<tr><th scope="row">LMO (LiMn<sub>2</sub>O<sub>4</sub>)</th><td>Spinel</td><td>3.8–3.9</td><td>100–150</td><td>300–700</td><td>Good</td><td>Low</td></tr>
+<tr><th scope="row">LTO (Li<sub>4</sub>Ti<sub>5</sub>O<sub>12</sub>)</th><td>Spinel (anode)</td><td>2.2–2.4<sup>a</sup></td><td>60–80<sup>b</sup></td><td>3000–8000+</td><td>Excellent</td><td>High</td></tr>
+<tr><th scope="row" colspan="7"><sup>a</sup>Full cell voltage when paired with a typical cathode.</th></tr>
+<tr><th scope="row" colspan="7"><sup>b</sup>Lower cell-level energy density due to higher anode potential.</th></tr>
+</tbody></table></div>
+
+<h2 id="sodium-ion-batteries">Sodium-ion batteries</h2>
+<p>Sodium-ion (Na-ion) batteries have emerged as a potentially cost-effective complement to lithium-ion technology, particularly for stationary storage and low-cost transportation applications. The fundamental operating principle mirrors that of lithium-ion, relying on the reversible intercalation of Na<sup>+</sup> ions between cathode and anode, but the larger ionic radius of Na<sup>+</sup> (1.02 Å vs. 0.76 Å for Li<sup>+</sup>) and the lower standard reduction potential of Na<sup>+</sup>/Na (\(-2.71\,\text{V}\) vs. SHE, compared to \(-3.04\,\text{V}\) for Li<sup>+</sup>/Li) result in inherently lower cell voltages and energy densities<sup class="cite"><a href="#ref-7">7</a>, <a href="#ref-8">8</a></sup>.</p>
+<p>Three classes of cathode material have reached or are approaching commercial maturity: (i) layered transition metal oxides (e.g., Na<sub>x</sub>MnO<sub>2</sub>-based P2-type structures), which offer moderate voltage and reasonable capacity; (ii) Prussian blue analogues (e.g., Na<sub>x</sub>Fe[Fe(CN)<sub>6</sub>]), which feature very low volume change during cycling and simple synthesis; and (iii) polyanionic compounds such as Na<sub>3</sub>V<sub>2</sub>(PO<sub>4</sub>)<sub>2</sub>F<sub>3</sub>, which offer high voltage and structural stability. The most common anode material is hard carbon (disordered carbon), which intercalates Na<sup>+</sup> ions between disordered graphene layers and within micropores<sup class="cite"><a href="#ref-7">7</a></sup>.</p>
+<p>Recent academic assessments position Na-ion as especially attractive for stationary storage and cost-sensitive mobility segments because of sodium abundance, the possibility of cobalt- and nickel-lean chemistries, and potentially favorable low-temperature behavior, although cell-level energy density still generally trails leading Li-ion systems. The technology has reached series production: in February 2026, CATL and Changan presented a passenger car with sodium-ion cells, for which the manufacturer states up to 175 Wh/kg and market launch by mid-2026<sup class="cite"><a href="#ref-9">9</a></sup>. From a BMS perspective, Na-ion batteries present different OCV–SoC curves, different degradation mechanisms, and different impedance characteristics compared to Li-ion, necessitating adapted estimation algorithms<sup class="cite"><a href="#ref-7">7</a>, <a href="#ref-8">8</a></sup>.</p>
+
+<h2 id="discharge-curves-and-why-they-matter">Discharge curves and why they matter</h2>
+<p>The shape of a battery’s discharge voltage profile, namely the functional relationship between terminal voltage and the degree of discharge, has direct and significant implications for BMS algorithm design, particularly for SoC estimation. <a href="#figure-2">Figure 2</a> illustrates the characteristic profiles for several of the chemistries discussed above, from which three broad categories can be identified.</p>
+<p><em>Sloping profiles</em> are exhibited by chemistries such as NMC, NCA, LCO, alkaline (Zn–MnO<sub>2</sub>), and lead–acid. In these systems, the terminal voltage decreases monotonically and appreciably throughout discharge, providing a one-to-one (or nearly so) mapping between voltage and SoC. This property is favorable for voltage-based SoC estimation: a simple voltage measurement, combined with a pre-characterized OCV–SoC lookup table, can yield a reasonable SoC estimate, provided the cell is at or near electrochemical equilibrium.</p>
+<p><em>Flat profiles</em> are characteristic of two-phase reaction systems such as LFP, LTO, NiCd, NiMH, Li–SOCl<sub>2</sub>, silver oxide, and zinc–air. In these chemistries, the Gibbs free energy of the cell reaction is nearly constant over a wide SoC range, producing a voltage plateau. Over this plateau, voltage changes by only a few millivolts per percent SoC, rendering voltage-based estimation impractical. Model-based methods (e.g., Kalman filters applied to equivalent circuit models) or impedance-based techniques that exploit SoC-dependent changes in the charge-transfer resistance or diffusion impedance are preferred for these chemistries<sup class="cite"><a href="#ref-10">10</a></sup>.</p>
+<p><em>Multi-step or two-plateau profiles</em> occur in chemistries where the discharge proceeds through two or more distinct electrochemical stages, such as lithium–iron disulfide (Li–FeS<sub>2</sub>) and, to a lesser extent, LMO. These profiles exhibit two or more voltage plateaus connected by sloping transitions. While the transitions provide some voltage–SoC observability, the non-monotonic or piecewise nature of the curve complicates the construction of a single OCV–SoC lookup table and may require segmented models.</p>
+<p>In addition to the chemistry-specific shape, discharge profiles are affected by temperature and discharge rate (C-rate). Lower temperatures increase the internal impedance and reduce the ionic diffusivity of the electrolyte, causing the terminal voltage to drop and the usable capacity to decrease. Higher C-rates similarly depress the terminal voltage through increased ohmic and polarization losses, and can reduce the accessible capacity due to diffusion limitations. A comprehensive BMS must therefore account for these dependencies, either through parameterized models or through multi-dimensional lookup tables indexed by SoC, temperature, and current<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-10">10</a></sup>.</p>
+<figure class="fig" id="figure-2">
+  <div class="plate"><a href="figures/discharge-curves.png" title="Open the figure at full size"><img src="figures/discharge-curves.png" alt="Schematic discharge curves in two panels, for cells of 3 to 4 volt and of 1.2 to 2 volt. LFP, lithium-thionyl chloride, and nickel-metal hydride are flat; NMC, alkaline, and lead-acid slope down." width="1881" height="765" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 2.</strong> Typical discharge voltage profiles at low rate: (a) cells with 3 to 4 V and (b) cells with 1.2 to 2 V. The curves are schematic and drawn from typical literature values; they do not represent one specific product. Flat profiles (LFP, Li–SOCl\(_2\), NiMH) make voltage-based SoC estimation difficult, whereas sloping profiles (NMC, alkaline, lead–acid) allow a more direct mapping.</figcaption>
+</figure>
+
+<h2 id="takeaways">Takeaways</h2>
+<p><strong>Battery chemistry matters.</strong> The choice of estimation algorithm is not independent of the battery chemistry. Flat-OCV chemistries (LFP, NiMH, LTO) demand more sophisticated model-based or impedance-based approaches than sloping-OCV chemistries (NMC, NCA, LCO), where simpler voltage-based correction methods may suffice. Emerging chemistries such as sodium-ion and solid-state batteries will require adapted models and algorithms as they reach commercial maturity<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-10">10</a>–<a href="#ref-12">12</a></sup>.</p>
+
+<h2 id="sources">Sources</h2>
+<details class="sources">
+  <summary>Show the 12 sources</summary>
+  <ol>
+              <li id="ref-1">K. W. Beard (eds.), <em>Linden’s Handbook of Batteries</em>, McGraw-Hill Education, 5th ed., 2019.</li>
+              <li id="ref-2">R. A. Huggins, <em>Advanced Batteries: Materials Science Aspects</em>, Springer, 2009. <a href="https://doi.org/10.1007/978-0-387-76424-5" target="_blank" rel="noopener noreferrer">doi:10.1007/978-0-387-76424-5</a></li>
+              <li id="ref-3">European Parliament and Council, “Regulation (EU) 2023/1542 concerning batteries and waste batteries,” 2023. <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj" target="_blank" rel="noopener noreferrer">eur-lex.europa.eu/eli/reg/2023/1542/oj</a></li>
+              <li id="ref-4">J. B. Goodenough and K.-S. Park, “The Li-Ion Rechargeable Battery: A Perspective,” <em>Journal of the American Chemical Society</em> 135(4), 1167–1176, 2013. <a href="https://doi.org/10.1021/ja3091438" target="_blank" rel="noopener noreferrer">doi:10.1021/ja3091438</a></li>
+              <li id="ref-5">J. M. Tarascon and M. Armand, “Issues and challenges facing rechargeable lithium batteries,” <em>Nature</em> 414(6861), 359–367, 2001. <a href="https://doi.org/10.1038/35104644" target="_blank" rel="noopener noreferrer">doi:10.1038/35104644</a></li>
+              <li id="ref-6">N. Nitta, F. Wu, J. M. Lee and G. Yushin, “Li-ion battery materials: present and future,” <em>Materials Today</em> 18(5), 252–264, 2015. <a href="https://doi.org/10.1016/j.mattod.2014.10.040" target="_blank" rel="noopener noreferrer">doi:10.1016/j.mattod.2014.10.040</a></li>
+              <li id="ref-7">R. Usiskin et al., “Fundamentals, status and promise of sodium-based batteries,” <em>Nature Reviews Materials</em> 6, 1020–1035, 2021. <a href="https://doi.org/10.1038/s41578-021-00324-w" target="_blank" rel="noopener noreferrer">doi:10.1038/s41578-021-00324-w</a></li>
+              <li id="ref-8">A. Yao, S. M. Benson and W. C. Chueh, “Critically assessing sodium-ion technology roadmaps and scenarios for techno-economic competitiveness against lithium-ion batteries,” <em>Nature Energy</em> 10, 404–416, 2025. <a href="https://doi.org/10.1038/s41560-024-01701-9" target="_blank" rel="noopener noreferrer">doi:10.1038/s41560-024-01701-9</a></li>
+              <li id="ref-9">CATL, “CATL and CHANGAN launch world’s first mass-production sodium-ion passenger vehicle,” 2026. <a href="https://www.catl.com/en/news/6720.html" target="_blank" rel="noopener noreferrer">catl.com/en/news/6720.html</a></li>
+              <li id="ref-10">G. L. Plett, <em>Battery Management Systems, Volume II: Equivalent-Circuit Methods</em>, Artech House, 2015.</li>
+              <li id="ref-11">Y. Wang et al., “A comprehensive review of battery modeling and state estimation approaches for advanced battery management systems,” <em>Renewable and Sustainable Energy Reviews</em> 131, 110015, 2020. <a href="https://doi.org/10.1016/j.rser.2020.110015" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rser.2020.110015</a></li>
+              <li id="ref-12">J. Janek and W. G. Zeier, “Challenges in speeding up solid-state battery development,” <em>Nature Energy</em> 8, 230–240, 2023. <a href="https://doi.org/10.1038/s41560-023-01208-9" target="_blank" rel="noopener noreferrer">doi:10.1038/s41560-023-01208-9</a></li>
+  </ol>
+</details>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="More articles">
+        <a href="../bms-soc-soh-estimation/index.html"><span>Previous</span>How a BMS estimates state of charge and state of health</a>
+        <a href="../can-networks/index.html"><span>Next</span>CAN explained: how the bus works and which variant fits where</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script defer src="../../assets/vendor/katex/katex.min.js?v=0.17.0"></script>
+  <script defer src="../../assets/vendor/katex/contrib/auto-render.min.js?v=0.17.0"></script>
+  <script defer src="../../js/math.js?v=20261225b"></script>
+  <script type="module" src="../../js/post.js?v=20261225b"></script>
+  <script type="module" src="../../js/main.js?v=20261225b"></script>
+</body>
+</html>

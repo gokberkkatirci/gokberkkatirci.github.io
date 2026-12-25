@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Articles by Gökberk Katırcı</title>
+  <link href="https://gokberkkatirci.github.io/feed.xml" rel="self" />
+  <link href="https://gokberkkatirci.github.io/blog/" />
+  <id>https://gokberkkatirci.github.io/blog/</id>
+  <updated>2026-12-25T00:00:00+01:00</updated>
+  <author><name>Gökberk Katırcı</name><uri>https://gokberkkatirci.github.io/</uri></author>
+
+  <entry>
+    <title>A reproducible impedance workflow, step by step</title>
+    <link href="https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/" />
+    <id>https://gokberkkatirci.github.io/blog/eis-workflow-tutorial/</id>
+    <published>2026-12-25T00:00:00+01:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>Six steps from a raw file to a conclusion that survives a change of settings, with one synthetic and one real battery example.</summary>
+  </entry>
+  <entry>
+    <title>Battery chemistries compared, from zinc–carbon to sodium-ion</title>
+    <link href="https://gokberkkatirci.github.io/blog/battery-chemistries/" />
+    <id>https://gokberkkatirci.github.io/blog/battery-chemistries/</id>
+    <published>2026-12-25T00:00:00+01:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>Reactions, voltages, and discharge curves of primary, rechargeable, lithium-ion, and sodium-ion cells.</summary>
+  </entry>
+  <entry>
+    <title>CANopen: from bits and bytes to a working network</title>
+    <link href="https://gokberkkatirci.github.io/blog/canopen/" />
+    <id>https://gokberkkatirci.github.io/blog/canopen/</id>
+    <published>2026-12-25T00:00:00+01:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>Object dictionary, PDOs, SDOs, and network management, explained with a battery example down to the single byte.</summary>
+  </entry>
+  <entry>
+    <title>EMC for battery systems: how interference works and which standards apply</title>
+    <link href="https://gokberkkatirci.github.io/blog/bms-emc-basics/" />
+    <id>https://gokberkkatirci.github.io/blog/bms-emc-basics/</id>
+    <published>2026-12-25T00:00:00+01:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>Source, path, and victim, five coupling mechanisms, and a map of the standards for vehicles, machines, and stationary storage.</summary>
+  </entry>
+  <entry>
+    <title>What belongs in a BMS EMC test report</title>
+    <link href="https://gokberkkatirci.github.io/blog/bms-emc-report/" />
+    <id>https://gokberkkatirci.github.io/blog/bms-emc-report/</id>
+    <published>2026-12-25T00:00:00+01:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>Traceability, configuration, monitored signals, failures, and retests: the evidence behind a pass.</summary>
+  </entry>
+  <entry>
+    <title>How to validate the EMC of a battery management system</title>
+    <link href="https://gokberkkatirci.github.io/blog/bms-emc-validation/" />
+    <id>https://gokberkkatirci.github.io/blog/bms-emc-validation/</id>
+    <published>2026-06-04T00:00:00+02:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>An eight-phase process, the functions to monitor, and the main tests from conducted emissions to surge and magnetic fields.</summary>
+  </entry>
+  <entry>
+    <title>CAN explained: how the bus works and which variant fits where</title>
+    <link href="https://gokberkkatirci.github.io/blog/can-networks/" />
+    <id>https://gokberkkatirci.github.io/blog/can-networks/</id>
+    <published>2026-05-19T00:00:00+02:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>From bits on the wire to CAN FD, CAN XL, and the protocols on top, with one table that compares the whole family.</summary>
+  </entry>
+  <entry>
+    <title>Circuit, DRT, or physics? Choosing a model for impedance data</title>
+    <link href="https://gokberkkatirci.github.io/blog/eis-data-analysis-methods/" />
+    <id>https://gokberkkatirci.github.io/blog/eis-data-analysis-methods/</id>
+    <published>2026-05-01T00:00:00+02:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>Equivalent circuits, relaxation-time distributions, and physics-based models: what each one assumes, and how to pick the right one.</summary>
+  </entry>
+  <entry>
+    <title>What higher harmonics add to impedance spectroscopy</title>
+    <link href="https://gokberkkatirci.github.io/blog/nonlinear-harmonic-eis/" />
+    <id>https://gokberkkatirci.github.io/blog/nonlinear-harmonic-eis/</id>
+    <published>2026-05-01T00:00:00+02:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>Where higher harmonics come from, how to measure and plot them, and what they reveal about batteries, fuel cells, and corrosion.</summary>
+  </entry>
+  <entry>
+    <title>How a BMS estimates state of charge and state of health</title>
+    <link href="https://gokberkkatirci.github.io/blog/bms-soc-soh-estimation/" />
+    <id>https://gokberkkatirci.github.io/blog/bms-soc-soh-estimation/</id>
+    <published>2026-05-01T00:00:00+02:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>BMS hardware, Coulomb counting, Kalman filters, machine learning, and impedance: how the methods work and how they compare.</summary>
+  </entry>
+  <entry>
+    <title>Chip-level impedance spectroscopy in electric vehicles</title>
+    <link href="https://gokberkkatirci.github.io/blog/chip-eis/" />
+    <id>https://gokberkkatirci.github.io/blog/chip-eis/</id>
+    <published>2026-04-01T00:00:00+02:00</published><updated>2026-12-25T00:00:00+01:00</updated>
+    <summary>What the new battery monitors with impedance measurement can do, how good the public evidence is, and what limits them in a vehicle.</summary>
+  </entry>
+</feed>

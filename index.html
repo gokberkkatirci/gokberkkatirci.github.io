@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-4Rcc2CZIBfCyY+NuB4ayneCIAylzVJxXo6VpiRbV5Hs='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Gökberk Katırcı, Ph.D. | Batteries, test systems, and impedance spectroscopy</title>
+  <meta name="description" content="Gökberk Katırcı, Ph.D., Battery/Cell Integration Specialist at Conductix-Wampfler. Test systems, open-source CAN and isoSPI adapters, impedance analysis software, and articles about batteries, impedance spectroscopy, CAN, and EMC." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="Gökberk Katırcı, Ph.D." />
+  <meta property="og:description" content="Gökberk Katırcı, Ph.D., Battery/Cell Integration Specialist at Conductix-Wampfler. Test systems, open-source CAN and isoSPI adapters, impedance analysis software, and articles about batteries, impedance spectroscopy, CAN, and EMC." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/gokberk-katirci-profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="css/home.css?v=20261225b" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Gökberk Katırcı",
+  "honorificSuffix": "Ph.D.",
+  "url": "https://gokberkkatirci.github.io/",
+  "image": "https://gokberkkatirci.github.io/assets/images/gokberk-katirci-profile.jpg",
+  "jobTitle": "Battery/Cell Integration Specialist",
+  "knowsAbout": [
+    "Battery and cell integration",
+    "Low- and high-voltage test systems",
+    "Harness design",
+    "PCB testing",
+    "Test data acquisition software",
+    "CAN and isoSPI adapter development",
+    "Product lifetime aging simulations",
+    "Electrochemical impedance spectroscopy"
+  ],
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Conductix-Wampfler GmbH"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Weil am Rhein",
+    "addressRegion": "Baden-Württemberg",
+    "addressCountry": "DE"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/gokberk-katirci/",
+    "https://scholar.google.com/citations?user=sqGtG6sAAAAJ",
+    "https://www.researchgate.net/profile/Goekberk-Katirci",
+    "https://github.com/gokberkkatirci"
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="#top" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#engineering" class="nav__link">Work</a></li>
+        <li><a href="#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="#projects" class="nav__link">Software</a></li>
+        <li><a href="#blog" class="nav__link">Articles</a></li>
+        <li><a href="#publications" class="nav__link">Publications</a></li>
+        <li><a href="#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="wrap hero__grid">
+        <div>
+          <h1>Gökberk Katırcı, Ph.D.</h1>
+          <p class="hero__role">Battery/Cell Integration Specialist <span>Conductix-Wampfler GmbH, Weil am Rhein</span></p>
+          <p class="hero__text">I build test systems, measurement hardware, and software for batteries. My research background is electrochemical impedance spectroscopy: reading what happens inside a cell without opening it.</p>
+          <div class="actions">
+            <a href="#hardware" class="btn btn--primary">See the hardware</a>
+            <a href="#blog" class="btn">Read the articles</a>
+          </div>
+          <div class="link-row">
+            <a class="link" href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="link" href="https://scholar.google.com/citations?user=sqGtG6sAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="link" href="https://www.researchgate.net/profile/Goekberk-Katirci" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+            <a class="link" href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <div>
+            <div class="eis" id="eis" data-region="mid">
+              <h2 class="eis__title">Look inside a battery cell: move the frequency</h2>
+              <div class="eis__body">
+              <svg class="eis__plot" viewBox="0 0 400 392" role="img" aria-label="Nyquist plot of a simulated automotive battery cell. Resistance is on the horizontal axis, negative reactance on the vertical axis. Both axes have the same scale and length.">
+                <path class="grid" d="M125.3 8V364" /><text x="125.3" y="384" text-anchor="middle">1</text><path class="grid" d="M216.6 8V364" /><text x="216.6" y="384" text-anchor="middle">2</text><path class="grid" d="M307.9 8V364" /><text x="307.9" y="384" text-anchor="middle">3</text>
+                <path class="grid" d="M34 309.3H390" /><text x="26" y="313.8" text-anchor="end">−1</text><path class="grid" d="M34 126.7H390" /><text x="26" y="131.2" text-anchor="end">1</text><path class="grid" d="M34 35.4H390" /><text x="26" y="39.9" text-anchor="end">2</text><text x="26" y="222.5" text-anchor="end">0</text><text x="34" y="384" text-anchor="middle">0</text>
+                <path class="axis" d="M34 8V364H390M34 218.0H390" />
+                <text x="388" y="355" text-anchor="end">resistance in mΩ</text>
+                <text x="42" y="23">−reactance in mΩ</text>
+                <path class="ghost" d="M110.1 248.0L110.3 243.4L110.6 239.2L110.8 235.5L111.2 232.1L111.6 228.9L112.0 226.0L112.5 223.3L113.1 220.8L113.8 218.4L114.5 216.2L115.4 214.1L116.4 212.1L117.5 210.3L118.7 208.5L120.1 206.8L121.6 205.3L123.2 203.9L124.9 202.6L126.6 201.4L128.4 200.4L130.3 199.5L132.1 198.7L134.0 198.0L135.7 197.4L137.5 196.8L139.2 196.2L140.8 195.6L142.3 194.9L143.9 194.2L145.3 193.3L146.8 192.2L148.3 190.9L149.9 189.5L151.5 187.8L153.3 185.9L155.2 183.8L157.3 181.3L159.7 178.7L162.4 175.8L165.4 172.7L168.9 169.4L172.9 166.0L177.3 162.5L182.4 159.0L187.9 155.6L194.1 152.4L200.8 149.4L208.1 147.0L215.7 145.0L223.6 143.6L231.8 142.9L240.0 142.8L248.1 143.4L255.9 144.6L263.5 146.4L270.6 148.6L277.2 151.1L283.3 153.9L288.9 156.8L294.0 159.8L298.6 162.7L302.7 165.5L306.5 168.2L309.9 170.8L313.0 173.1L315.8 175.1L318.4 177.0L320.8 178.5L323.1 179.9L325.3 181.0L327.3 181.8L329.4 182.5L331.3 182.9L333.3 183.0L335.3 183.0L337.3 182.7L339.3 182.3L341.4 181.6L343.5 180.8L345.8 179.7L348.1 178.4L350.5 176.9L353.0 175.3L355.7 173.4L358.5 171.3L361.4 169.0L364.5 166.4L367.8 163.7L371.3 160.7L375.0 157.4" />
+                <path class="ghost" d="M102.7 248.1L102.9 243.6L103.2 239.4L103.5 235.7L103.9 232.4L104.3 229.3L104.8 226.5L105.4 223.9L106.0 221.6L106.7 219.4L107.5 217.4L108.4 215.6L109.4 213.9L110.4 212.3L111.6 211.0L112.8 209.7L114.0 208.6L115.3 207.6L116.6 206.8L117.9 206.0L119.2 205.4L120.4 204.8L121.6 204.2L122.8 203.7L123.9 203.2L125.0 202.6L126.1 201.9L127.1 201.2L128.1 200.4L129.2 199.5L130.3 198.4L131.5 197.2L132.8 195.8L134.2 194.2L135.7 192.6L137.4 190.7L139.4 188.7L141.6 186.6L144.2 184.4L147.0 182.1L150.2 179.8L153.8 177.6L157.7 175.5L162.1 173.5L166.7 171.8L171.6 170.5L176.8 169.5L182.1 168.9L187.4 168.7L192.7 169.0L197.9 169.7L202.9 170.7L207.6 172.1L212.0 173.7L216.1 175.4L219.9 177.3L223.3 179.2L226.4 181.1L229.2 182.9L231.7 184.7L234.0 186.3L236.1 187.8L238.0 189.2L239.8 190.4L241.4 191.4L243.0 192.3L244.4 193.0L245.9 193.5L247.2 193.9L248.6 194.2L249.9 194.3L251.3 194.2L252.7 194.0L254.0 193.7L255.5 193.2L256.9 192.6L258.4 191.9L260.0 191.0L261.7 190.0L263.4 188.8L265.2 187.5L267.1 186.1L269.1 184.5L271.3 182.8L273.5 180.9L275.9 178.8L278.4 176.6L281.1 174.2L283.9 171.6L287.0 168.8L290.2 165.8" />
+                <path class="ghost" d="M96.3 248.3L96.6 243.8L96.9 239.7L97.2 236.1L97.6 232.8L98.1 229.9L98.6 227.2L99.2 224.8L99.8 222.6L100.5 220.6L101.3 218.9L102.1 217.3L102.9 215.9L103.8 214.7L104.7 213.6L105.7 212.7L106.6 211.8L107.5 211.1L108.4 210.4L109.2 209.8L110.0 209.3L110.8 208.7L111.6 208.2L112.4 207.6L113.1 207.0L113.8 206.3L114.6 205.5L115.4 204.7L116.3 203.8L117.2 202.8L118.2 201.7L119.3 200.4L120.6 199.1L122.0 197.7L123.6 196.3L125.4 194.8L127.5 193.2L129.8 191.7L132.3 190.3L135.1 188.9L138.1 187.8L141.3 186.8L144.7 186.0L148.2 185.5L151.7 185.3L155.2 185.4L158.7 185.7L162.1 186.3L165.3 187.1L168.3 188.1L171.0 189.2L173.6 190.4L176.0 191.6L178.1 192.9L180.0 194.1L181.8 195.2L183.4 196.3L184.8 197.3L186.2 198.2L187.4 199.0L188.6 199.7L189.6 200.3L190.7 200.8L191.6 201.2L192.6 201.5L193.5 201.6L194.5 201.7L195.4 201.6L196.4 201.5L197.3 201.3L198.3 201.0L199.3 200.5L200.3 200.0L201.4 199.4L202.6 198.7L203.8 198.0L205.0 197.1L206.3 196.1L207.7 195.0L209.2 193.8L210.7 192.5L212.3 191.1L214.1 189.6L215.9 187.9L217.9 186.1L220.0 184.2L222.2 182.1L224.5 179.9L227.0 177.5L229.6 175.0L232.5 172.3" />
+                <path class="ghost" d="M85.9 248.9L86.2 244.5L86.5 240.6L86.9 237.2L87.3 234.1L87.7 231.4L88.1 229.1L88.6 227.0L89.1 225.1L89.6 223.5L90.0 222.1L90.5 220.8L91.0 219.7L91.4 218.8L91.8 217.9L92.3 217.1L92.7 216.3L93.0 215.6L93.4 215.0L93.8 214.3L94.2 213.7L94.7 213.0L95.1 212.4L95.6 211.7L96.1 211.0L96.7 210.3L97.4 209.5L98.1 208.7L99.0 208.0L99.9 207.2L101.0 206.4L102.1 205.7L103.4 205.1L104.8 204.5L106.2 204.0L107.8 203.6L109.3 203.3L111.0 203.2L112.6 203.1L114.2 203.3L115.7 203.5L117.2 203.8L118.6 204.2L119.9 204.7L121.0 205.2L122.1 205.8L123.1 206.3L124.0 206.8L124.9 207.3L125.6 207.8L126.3 208.2L127.0 208.6L127.5 209.0L128.1 209.3L128.6 209.5L129.1 209.7L129.6 209.8L130.1 209.9L130.5 210.0L131.0 210.0L131.5 209.9L131.9 209.8L132.4 209.7L132.9 209.5L133.4 209.3L133.9 209.0L134.5 208.7L135.1 208.3L135.7 207.9L136.3 207.4L137.0 206.9L137.7 206.4L138.4 205.8L139.2 205.1L140.0 204.4L140.9 203.6L141.8 202.7L142.8 201.8L143.9 200.8L145.0 199.8L146.2 198.7L147.5 197.4L148.8 196.2L150.2 194.8L151.8 193.3L153.4 191.7L155.1 190.0L157.0 188.2L158.9 186.3L161.0 184.2L163.3 182.0" />
+                <path class="ghost" d="M77.7 249.8L78.0 245.6L78.2 241.8L78.5 238.6L78.7 235.7L79.0 233.2L79.2 230.9L79.5 229.0L79.7 227.2L79.9 225.7L80.2 224.3L80.4 223.1L80.6 222.0L80.8 221.0L81.0 220.1L81.3 219.2L81.5 218.5L81.8 217.7L82.0 217.0L82.4 216.3L82.7 215.7L83.1 215.1L83.5 214.5L84.0 214.0L84.5 213.4L85.1 213.0L85.8 212.5L86.4 212.1L87.2 211.8L87.9 211.6L88.7 211.4L89.5 211.3L90.2 211.3L91.0 211.3L91.7 211.4L92.4 211.5L93.1 211.7L93.7 211.9L94.2 212.1L94.7 212.3L95.2 212.5L95.6 212.8L96.0 213.0L96.4 213.2L96.7 213.3L97.0 213.5L97.3 213.6L97.6 213.7L97.8 213.8L98.1 213.9L98.3 213.9L98.6 213.9L98.8 213.9L99.0 213.9L99.3 213.8L99.5 213.7L99.8 213.6L100.1 213.5L100.3 213.4L100.6 213.2L100.9 213.0L101.2 212.8L101.6 212.6L101.9 212.3L102.3 212.0L102.6 211.7L103.0 211.3L103.5 211.0L103.9 210.6L104.4 210.1L104.9 209.6L105.5 209.1L106.0 208.6L106.7 208.0L107.3 207.4L108.0 206.7L108.8 206.0L109.5 205.2L110.4 204.4L111.3 203.5L112.2 202.6L113.2 201.6L114.3 200.6L115.5 199.4L116.7 198.2L118.0 196.9L119.4 195.5L120.9 194.1L122.4 192.5L124.1 190.8L125.9 189.0" />
+                <path class="curve curve--fast" id="eis-fast" d="M90.7 248.6L90.8 247.0L90.9 245.4L91.0 243.9L91.1 242.5L91.3 241.1L91.4 239.8L91.5 238.6L91.6 237.3L91.8 236.2L91.9 235.1L92.1 234.0L92.2 232.9L92.4 231.9L92.5 231.0L92.7 230.1L92.9 229.2L93.1 228.3L93.2 227.5L93.4 226.7L93.6 226.0L93.8 225.3L94.0 224.6L94.2 223.9L94.4 223.3L94.6 222.7L94.9 222.1L95.1 221.5L95.3 221.0L95.5 220.5L95.7 220.0L96.0 219.5L96.2 219.1L96.4 218.6L96.7 218.2L96.9 217.8" />
+                <path class="curve curve--mid" id="eis-mid" d="M96.9 217.8L97.1 217.5L97.3 217.1L97.6 216.8L97.8 216.4L98.0 216.1L98.2 215.8L98.5 215.5L98.7 215.3L98.9 215.0L99.1 214.7L99.3 214.5L99.5 214.3L99.7 214.0L99.9 213.8L100.1 213.6L100.3 213.4L100.5 213.1L100.7 212.9L100.9 212.7L101.1 212.5L101.3 212.3L101.5 212.1L101.7 211.9L101.8 211.7L102.0 211.5L102.2 211.3L102.4 211.1L102.6 210.9L102.8 210.6L103.0 210.4L103.2 210.2L103.3 209.9L103.5 209.7L103.7 209.5L104.0 209.2L104.2 209.0L104.4 208.7L104.6 208.4L104.8 208.2L105.1 207.9L105.3 207.6L105.6 207.3L105.8 207.0L106.1 206.7L106.4 206.4L106.7 206.0L107.0 205.7L107.3 205.4L107.7 205.0L108.0 204.7L108.4 204.4L108.7 204.0L109.1 203.6L109.5 203.3L110.0 202.9L110.4 202.6L110.9 202.2L111.4 201.8L111.9 201.5L112.4 201.1L112.9 200.7L113.5 200.4L114.1 200.0L114.6 199.7L115.3 199.4L115.9 199.0L116.6 198.7L117.2 198.4L117.9 198.1L118.6 197.9L119.4 197.6L120.1 197.4L120.9 197.1L121.6 196.9L122.4 196.7L123.2 196.6L124.0 196.4L124.8 196.3L125.6 196.2L126.5 196.1L127.3 196.1L128.1 196.0L128.9 196.0L129.7 196.0L130.6 196.1L131.4 196.1L132.2 196.2L133.0 196.3L133.8 196.4L134.5 196.6L135.3 196.7L136.1 196.9L136.8 197.1L137.5 197.3L138.2 197.5L138.9 197.8L139.6 198.0L140.3 198.2L140.9 198.5L141.5 198.8L142.1 199.0L142.7 199.3L143.3 199.6L143.8 199.9L144.4 200.2L144.9 200.4L145.4 200.7L145.9 201.0L146.3 201.3L146.8 201.6L147.2 201.8L147.6 202.1L148.0 202.4L148.4 202.6L148.8 202.9L149.2 203.1L149.6 203.3L149.9 203.6L150.3 203.8L150.6 204.0L150.9 204.2L151.2 204.4L151.5 204.6L151.8 204.8L152.1 205.0L152.4 205.1L152.6 205.3L152.9 205.4L153.2 205.6L153.4 205.7L153.7 205.8L153.9 205.9L154.2 206.0L154.4 206.1L154.7 206.2L154.9 206.3L155.1 206.4L155.4 206.4L155.6 206.5L155.8 206.5L156.1 206.6L156.3 206.6L156.5 206.6L156.7 206.6L157.0 206.6" />
+                <path class="curve curve--slow" id="eis-slow" d="M157.0 206.6L157.2 206.6L157.4 206.6L157.6 206.6L157.9 206.6L158.1 206.5L158.3 206.5L158.6 206.4L158.8 206.4L159.0 206.3L159.3 206.2L159.5 206.1L159.7 206.0L160.0 205.9L160.2 205.8L160.5 205.7L160.7 205.6L161.0 205.5L161.3 205.3L161.5 205.2L161.8 205.0L162.1 204.9L162.3 204.7L162.6 204.5L162.9 204.3L163.2 204.1L163.5 203.9L163.8 203.7L164.1 203.5L164.4 203.3L164.7 203.1L165.0 202.8L165.4 202.6L165.7 202.3L166.0 202.0L166.4 201.8L166.7 201.5L167.1 201.2L167.4 200.9L167.8 200.6L168.2 200.2L168.6 199.9L169.0 199.6L169.4 199.2L169.8 198.8L170.2 198.5L170.6 198.1L171.1 197.7L171.5 197.3L172.0 196.9L172.4 196.5L172.9 196.0L173.4 195.6L173.9 195.1L174.4 194.7L174.9 194.2L175.4 193.7L176.0 193.2L176.5 192.7L177.1 192.1L177.7 191.6L178.3 191.0L178.9 190.5L179.5 189.9L180.1 189.3L180.7 188.7L181.4 188.1L182.0 187.4L182.7 186.8L183.4 186.1L184.1 185.4L184.9 184.7L185.6 184.0L186.4 183.2L187.1 182.5L187.9 181.7L188.7 180.9L189.6 180.1L190.4 179.3L191.3 178.4L192.2 177.6" />
+                <line class="vector" id="eis-vector" x1="34.0" y1="218.0" x2="138.2" y2="197.5" />
+                <circle class="marker" id="eis-marker" cx="138.2" cy="197.5" r="7" />
+              </svg>
+              <div class="eis__side">
+              <p class="eis__process"><strong id="eis-process-name">Reactions at the electrode surface.</strong> <span id="eis-process-text">Charge transfer and the surface film. This arc grows quickly when the cell gets cold.</span></p>
+              <div class="eis__controls">
+                <div class="eis__control">
+                  <label for="eis-frequency">Frequency</label>
+                  <output id="eis-frequency-value" for="eis-frequency">3.2 Hz</output>
+                  <input type="range" id="eis-frequency" min="0" max="1" step="0.002" value="0.5" />
+                </div>
+                <div class="eis__control">
+                  <label for="eis-temperature">Cell temperature</label>
+                  <output id="eis-temperature-value" for="eis-temperature">25 °C</output>
+                  <input type="range" id="eis-temperature" min="10" max="40" step="1" value="25" />
+                </div>
+              </div>
+              </div>
+              </div>
+              <dl class="eis__readouts">
+                <div><dt>Magnitude</dt><dd id="eis-magnitude">1.16 mΩ</dd></div>
+                <div><dt>Phase</dt><dd id="eis-phase">−11.1°</dd></div>
+                <div><dt>Three periods take</dt><dd id="eis-time">950 ms</dd></div>
+              </dl>
+              <p class="eis__note">Simulated automotive cell; the model comes from <a class="link" href="blog/chip-eis/index.html#equivalent-circuits-and-frequency-ranges">this article</a>.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="engineering">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>From test hardware to product lifetime</h2>
+          <p class="lede">What I work on.</p>
+        </div>
+        <ul class="work">
+            <li><h3>Low- and high-voltage test systems</h3><p>I build test systems for low- and high-voltage products and bring together the hardware and software that product testing needs.</p></li>
+            <li><h3>Harness design and PCB testing</h3><p>I design wiring harnesses for test setups and test printed circuit boards during product and test-system development.</p></li>
+            <li><h3>Test data acquisition</h3><p>I write the data acquisition software for my test systems, from collecting measurements to analyzing them.</p></li>
+            <li><h3>CAN and isoSPI adapters</h3><p>I design CAN and isoSPI adapters that connect a computer to battery electronics, and publish them on GitHub. <a class="link" href="#hardware">See the boards</a>.</p></li>
+            <li><h3>Lifetime and aging models</h3><p>I develop detailed aging simulations to study how products behave over the course of their service life.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section hardware" id="hardware">
+      <div class="wrap">
+        <h2>Open-source hardware</h2>
+        <p class="lede">Two USB adapters that connect a computer to CAN and isoSPI, the two buses between a battery management system and its cell monitors. The complete KiCad projects, the firmware, and the manuals are public on GitHub.</p>
+        <div class="bench">
+            <figure>
+              <img src="assets/images/can-isospi-adapter-teensy-t41.webp" alt="Rendered top view of the Teensy 4.1 adapter: six DSUB-9 connectors for CAN along the bottom edge and six green isoSPI terminals along the top edge" width="1500" height="871" loading="lazy" decoding="async" />
+              <figcaption><strong>Teensy 4.1 adapter</strong>, 216 × 120 mm</figcaption>
+            </figure>
+            <figure class="bench__small">
+              <img src="assets/images/can-isospi-adapter-nano-v2.webp" alt="Rendered top view of the Nano R4 adapter: one CAN screw terminal on the left, two green isoSPI terminals on the right, and a blue Arduino Nano R4 in the middle" width="839" height="690" loading="lazy" decoding="async" />
+              <figcaption><strong>Nano R4 adapter</strong>, 82 × 64 mm</figcaption>
+            </figure>
+          </div>
+        <div class="boards">
+          <div>
+            <h3>Teensy 4.1 adapter</h3>
+            <dl class="specs">
+                <div><dt>CAN</dt><dd>6 ports on DSUB-9, each with its own isolated supply</dd></div>
+                <div><dt>isoSPI</dt><dd>6 ports</dd></div>
+                <div><dt>Controller</dt><dd>Teensy 4.1, socketed</dd></div>
+              </dl>
+          </div>
+          <div>
+            <h3>Nano R4 adapter</h3>
+            <dl class="specs">
+                <div><dt>CAN</dt><dd>1 port, up to 1 Mbit/s, isolated</dd></div>
+                <div><dt>isoSPI</dt><dd>2 ports (MAIN and AUX)</dd></div>
+                <div><dt>Controller</dt><dd>Arduino Nano R4, socketed</dd></div>
+              </dl>
+          </div>
+        </div>
+        <div class="hardware__note">
+          <div>
+            <h3>What to know before you build one</h3>
+            <p>The insulation is not guaranteed, so use the adapters carefully with high-voltage systems. A license for reuse has not been chosen yet.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a href="projects/can-isospi-adapter/index.html" class="btn btn--primary">More about the adapters</a>
+          <a href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter" class="btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>Software</h2>
+          <p class="lede">Python tools for impedance measurements. You bring the data; nothing is uploaded.</p>
+        </div>
+        <div class="rows">
+            <article class="row">
+              <div class="plate plate--fill"><img src="assets/images/gamry-eis-fitter.png" alt="Main window of Gamry EIS Fitter with file list, circuit-fit settings, and empty Nyquist and Bode plots" width="1520" height="1000" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="https://github.com/gokberkkatirci/Gamry-EIS-Fitter" target="_blank" rel="noopener noreferrer">Gamry EIS Fitter</a></h3>
+                <p>Desktop app and terminal tool for impedance measurements from Gamry instruments: circuit fits, a Kramers–Kronig residual check, relaxation-time analysis, and export to PNG, CSV, and text.</p>
+                <span class="row__meta">Python 3.11 and 3.12, GPL-3.0, on GitHub. Not affiliated with Gamry Instruments.</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate plate--fill"><img src="assets/images/multisine-eis-dashboard.png" alt="Multisine dashboard with the excitation signal, the cell response, and the calculated Nyquist and Bode plots" width="3184" height="1304" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="projects/multisine-eis/index.html">Multisine EIS dashboard</a></h3>
+                <p>Design a multisine excitation, simulate the response of a cell model, and see the resulting Nyquist and Bode plots.</p>
+                <span class="row__meta">Python, Matplotlib</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate plate--fill"><img src="assets/images/eis-fit-gui-preview.png" alt="EIS Fit GUI with a measured spectrum, a fitted circuit, and the residuals" width="1600" height="980" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="projects/eis-fit-gui/index.html">EIS Fit GUI</a></h3>
+                <p>The earlier desktop version of the fitter, with a description of the methods and the source to download.</p>
+                <span class="row__meta">Python, PyQt5</span>
+              </div>
+            </article>
+            <article class="row">
+              <div class="plate plate--fill"><img src="assets/images/gamry-eis-analysis-preview.png" alt="Nyquist plot, Bode plot, and relaxation-time distribution from the terminal script" width="2252" height="1067" loading="lazy" decoding="async" /></div>
+              <div>
+                <h3><a href="projects/gamry-eis-analysis/index.html">Gamry EIS fit and DRT analysis</a></h3>
+                <p>The earlier terminal version, with the equations behind the consistency test, the circuit fit, and the DRT.</p>
+                <span class="row__meta">Python</span>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blog">
+      <div class="wrap">
+        <h2>Articles</h2>
+        <p class="lede">Detailed guides to impedance spectroscopy, battery management, CAN, and EMC, each with figures, equations, and sources.</p>
+        <article class="feature">
+          <div class="plate"><img src="blog/chip-eis/figures/spectrum-frequency-state.png" alt="Five panels: equivalent circuit, Nyquist plot and Bode plot of a simulated automotive cell, the measurement time per frequency, and the frequency range that carries information about each battery state." width="1881" height="1987" loading="lazy" decoding="async" /></div>
+          <div>
+            <h3><a href="blog/chip-eis/index.html">Chip-level impedance spectroscopy in electric vehicles</a></h3>
+            <p>Several chip makers now offer battery monitors that can measure impedance. What do these chips really do, how strong is the public evidence, and what still stands between a datasheet and a reliable measurement in a car?</p>
+          </div>
+        </article>
+        <div class="article-grid article-grid--five">
+            <article class="article">
+              <div class="plate"><img src="blog/eis-data-analysis-methods/figures/drt-smoothing.png" alt="Three relaxation-time distributions of the same spectrum: too little smoothing with false peaks, a suitable amount with two peaks, and too much with one merged peak. The fourth panel is the L-curve." width="1881" height="1236" loading="lazy" decoding="async" /></div>
+              <h3><a href="blog/eis-data-analysis-methods/index.html">Circuit, DRT, or physics? Choosing a model for impedance data</a></h3>
+              <p>Equivalent circuits, relaxation-time distributions, and physics-based models: what each one assumes, and how to pick the right one.</p>
+            </article>
+            <article class="article">
+              <div class="plate"><img src="blog/nonlinear-harmonic-eis/figures/harmonic-nyquist.png" alt="Three Nyquist plots for different transfer coefficients. The fundamental is the same semicircle for all; the second harmonic changes sign with the asymmetry; the third is equal for 0.3 and 0.7." width="1881" height="726" loading="lazy" decoding="async" /></div>
+              <h3><a href="blog/nonlinear-harmonic-eis/index.html">What higher harmonics add to impedance spectroscopy</a></h3>
+              <p>Where higher harmonics come from, how to measure and plot them, and what they reveal about batteries, fuel cells, and corrosion.</p>
+            </article>
+            <article class="article">
+              <div class="plate"><img src="blog/bms-soc-soh-estimation/figures/ocv-curves.png" alt="Left: open-circuit voltage against state of charge; the LFP curve is almost flat between 20 and 80 percent. Right: the state-of-charge error caused by 5 millivolt is by far largest for LFP." width="1881" height="795" loading="lazy" decoding="async" /></div>
+              <h3><a href="blog/bms-soc-soh-estimation/index.html">How a BMS estimates state of charge and state of health</a></h3>
+              <p>BMS hardware, Coulomb counting, Kalman filters, machine learning, and impedance: how the methods work and how they compare.</p>
+            </article>
+            <article class="article">
+              <div class="plate"><img src="blog/can-networks/figures/arbitration.png" alt="Bit levels of two nodes and the bus during arbitration. At bit 6, node B sends a recessive bit but reads a dominant one, and stops." width="1881" height="765" loading="lazy" decoding="async" /></div>
+              <h3><a href="blog/can-networks/index.html">CAN explained: how the bus works and which variant fits where</a></h3>
+              <p>From bits on the wire to CAN FD, CAN XL, and the protocols on top, with one table that compares the whole family.</p>
+            </article>
+            <article class="article">
+              <div class="plate"><img src="blog/bms-emc-basics/figures/fast-edges.png" alt="Left: spectrum envelopes of a 400 volt square wave for three rise times; faster edges keep more energy at high frequencies. Right: displacement current through a stray capacitance against voltage slope." width="1881" height="825" loading="lazy" decoding="async" /></div>
+              <h3><a href="blog/bms-emc-basics/index.html">EMC for battery systems: how interference works and which standards apply</a></h3>
+              <p>Source, path, and victim, five coupling mechanisms, and a map of the standards for vehicles, machines, and stationary storage.</p>
+            </article>
+        </div>
+        <p class="section-more"><a href="blog/index.html" class="btn">All 11 articles</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>Publications</h2>
+          <p class="lede">Seven peer-reviewed papers in electrochemistry and battery science. Full lists on <a class="link" href="https://scholar.google.com/citations?user=sqGtG6sAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a class="link" href="https://www.researchgate.net/profile/Goekberk-Katirci" target="_blank" rel="noopener noreferrer">ResearchGate</a>.</p>
+        </div>
+        <ul class="pubs">
+            <li class="pub">
+              <span class="pub__year">2026</span>
+              <div>
+                <h3><a href="https://doi.org/10.1021/acselectrochem.5c00512" target="_blank" rel="noopener noreferrer">Temperature-Dependent Electrochemical Impedance Spectroscopy of Batteries</a></h3>
+                <p>Civan, F.E., Zabara, M.A., <strong>Katırcı, G.</strong>, Ülgüt, B.</p>
+                <p><em>ACS Electrochemistry</em>, 2026, 2, 4, 825–844</p>
+              </div>
+            </li>
+            <li class="pub">
+              <span class="pub__year">2024</span>
+              <div>
+                <h3><a href="https://doi.org/10.1149/1945-7111/ad5d20" target="_blank" rel="noopener noreferrer">Observing the Effect of Architecture on Spiral and Bobbin Lithium Thionyl Chloride (Li/SOCl<sub>2</sub>) Batteries with Temperature-Dependent Electrochemical Impedance Spectroscopy (EIS)</a></h3>
+                <p><strong>Katırcı, G.</strong>, Civan, F.E., Zabara, M.A., Ülgüt, B.</p>
+                <p><em>Journal of The Electrochemical Society</em>, 2024, 171, 070509</p>
+              </div>
+            </li>
+            <li class="pub">
+              <span class="pub__year">2024</span>
+              <div>
+                <h3><a href="https://doi.org/10.1016/j.electacta.2024.144080" target="_blank" rel="noopener noreferrer">Insights into charge transfer dynamics of Li batteries through temperature-dependent Electrochemical Impedance Spectroscopy (EIS) utilizing symmetric cell configuration</a></h3>
+                <p>Zabara, M.A., <strong>Katırcı, G.</strong>, Civan, F.E., Yürüm, A., Alkan Gürsel, S., Ülgüt, B.</p>
+                <p><em>Electrochimica Acta</em>, 2024, 485, 144080</p>
+              </div>
+            </li>
+            <li class="pub">
+              <span class="pub__year">2024</span>
+              <div>
+                <h3><a href="https://doi.org/10.1016/j.electacta.2024.143984" target="_blank" rel="noopener noreferrer">Electrochemical Impedance Spectroscopy (EIS) and Non-linear Harmonic Analysis (NHA) of Li-SOCl<sub>2</sub>/SO<sub>2</sub>Cl<sub>2</sub> Batteries</a></h3>
+                <p><strong>Katırcı, G.</strong>, Civan, F.E., Jung, S., Lee, C.B., Ülgüt, B.</p>
+                <p><em>Electrochimica Acta</em>, 2024, 481, 143984</p>
+              </div>
+            </li>
+            <li class="pub">
+              <span class="pub__year">2022</span>
+              <div>
+                <h3><a href="https://doi.org/10.1016/j.electacta.2022.140969" target="_blank" rel="noopener noreferrer">Non-linear harmonics in EIS of batteries with lithium anodes: Proper controls and analysis</a></h3>
+                <p>Zabara, M.A., <strong>Katırcı, G.</strong>, Ülgüt, B.</p>
+                <p><em>Electrochimica Acta</em>, 2022, 429, 140969</p>
+              </div>
+            </li>
+            <li class="pub">
+              <span class="pub__year">2022</span>
+              <div>
+                <h3><a href="https://doi.org/10.1021/acs.jpcc.2c02396" target="_blank" rel="noopener noreferrer">Operando Investigations of the Interfacial Electrochemical Kinetics of Metallic Lithium Anodes via Temperature-Dependent Electrochemical Impedance Spectroscopy</a></h3>
+                <p>Zabara, M.A., <strong>Katırcı, G.</strong>, Ülgüt, B.</p>
+                <p><em>The Journal of Physical Chemistry C</em>, 2022, 126, 27, 10968–10976</p>
+              </div>
+            </li>
+            <li class="pub">
+              <span class="pub__year">2022</span>
+              <div>
+                <h3><a href="https://doi.org/10.1149/1945-7111/ac5ad7" target="_blank" rel="noopener noreferrer">Methods — Unexpected Effects in Galvanostatic EIS of Randles' Cells: Initial Transients and Harmonics Generated</a></h3>
+                <p><strong>Katırcı, G.</strong>, Zabara, M.A., Ülgüt, B.</p>
+                <p><em>Journal of The Electrochemical Society</em>, 2022, 169, 030527</p>
+              </div>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap split">
+        <div class="split__head">
+          <img class="portrait" src="assets/images/gokberk-katirci-profile.jpg" alt="Portrait of Gökberk Katırcı" width="600" height="600" loading="lazy" decoding="async" />
+          <p class="about__place">Weil am Rhein, Germany</p>
+        </div>
+        <div class="prose">
+          <h2>About me</h2>
+          <p>I am a Battery/Cell Integration Specialist at <strong>Conductix-Wampfler GmbH</strong>. My work covers low- and high-voltage test systems, wiring harnesses, circuit board tests, data acquisition software, and <strong>aging simulations</strong>. On GitHub, I publish CAN and isoSPI adapters and <strong>tools for impedance analysis</strong>.</p>
+          <p>Before that, I worked at <strong>Munich Electrification GmbH</strong> as a Hardware Validation Engineer on Cell Monitoring Boards and Battery Management Systems for high-voltage platforms, and at <strong>Lilium GmbH</strong> as a Battery Test &amp; V&amp;V Engineer, where I conducted mechanical and abuse tests of lithium-ion batteries for electric aviation.</p>
+          <p>I hold a <strong>Ph.D. in Chemistry</strong> from Bilkent University. Under the supervision of Prof. Burak Ülgüt, I researched temperature-dependent impedance spectroscopy and nonlinear harmonic analysis of lithium batteries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cv">
+      <div class="wrap split">
+        <div class="split__head">
+          <h2>Curriculum vitae</h2>
+        </div>
+        <div>
+          <ol class="jobs">
+              <li class="job">
+                <span class="job__date">Since June 2026</span>
+                <div>
+                  <h3>Battery/Cell Integration Specialist</h3>
+                  <p class="job__org">Conductix-Wampfler GmbH, Germany</p>
+                </div>
+              </li>
+              <li class="job">
+                <span class="job__date">Dec 2024 – May 2026</span>
+                <div>
+                  <h3>Hardware Validation Engineer</h3>
+                  <p class="job__org">Munich Electrification GmbH, Germany</p>
+                </div>
+              </li>
+              <li class="job">
+                <span class="job__date">Jul – Nov 2024</span>
+                <div>
+                  <h3>Battery Test &amp; V&amp;V Engineer</h3>
+                  <p class="job__org">Lilium GmbH, Germany</p>
+                </div>
+              </li>
+              <li class="job">
+                <span class="job__date">2019 – 2024</span>
+                <div>
+                  <h3>Ph.D. in Chemistry</h3>
+                  <p class="job__org">Bilkent University, Turkey</p>
+                </div>
+              </li>
+              <li class="job">
+                <span class="job__date">2014 – 2019</span>
+                <div>
+                  <h3>B.S. in Chemistry</h3>
+                  <p class="job__org">Boğaziçi University, Turkey</p>
+                </div>
+              </li>
+          </ol>
+          <div class="cv-lang">
+            <details name="cv-lang" lang="en">
+              <summary>English: Battery integration &amp; test-system development</summary>
+              <div class="cv-lang__body">
+                <p>Ph.D. chemist working across battery/cell integration, low- and high-voltage test systems, measurement hardware and software, lifetime aging simulations, and electrochemical characterization.</p>
+                <ul>
+                  <li><strong>Experience:</strong> Battery/Cell Integration Specialist at Conductix-Wampfler from June 2026; Hardware Validation Engineer at Munich Electrification; Battery Test Engineer at Lilium; research work at Bilkent University.</li>
+                  <li><strong>Focus:</strong> Test systems, harness design, PCB testing, test data acquisition software, CAN and isoSPI adapters, and lifetime aging simulations.</li>
+                  <li><strong>Methods:</strong> EIS, NHA, temperature-dependent testing, Li-ion and primary lithium battery characterization, physics-based battery modeling, abuse testing, and validation reporting.</li>
+                  <li><strong>Tools:</strong> Python, CAN/CANoe, CANopen, ReqView, TurboLab, AVL Puma, PEC cyclers, Jira, Confluence, KiCad, Git, OriginLab, Gamry Framework and Analyst.</li>
+                  <li><strong>Research:</strong> 7 peer-reviewed publications, 8 international poster presentations, and Best Poster Award at the 12th International Symposium on EIS.</li>
+                </ul>
+              </div>
+            </details>
+            <details name="cv-lang" lang="de">
+              <summary>Deutsch: Batterieintegration und Prüfsystementwicklung</summary>
+              <div class="cv-lang__body">
+                <p>Promovierter Chemiker mit Schwerpunkt auf Batterie-/Zellintegration, Nieder- und Hochvolt-Prüfsystemen, Messhardware und -software, Lebensdauer- und Alterungssimulationen sowie elektrochemischer Charakterisierung.</p>
+                <ul>
+                  <li><strong>Erfahrung:</strong> Battery/Cell Integration Specialist bei Conductix-Wampfler seit Juni 2026; Hardware Validation Engineer bei Munich Electrification; Battery Test Engineer bei Lilium; Forschungsarbeit an der Bilkent University.</li>
+                  <li><strong>Schwerpunkte:</strong> Prüfsysteme, Kabelbaumentwicklung, Leiterplattenprüfung, Messdatenerfassungssoftware, CAN- und isoSPI-Adapter sowie Lebensdauer- und Alterungssimulationen.</li>
+                  <li><strong>Methoden:</strong> EIS, NHA, temperaturabhängige Tests, Charakterisierung von Li-Ionen- und Primärlithiumbatterien, physikbasierte Batteriemodellierung, Abuse-Tests und Validierungsberichte.</li>
+                  <li><strong>Werkzeuge:</strong> Python, CAN/CANoe, CANopen, ReqView, TurboLab, AVL Puma, PEC Cycler, Jira, Confluence, KiCad, Git, OriginLab, Gamry Framework und Analyst.</li>
+                  <li><strong>Forschung:</strong> 7 Peer-Review-Veröffentlichungen, 8 internationale Posterpräsentationen und Best Poster Award beim 12th International Symposium on EIS.</li>
+                </ul>
+              </div>
+            </details>
+            <details name="cv-lang" lang="tr">
+              <summary>Türkçe: Batarya entegrasyonu ve test sistemi geliştirme</summary>
+              <div class="cv-lang__body">
+                <p>Batarya/hücre entegrasyonu, alçak ve yüksek gerilimli test sistemleri, ölçüm donanımı ve yazılımı, ürün ömrü ve yaşlanma simülasyonları ile elektrokimyasal karakterizasyon alanlarında çalışan kimya doktoru.</p>
+                <ul>
+                  <li><strong>Deneyim:</strong> Haziran 2026 itibarıyla Conductix-Wampfler'da Battery/Cell Integration Specialist; Munich Electrification'da Hardware Validation Engineer; Lilium'da Battery Test Engineer; Bilkent Üniversitesi'nde araştırma deneyimi.</li>
+                  <li><strong>Çalışma alanları:</strong> Test sistemleri, kablo demeti tasarımı, PCB testleri, test verisi toplama yazılımı, CAN ve isoSPI adaptörleri ile ürün ömrü ve yaşlanma simülasyonları.</li>
+                  <li><strong>Yöntemler:</strong> EIS, NHA, sıcaklığa bağlı testler, Li-iyon ve primer lityum batarya karakterizasyonu, fizik tabanlı batarya modelleme, abuse testleri ve validasyon raporlama.</li>
+                  <li><strong>Araçlar:</strong> Python, CAN/CANoe, CANopen, ReqView, TurboLab, AVL Puma, PEC cycler'lar, Jira, Confluence, KiCad, Git, OriginLab, Gamry Framework ve Analyst.</li>
+                  <li><strong>Akademik:</strong> 7 hakemli yayın, 8 uluslararası poster sunumu ve 12. International Symposium on EIS kapsamında En İyi Poster Ödülü.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="blog/index.html">All articles</a>
+      <a href="feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/impedance.js?v=20261225b"></script>
+  <script type="module" src="js/main.js?v=20261225b"></script>
+</body>
+</html>

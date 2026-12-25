@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-qRMEt3Q9T2jqfP+Z8Wk3jr2fGwJqjuifd+TdHCXwN4E='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>CANopen: from bits and bytes to a working network | Gökberk Katırcı</title>
+  <meta name="description" content="CANopen for beginners: bits and bytes, object dictionary, PDO and SDO, network management, EDS and DCF files, and a worked battery-monitoring example with every byte explained." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/blog/canopen/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="CANopen: from bits and bytes to a working network" />
+  <meta property="og:description" content="CANopen for beginners: bits and bytes, object dictionary, PDO and SDO, network management, EDS and DCF files, and a worked battery-monitoring example with every byte explained." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/blog/canopen/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/blog/canopen/figures/layers.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261225b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=0.17.0" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "CANopen: from bits and bytes to a working network",
+  "description": "CANopen for beginners: bits and bytes, object dictionary, PDO and SDO, network management, EDS and DCF files, and a worked battery-monitoring example with every byte explained.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "image": "https://gokberkkatirci.github.io/blog/canopen/figures/layers.png",
+  "mainEntityOfPage": "https://gokberkkatirci.github.io/blog/canopen/"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link" aria-current="true">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../index.html" class="post__back">← All articles</a>
+        <h1 class="post__title">CANopen: from bits and bytes to a working network</h1>
+        <p class="post__lede">A raw CAN frame carries eight bytes and no meaning. CANopen adds the meaning: a dictionary of typed objects, rules for exchanging them, and a manager that starts and stops the nodes. A small battery example shows every step.</p>
+        <p class="post__meta">
+          <span>Communication and hardware</span>
+          <span>Published <time datetime="2026-12-25">25 December 2026</time></span>
+          <span>19 min read</span>
+        </p>
+      </header>
+
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#what-canopen-adds-to-can">What CANopen adds to CAN</a></li>
+            <li><a href="#bits-bytes-and-hexadecimal">Bits, bytes, and hexadecimal</a></li>
+            <li><a href="#how-a-canopen-signal-is-created">How a CANopen signal is created</a></li>
+            <li><a href="#node-id-can-id-and-cob-id">Node-ID, CAN-ID, and COB-ID</a></li>
+            <li><a href="#the-object-dictionary">The object dictionary</a></li>
+            <li><a href="#moving-data">Moving data</a><ol><li><a href="#process-data-objects">Process data objects</a></li><li><a href="#service-data-objects">Service data objects</a></li><li><a href="#which-one-to-use">Which one to use</a></li></ol></li>
+            <li><a href="#network-management">Network management</a></li>
+            <li><a href="#eds-dcf-and-sym-files">EDS, DCF, and .sym files</a></li>
+            <li><a href="#worked-example-a-small-battery-monitor">Worked example: a small battery monitor</a></li>
+            <li><a href="#profiles-and-the-battery-context">Profiles and the battery context</a></li>
+            <li><a href="#the-wider-ecosystem">The wider ecosystem</a></li>
+            <li><a href="#commissioning-and-troubleshooting">Commissioning and troubleshooting</a></li>
+            <li><a href="#takeaways">Takeaways</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+
+        <div class="post__content">
+<div class="keypoints">
+<h2>In short</h2>
+<ul>
+<li>The object dictionary is the heart of a node: every value has an index, a data type, and access rules.</li>
+<li>PDOs broadcast process values without protocol overhead. SDOs read and write single entries with confirmation.</li>
+<li>A frame becomes a voltage or a current only when index, data type, sign, byte order, scaling, and mapping agree on both sides.</li>
+<li>An EDS file describes a device, a DCF file its configuration, and a PEAK <code>.sym</code> file only how to display messages.</li>
+</ul>
+</div>
+
+<p>This article is written for readers who know what a CAN bus is but have not worked with CANopen before. For the bus itself, from arbitration to CAN FD, see <a href="../can-networks/">CAN explained: how the bus works and which variant fits where</a>. The example is synthetic: a small battery monitor that reports voltage, current, temperature, and state of charge.</p>
+
+<h2 id="what-canopen-adds-to-can">What CANopen adds to CAN</h2>
+<p>CAN transports frames and resolves access to the shared bus, but a raw CAN frame does not state whether a payload represents voltage, speed, a command, or a diagnostic parameter. CANopen adds an application layer and a communication profile above CAN. The CANopen CC foundation is specified by CiA 301, which defines the object dictionary, communication services, network management, and common data types used by conforming nodes<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-2">2</a></sup>. Here, “CANopen” means CANopen CC unless CANopen FD is named explicitly.</p>
+<p>A CANopen node is a device that implements the relevant CANopen communication behavior and exposes its data and parameters through an object dictionary. The application may be a drive, an I/O module, a sensor, or a battery-monitoring controller; the object dictionary presents a standardized access point between that application and CANopen services<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-3">3</a></sup>. A <em>communication profile</em> defines shared communication behavior, whereas device, application, and interface profiles define reusable semantics for particular classes of equipment or functions<sup class="cite"><a href="#ref-3">3</a></sup>.</p>
+<p><a href="#figure-1">Figure 1</a> separates these layers. A sensor value first belongs to the device application. It becomes an application object in the object dictionary, is exchanged by a CANopen protocol such as PDO or SDO, is encoded into CAN frames, and finally reaches the physical bus. This separation is useful during troubleshooting: a correct differential waveform does not prove that the PDO mapping is correct, and a valid EDS does not prove that the physical termination is correct<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-4">4</a>, <a href="#ref-5">5</a></sup>.</p>
+<figure class="fig" id="figure-1">
+  <div class="plate"><a href="figures/layers.png" title="Open the figure at full size"><img src="figures/layers.png" alt="Layers of a CANopen node: application, object dictionary, CANopen services, CAN data link, and physical bus." width="1881" height="750" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 1.</strong> Simplified CANopen protocol and node-layer overview. The object dictionary connects the device application to CANopen communication services, while CAN supplies frame transport and the physical network<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-2">2</a></sup>.</figcaption>
+</figure>
+
+<h2 id="bits-bytes-and-hexadecimal">Bits, bytes, and hexadecimal</h2>
+<p>A <em>bit</em> has two possible values, 0 or 1. Eight bits form one <em>byte</em>, and four bits form a <em>nibble</em>. Binary writes values using base 2, decimal uses base 10, and hexadecimal uses base 16. Hexadecimal digits are 0–9 followed by A–F, so one hexadecimal digit represents one nibble and two hexadecimal digits represent one byte. Engineering documents commonly mark a hexadecimal value with the prefix <code>0x</code>; for example, decimal 78 is hexadecimal <code>0x4E</code> and binary <code>01001110</code>. The CiA 301 poster uses hexadecimal notation and typed object representations in its CANopen reference material<sup class="cite"><a href="#ref-2">2</a></sup>.</p>
+<p>Bit positions within an integer are normally numbered from zero. In an 8-bit value, bit 0 has weight \(2^0=1\), bit 1 has weight \(2^1=2\), and bit 7 has weight \(2^7=128\). A bit field uses individual positions as Boolean flags. For example, an illustrative alarm byte could assign bit 0 to an over-temperature indication and bit 1 to a sensor fault. Those meanings are not supplied by CAN; they must be defined by the device specification, profile, or object dictionary description<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-6">6</a></sup>.</p>
+<p>An unsigned 16-bit integer represents values from 0 to 65,535. A signed 16-bit integer commonly uses two’s-complement encoding and represents values from \(-32{,}768\) to \(32{,}767\). Under two’s complement, the bit pattern for −124 is obtained modulo \(2^{16}\): \(65{,}536-124=65{,}412=\texttt{0xFF84}\). Signedness must therefore be known before a receiver interprets the same two bytes; <code>0xFF84</code> means 65,412 as an unsigned integer but −124 as a signed 16-bit integer. CANopen’s typed object model distinguishes signed and unsigned integer types, so this is part of the interface definition rather than a receiver guess<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-6">6</a></sup>.</p>
+<p>An integer becomes an engineering value only after its scale, offset, and unit are known. A common conversion is</p>
+<div class="eq">$$x_{\mathrm{engineering}} = x_{\mathrm{raw}}\,s + o,$$</div>
+<p>where \(s\) is the scale and \(o\) is the offset. If a voltage object has scale \(0.1\ \mathrm{V}\) per count and zero offset, raw 523 represents \(52.3\ \mathrm{V}\). A raw byte sequence has no unique engineering meaning until the data type, byte order, scale, offset, and unit are all defined; device-description and tool formats provide places to document parts of that interpretation<sup class="cite"><a href="#ref-6">6</a>, <a href="#ref-7">7</a></sup>.</p>
+<p>Byte order specifies how the bytes of a multi-byte value are placed in the payload. Public CiA material identifies the CANopen data types and their encodings, but the full normative text is not freely available. The worked example therefore states its encoding assumption explicitly: multi-byte values are placed least-significant byte first. Under that assumption, <code>0x020B</code> is transmitted as <code>0B 02</code>, while <code>0xFF84</code> is transmitted as <code>84 FF</code>. A real implementation must be checked against its CiA 301-conformant stack, device documentation, and EDS/DCF information<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-6">6</a></sup>.</p>
+
+<h2 id="how-a-canopen-signal-is-created">How a CANopen signal is created</h2>
+<p>CAN database tools often use the word <em>signal</em> for a named bit field in a frame. CANopen more commonly describes <em>application objects</em> stored in the object dictionary. The concepts are related but not identical: a physical measurement is a real-world quantity, an engineering value is that quantity expressed in a unit, an application object is the software-visible typed value, a PDO is a CANopen communication object carrying mapped application data, and a CAN frame is the data-link container placed on the bus<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-8">8</a></sup>.</p>
+<p>For the synthetic battery example used later, the path is fixed. A voltage sensor and analog-to-digital converter produce a measurement; battery-management firmware converts and validates it; the firmware represents the result as a scaled integer; that integer is stored in an object-dictionary entry; the entry is included in a transmit-PDO mapping; the CANopen stack places the mapped bytes in a CAN frame; a receiving node processes the corresponding receive PDO; and the receiving application converts the raw integer back to volts. <a href="#figure-2">Figure 2</a> shows these boundaries<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-8">8</a></sup>.</p>
+<figure class="fig" id="figure-2">
+  <div class="plate"><a href="figures/signal-path.png" title="Open the figure at full size"><img src="figures/signal-path.png" alt="Path of a measured voltage: sensor, scaling to an integer, entry in the object dictionary, PDO mapping, and CAN frame." width="1881" height="435" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 2.</strong> Measurement-to-PDO path for the synthetic BMS example. Scaling, data type, object-dictionary definition, and PDO mapping are separate decisions and must agree at producer and consumer<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-8">8</a></sup>.</figcaption>
+</figure>
+<p>The frame does not carry the text “pack voltage” or the unit volts. Both endpoints must share the object and mapping definitions. In a standardized device-profile object, part of that agreement comes from the profile. In a manufacturer-specific object such as <code>0x2000:01</code>, it comes from device documentation, an EDS/DCF, or another controlled interface definition<sup class="cite"><a href="#ref-3">3</a>, <a href="#ref-6">6</a></sup>.</p>
+
+<h2 id="node-id-can-id-and-cob-id">Node-ID, CAN-ID, and COB-ID</h2>
+<p>The <em>node-ID</em> identifies a CANopen node within the network configuration. A <em>CAN identifier</em> (CAN-ID) is the identifier transmitted in a CAN frame and used for arbitration. A <em>communication object identifier</em> (COB-ID) is the CANopen communication parameter that specifies the CAN identifier and, where applicable, associated control information for a communication object. These terms should not be interchanged: a node-ID is not itself the identifier of every frame sent by that node<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-2">2</a></sup>.</p>
+<p>CANopen’s pre-defined connection set derives default CAN-IDs for several communication objects from a function-code base and the node-ID. For node-ID 5, the default first transmit PDO is</p>
+<div class="eq">$$\texttt{TPDO1}=\texttt{0x180}+\texttt{0x05}=\texttt{0x185}.$$</div>
+<p>The default SDO request from a client to the server at node 5 is <code>0x600 + 5 = 0x605</code>; the server response is <code>0x580 + 5 = 0x585</code><sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-9">9</a></sup>. These formulas describe the pre-defined/default connection set. PDO and SDO communication parameters can be configured where the implementation and profile permit, so observed identifiers should be verified rather than inferred only from node-ID.</p>
+<p>The direction words <em>transmit</em> and <em>receive</em> are local to the node being described. TPDO1 at node 5 means the first PDO produced by node 5. Another node that consumes frame <code>0x185</code> treats the data as an RPDO input. This local perspective prevents a common documentation error in which one frame is called “TPDO” and “RPDO” without naming the node whose perspective is intended<sup class="cite"><a href="#ref-8">8</a></sup>.</p>
+
+<h2 id="the-object-dictionary">The object dictionary</h2>
+<p>The object dictionary is the central typed data model of a CANopen node. An entry is addressed by a 16-bit <em>index</em> and, for compound objects, an 8-bit <em>sub-index</em>. The notation <code>0x2000:01</code> means index <code>0x2000</code>, sub-index <code>0x01</code>. The dictionary contains communication parameters, device parameters, process values, identity information, and profile-defined objects according to the device implementation and applicable specifications<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-2">2</a></sup>.</p>
+<p>CANopen object structures include simple variables and compound arrays or records. A variable holds one typed value. An array contains multiple elements of the same data type, whereas a record groups related sub-entries that may have different data types. Access attributes describe whether an entry can be read, written, or both; a read-only measured voltage is different from a read/write configuration parameter. PDO-mapping attributes separately indicate whether an object may be included in process data<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-6">6</a></sup>.</p>
+<p><a href="#table-1">Table 1</a> gives the principal ranges. It is intentionally incomplete; reserved areas and the full normative allocation remain defined by CiA 301<sup class="cite"><a href="#ref-2">2</a></sup>.</p>
+<div class="table table--two" id="table-1" tabindex="0"><table><caption><span>Table 1.</span> Principal CANopen object-dictionary index ranges<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-2">2</a></sup>.</caption><thead><tr><th scope="col">Index range</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row"><code>0x1000–0x1FFF</code></th><td>Communication-profile area, including common device and communication objects.</td></tr>
+<tr><th scope="row"><code>0x2000–0x5FFF</code></th><td>Manufacturer-specific application objects.</td></tr>
+<tr><th scope="row"><code>0x6000–0x9FFF</code></th><td>Standardized profile objects defined by applicable device, application, or interface profiles.</td></tr>
+</tbody></table></div>
+<figure class="fig" id="figure-3">
+  <div class="plate"><a href="figures/object-dictionary.png" title="Open the figure at full size"><img src="figures/object-dictionary.png" alt="Map of the index ranges of the object dictionary, from data types through communication objects to manufacturer and profile objects." width="1881" height="786" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 3.</strong> Beginner-oriented object-dictionary index map. The complete allocation, including reserved regions, remains normative in CiA 301<sup class="cite"><a href="#ref-2">2</a></sup>.</figcaption>
+</figure>
+
+<h2 id="moving-data">Moving data</h2>
+<p>CANopen has two ways to move data, and they serve different purposes.</p>
+
+<h3 id="process-data-objects">Process data objects</h3>
+<p>A process data object (PDO) exchanges time-relevant application data. From the local node’s perspective, a transmit PDO (TPDO) is produced by that node and a receive PDO (RPDO) is consumed by it. PDO communication follows a producer/consumer model: a producer broadcasts a frame, and any correctly configured consumers may process it. A CANopen CC PDO occupies one CAN frame and carries up to 8 bytes of application data without an application-layer confirmation response<sup class="cite"><a href="#ref-8">8</a></sup>.</p>
+<p>Two sets of object-dictionary parameters must be distinguished. <em>PDO communication parameters</em> determine how the PDO communicates, including its COB-ID and transmission behavior. <em>PDO mapping parameters</em> determine which object-dictionary entries, sub-indices, and bit lengths are packed into its data field. A correct CAN-ID with an incorrect mapping can therefore produce a valid CAN frame containing semantically wrong values<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-8">8</a></sup>.</p>
+<p>Official CiA material describes event-driven, timer-driven, and SYNC-related PDO behavior. Event-driven transmission responds to a device or application event; timer-driven transmission produces periodic updates; synchronous cyclic transmission occurs according to a configured count of SYNC events; and synchronous acyclic transmission is associated with an event but aligned to SYNC behavior. The exact transmission type and timing rules are configuration parameters and should be checked in the device manual and applicable profile<sup class="cite"><a href="#ref-8">8</a>, <a href="#ref-10">10</a></sup>.</p>
+<p>PDO mappings may be fixed by the device, adjustable within profile-defined choices, or dynamically configurable. CiA describes these as static, variable, and dynamic mapping concepts. Dynamic mapping is not permission to pack arbitrary data without checks: the mapped objects must be PDO-mappable, the total length must fit the PDO, and the stack’s configuration procedure must be followed<sup class="cite"><a href="#ref-8">8</a></sup>. For CANopen CC the mapped data in one PDO cannot exceed 64 bits because the underlying Classical CAN frame carries at most 8 data bytes.</p>
+<p>PDO transmission is associated with the NMT Operational state. A node can normally be configured with SDO communication while it is Pre-operational, but its PDO process exchange is not active until it enters Operational according to the NMT model<sup class="cite"><a href="#ref-11">11</a></sup>. This is why a node may answer configuration requests while no expected process data appear on the bus.</p>
+
+<h3 id="service-data-objects">Service data objects</h3>
+<p>A service data object (SDO) provides confirmed access to object-dictionary entries. SDO communication uses a client/server model: the client requests an operation, and the server accesses its local object dictionary and returns a response or an abort indication. In CANopen terminology, an <em>upload</em> reads data from the server to the client, while a <em>download</em> writes data from the client to the server<sup class="cite"><a href="#ref-9">9</a></sup>.</p>
+<p>An expedited SDO transfer carries at most 4 data bytes in the transfer message. Larger values can use segmented transfer, and block transfer provides another mode intended for more efficient movement of larger data sets. These modes add protocol state and confirmation behavior that PDO communication does not have<sup class="cite"><a href="#ref-9">9</a></sup>. Raw SDO command bytes are not listed here, because correct command-specifier and length-bit handling should be taken from the applicable specification or an official protocol reference rather than reconstructed from memory.</p>
+<p>An SDO abort response reports that the requested transfer could not be completed, for example because an object does not exist, access is not permitted, or a value is outside an accepted condition. The numeric abort code is needed for diagnosis, but its exact interpretation should be looked up in the official CANopen specification or device documentation. Receiving an abort is therefore useful protocol information, not a malformed CAN frame<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-9">9</a></sup>.</p>
+
+<h3 id="which-one-to-use">Which one to use</h3>
+<p><a href="#table-2">Table 2</a> summarizes the beginner-level distinction. PDO is normally selected for compact, timely process exchange; SDO is selected for addressed, confirmed access to named object-dictionary entries. A real node may use both: SDO configures the device and its PDO mapping, while PDO carries the resulting operational measurements or commands<sup class="cite"><a href="#ref-8">8</a>, <a href="#ref-9">9</a></sup>.</p>
+<div class="table" id="table-2" tabindex="0"><table><caption><span>Table 2.</span> Beginner comparison of CANopen CC PDO and SDO communication<sup class="cite"><a href="#ref-8">8</a>, <a href="#ref-9">9</a>, <a href="#ref-11">11</a></sup>.</caption><thead><tr><th scope="col">Property</th><th scope="col">PDO</th><th scope="col">SDO</th></tr></thead><tbody>
+<tr><th scope="row">Purpose</th><td>Timely process values and commands</td><td>Configuration, inspection, and less time-critical data transfer</td></tr>
+<tr><th scope="row">Communication model</th><td>Producer/consumer broadcast</td><td>Client/server request and confirmed response</td></tr>
+<tr><th scope="row">Confirmation</th><td>No application-layer reply for each PDO</td><td>Response or abort indication</td></tr>
+<tr><th scope="row">Payload behavior</th><td>One CANopen CC frame, up to 8 mapped bytes</td><td>Expedited up to 4 data bytes; segmented and block modes for larger transfers</td></tr>
+<tr><th scope="row">Typical timing</th><td>Event-, timer-, or SYNC-related</td><td>Transaction-oriented and normally less time-critical</td></tr>
+<tr><th scope="row">Object-dictionary access</th><td>Carries pre-mapped objects</td><td>Addresses an index and sub-index directly</td></tr>
+<tr><th scope="row">NMT-state use</th><td>Process transmission in Operational</td><td>Used for configuration in Pre-operational and according to supported state behavior</td></tr>
+<tr><th scope="row">BMS example</th><td>Periodic voltage, current, SOC, temperature, and alarm status</td><td>Read a parameter or configure an allowed PDO setting</td></tr>
+</tbody></table></div>
+<figure class="fig" id="figure-4">
+  <div class="plate"><a href="figures/pdo-and-sdo.png" title="Open the figure at full size"><img src="figures/pdo-and-sdo.png" alt="Left: one producer broadcasts a PDO to several consumers. Right: a client asks a server for one dictionary entry and gets a response." width="1881" height="615" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 4.</strong> PDO and SDO communication paths. PDO broadcasts mapped process data; SDO addresses an object-dictionary entry through a confirmed client/server exchange<sup class="cite"><a href="#ref-8">8</a>, <a href="#ref-9">9</a></sup>.</figcaption>
+</figure>
+
+<h2 id="network-management">Network management</h2>
+<p>CANopen network management (NMT) defines the communication state of a node. The principal states are Initialization, Pre-operational, Operational, and Stopped. After initialization and boot-up, a node normally reaches Pre-operational, where configuration communication such as SDO is available while PDO communication remains inactive. An NMT command can place the node in Operational for PDO exchange or in Stopped for restricted communication behavior<sup class="cite"><a href="#ref-11">11</a></sup>.</p>
+<p>The NMT manager sends state-control commands, while NMT servers implement the commanded transitions. The NMT service uses the reserved CAN-ID defined by the communication profile, and the node-ID in the command selects one node or all addressed nodes as specified by the protocol. State changes should not be confused with application operating modes; a motor drive can be NMT Operational while its motion-control state machine still prohibits torque production<sup class="cite"><a href="#ref-3">3</a>, <a href="#ref-11">11</a></sup>.</p>
+<p>Boot-up communication announces that initialization has completed. Heartbeat supervision is different: a heartbeat producer periodically reports its NMT state, and one or more heartbeat consumers can detect that expected reports have stopped. Heartbeat loss indicates a communication or node-availability problem, but it does not identify the root cause; physical wiring, power, firmware, or configuration can all be involved<sup class="cite"><a href="#ref-11">11</a>, <a href="#ref-12">12</a></sup>.</p>
+<p>The emergency (EMCY) protocol provides an event-triggered notification of an internal error condition. It is not intended as continuous process-status telemetry, so ordinary voltage and temperature samples belong in PDOs rather than repeated EMCY messages. SYNC supplies a network synchronization event for synchronous PDO behavior, while TIME distributes a time value where supported. Their detailed timing and object definitions remain subject to the communication profile and device implementation<sup class="cite"><a href="#ref-10">10</a>, <a href="#ref-12">12</a></sup>.</p>
+<p>Ordinary heartbeat and EMCY mechanisms do not make an application functionally safe. Safety-related communication requires a safety architecture and the applicable CANopen Safety rules, discussed under <a href="#the-wider-ecosystem">The wider ecosystem</a><sup class="cite"><a href="#ref-13">13</a></sup>.</p>
+<figure class="fig" id="figure-5">
+  <div class="plate"><a href="figures/nmt-states.png" title="Open the figure at full size"><img src="figures/nmt-states.png" alt="State diagram with initialization, pre-operational, operational, and stopped, and the commands that lead from one state to another." width="1881" height="825" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 5.</strong> Simplified NMT state machine for a CANopen node. Each arrow is a command of the NMT manager, except the boot-up message, which the node sends by itself. Normative details are defined by CiA 301<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-11">11</a></sup>.</figcaption>
+</figure>
+
+<h2 id="eds-dcf-and-sym-files">EDS, DCF, and .sym files</h2>
+<p>An electronic data sheet (EDS) is a standardized CiA 306-1 text description of an unconfigured device type and its capabilities, including object-dictionary information. A device configuration file (DCF) is a standardized description of a configured device instance and can include instance-specific settings. EDS and DCF files support engineering tools, but their presence does not replace a conforming CANopen stack in the device<sup class="cite"><a href="#ref-6">6</a></sup>.</p>
+<p>A PEAK-System <code>.sym</code> file serves a different purpose. PEAK documentation describes symbol files used by PEAK tools to associate CAN identifiers and payload bit fields with readable names, formats, units, scaling, and enumerations. This format is owned by a tool vendor; it is not part of the CANopen standard and does not replace an EDS, a DCF, or CANopen protocol behavior<sup class="cite"><a href="#ref-7">7</a>, <a href="#ref-14">14</a></sup>. In practice, EDS/DCF files describe CANopen device configuration, while <code>.sym</code> files primarily help a human monitor or decode frames in compatible PEAK software.</p>
+<div class="table" id="table-3" tabindex="0"><table><caption><span>Table 3.</span> Roles of CANopen device-description and PEAK decoding files<sup class="cite"><a href="#ref-6">6</a>, <a href="#ref-7">7</a>, <a href="#ref-14">14</a></sup>.</caption><thead><tr><th scope="col">File</th><th scope="col">Standard or owner</th><th scope="col">Describes</th><th scope="col">Typical user</th></tr></thead><tbody>
+<tr><th scope="row">EDS</th><td>CiA 306-1</td><td>Generic, unconfigured CANopen device capabilities and object dictionary</td><td>CANopen configuration tool or integrator</td></tr>
+<tr><th scope="row">DCF</th><td>CiA 306-1</td><td>A configured device instance and its selected settings</td><td>Machine builder, commissioner, or configuration tool</td></tr>
+<tr><th scope="row"><code>.sym</code></th><td>PEAK-System</td><td>Symbolic interpretation of CAN identifiers and payload bit fields for PEAK tools</td><td>Bus analyst, developer, or test engineer</td></tr>
+<tr><th scope="row">Device manual</th><td>Device manufacturer</td><td>Implementation constraints, connectors, behavior, revisions, and supported objects</td><td>Integrator, maintainer, or developer</td></tr>
+</tbody></table></div>
+<p>The following EDS-style text is an illustrative fragment, not a complete device file. Its syntax follows the section-based form described by CiA 306 material, but a production file must include all required file, device, object-list, and entry information for the actual device revision<sup class="cite"><a href="#ref-6">6</a></sup>.</p>
+<pre><code>[2000]
+ParameterName=BMS Measurements
+ObjectType=0x9
+SubNumber=5
+
+[2000sub1]
+ParameterName=Pack Voltage
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+PDOMapping=1</code></pre>
+<p>The next text is an illustrative PEAK <code>.sym</code> fragment, not a complete file and not an import-tested artifact. PCAN-Symbol Editor was not available in the current macOS environment, so the fragment is limited to syntax patterns shown in official PEAK documentation and must be validated in the target PEAK tool before use<sup class="cite"><a href="#ref-7">7</a>, <a href="#ref-14">14</a></sup>.</p>
+<pre><code>FormatVersion=5.0
+Title="Illustrative CANopen BMS"
+{RECEIVE}
+[BMS_TPDO1]
+ID=185h
+DLC=8
+Var=PackVoltage unsigned 0,16
+Var=PackCurrent signed 16,16
+Var=StateOfCharge unsigned 32,8
+Var=MaxTemperature signed 40,16
+Var=AlarmFlags unsigned 56,8</code></pre>
+<p>The fragment identifies the raw fields but deliberately leaves engineering scaling to a validated project definition. It must not be interpreted as evidence that the monitored node follows CANopen: a symbol tool can decode any matching CAN frame even if no NMT, SDO, object dictionary, or CANopen device behavior exists<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-7">7</a>, <a href="#ref-14">14</a></sup>.</p>
+
+<h2 id="worked-example-a-small-battery-monitor">Worked example: a small battery monitor</h2>
+<p>This example is a synthetic lithium-ion pack-monitoring interface for teaching. It is not a battery safety specification, not a claimed CiA 418 implementation, and not a recommendation for contactor, balancing, charging, or protection control. No charge, discharge, voltage, or temperature safety limits are inferred. All five application objects are illustrative manufacturer-specific entries, as indicated by their <code>0x2000–0x5FFF</code> index range<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-15">15</a></sup>.</p>
+<p><a href="#table-4">Table 4</a> defines the synthetic data contract. Positive current means pack discharge and negative current means charge; these are example conventions, not a CANopen-wide rule. Zero offsets are used. A real project would also define update rates, timeout behavior, validity states, error substitution, and the ownership of every sign convention<sup class="cite"><a href="#ref-6">6</a>, <a href="#ref-8">8</a></sup>.</p>
+<div class="table" id="table-4" tabindex="0"><table><caption><span>Table 4.</span> Synthetic manufacturer-specific BMS object-dictionary entries used in the worked example.</caption><thead><tr><th scope="col">Entry</th><th scope="col">Meaning</th><th scope="col">Data type</th><th scope="col">Scale</th><th scope="col">Example raw value</th></tr></thead><tbody>
+<tr><th scope="row"><code>0x2000:01</code></th><td>Pack voltage</td><td>UNSIGNED16</td><td>\(0.1\ \mathrm{V}\)</td><td>523 = <code>0x020B</code></td></tr>
+<tr><th scope="row"><code>0x2000:02</code></th><td>Pack current</td><td>INTEGER16</td><td>\(0.1\ \mathrm{A}\)</td><td>−124 = <code>0xFF84</code></td></tr>
+<tr><th scope="row"><code>0x2000:03</code></th><td>State of charge</td><td>UNSIGNED8</td><td>\(1\ \%\)</td><td>78 = <code>0x4E</code></td></tr>
+<tr><th scope="row"><code>0x2000:04</code></th><td>Maximum measured temperature</td><td>INTEGER16</td><td>\(0.1\,^{\circ}\mathrm{C}\)</td><td>317 = <code>0x013D</code></td></tr>
+<tr><th scope="row"><code>0x2001:01</code></th><td>Illustrative alarm bit field</td><td>UNSIGNED8</td><td>one bit per flag</td><td>0 = <code>0x00</code></td></tr>
+</tbody></table></div>
+<p>All five entries are mapped into TPDO1. Their lengths are \(16+16+8+16+8=64\) bits, exactly 8 bytes. For node-ID 5, the pre-defined TPDO1 CAN-ID is <code>0x185</code>. Under this example’s explicitly stated least-significant-byte-first encoding, the numerical conversions are</p>
+<div class="eq">$$\begin{aligned}
+52.3\ \mathrm{V}/(0.1\ \mathrm{V}) &amp;= 523 = \texttt{0x020B} \rightarrow \texttt{0B 02}, \\
+-12.4\ \mathrm{A}/(0.1\ \mathrm{A}) &amp;= -124 = \texttt{0xFF84} \rightarrow \texttt{84 FF}, \\
+78\ \% &amp;= 78 = \texttt{0x4E}, \\
+31.7\,^{\circ}\mathrm{C}/(0.1\,^{\circ}\mathrm{C}) &amp;= 317 = \texttt{0x013D} \rightarrow \texttt{3D 01}.
+\end{aligned}$$</div>
+<p>Appending the zero alarm byte gives the eight-byte payload</p>
+<div class="eq">$$\boxed{\texttt{0B 02 84 FF 4E 3D 01 00}}.$$</div>
+<p>This packing follows the general CANopen PDO rule that mapped application objects are placed into one CANopen CC frame, while the particular object meanings and scaling remain project-specific<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-8">8</a></sup>.</p>
+<figure class="fig" id="figure-6">
+  <div class="plate"><a href="figures/payload-and-files.png" title="Open the figure at full size"><img src="figures/payload-and-files.png" alt="Top: the eight bytes of the example PDO with voltage, current, temperature, and state of charge. Bottom: what EDS, DCF, and .sym files are for." width="1881" height="885" loading="lazy" decoding="async" /></a></div>
+  <figcaption><strong>Figure 6.</strong> Byte packing for the synthetic TPDO1 payload and the distinct roles of EDS, DCF, and PEAK <code>.sym</code> files. The payload values and object indices are illustrative<sup class="cite"><a href="#ref-6">6</a>, <a href="#ref-7">7</a>, <a href="#ref-14">14</a></sup>.</figcaption>
+</figure>
+<p>A receiver reconstructs the values in the reverse order. Bytes 0–1 give <code>0x020B</code>=523, hence \(523\times0.1=52.3\ \mathrm{V}\). Bytes 2–3 give signed <code>0xFF84</code>; subtracting \(2^{16}\) gives \(65{,}412-65{,}536=-124\), hence \(-12.4\ \mathrm{A}\). Byte 4 gives <code>0x4E</code>=78 %. Bytes 5–6 give <code>0x013D</code>=317, hence \(31.7\,^{\circ}\mathrm{C}\). Byte 7 is <code>0x00</code>, so none of the example’s alarm bits is set. The receiver must apply the agreed mapping and signedness before scaling<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-8">8</a></sup>.</p>
+<p>An SDO client could read <code>0x2000:01</code> directly from node 5 by sending a correctly formed upload request on the default client-to-server CAN-ID <code>0x605</code>; the node’s SDO server would respond on <code>0x585</code> or return an abort. A writable configuration entry could similarly be downloaded if its access rights and device state permit it. This conceptual example omits command bytes intentionally; production software should rely on a tested CANopen stack and the applicable CiA specification<sup class="cite"><a href="#ref-2">2</a>, <a href="#ref-9">9</a></sup>.</p>
+
+<h2 id="profiles-and-the-battery-context">Profiles and the battery context</h2>
+<p>Profiles improve interoperability by defining reusable object meanings and behavior beyond the generic communication profile. Device profiles describe classes of devices, application profiles coordinate functions across multiple devices, and interface profiles standardize access to a particular interface. CiA 401 for generic I/O modules and CiA 402 for drives and motion control are common examples in the CANopen ecosystem<sup class="cite"><a href="#ref-3">3</a></sup>.</p>
+<p>CiA 418 addresses a CANopen CC interface for battery modules and chargers. The public CiA page identifies mandatory information including battery type, capacity, number of cells, permissible maximum charge current, and temperature, and lists additional information such as voltage and state of charge among supported profile content<sup class="cite"><a href="#ref-15">15</a></sup>. This is a narrower standardized interface; it does not define every modern battery-management architecture, chemistry-specific limit, internal estimator, protection mechanism, or vehicle integration. The synthetic objects in <a href="#table-4">Table 4</a> are therefore not presented as CiA 418 objects.</p>
+<p>Profile names and revision status must be checked before use. In particular, the withdrawn CiA 454-6 version 2.0.0 should not be used as a normative basis. An implementer should record the exact profile version, mandatory object support, optional capabilities, and tested behavior rather than claiming interoperability only from a product label<sup class="cite"><a href="#ref-3">3</a></sup>.</p>
+
+<h2 id="the-wider-ecosystem">The wider ecosystem</h2>
+<p>Layer Setting Services (LSS), specified in the CiA 305 series, support configuration of node-ID and bit-rate-related settings for devices that implement the service. LSS is especially useful when a device cannot be uniquely commissioned with fixed switches alone, but its exact workflow and identity selection must follow the device and CiA 305 documentation<sup class="cite"><a href="#ref-16">16</a></sup>.</p>
+<p>CANopen Safety is standardized in EN 50325-5 and introduces safety-related communication concepts for systems designed and assessed for functional safety. Ordinary PDOs, SDOs, heartbeat messages, and EMCY messages are not automatically safety-rated merely because they use CANopen. Safety integrity depends on the complete safety communication profile, implementation, diagnostics, timing assumptions, hardware architecture, and validation process<sup class="cite"><a href="#ref-13">13</a></sup>.</p>
+<p>CANopen FD is based on CiA 1301 and uses the larger CAN FD data field. Its application layer introduces the universal service data object (USDO) model rather than reusing the CANopen CC SDO model unchanged. CANopen FD should therefore be treated as an evolution with different service capabilities, not as CANopen CC with only a larger PDO payload<sup class="cite"><a href="#ref-17">17</a>, <a href="#ref-18">18</a></sup>. Migration requires compatible controllers, stacks, EDS/description support, tools, and device profiles.</p>
+<p>Conformance is broader than successful frame exchange. A device may answer basic SDO requests yet fail required profile behavior, state handling, timing, or object constraints. Engineering acceptance should therefore combine physical-layer testing, CANopen protocol tests, object-dictionary checks, profile-specific tests, negative tests, and documented device/EDS revision matching<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-3">3</a>, <a href="#ref-6">6</a></sup>.</p>
+
+<h2 id="commissioning-and-troubleshooting">Commissioning and troubleshooting</h2>
+<p>A conservative commissioning sequence separates physical CAN checks from CANopen configuration:</p>
+<ol>
+  <li>Obtain the exact EDS and device manual for the hardware and firmware revision; do not assume that a similarly named EDS is compatible<sup class="cite"><a href="#ref-6">6</a></sup>.</li>
+  <li>Set or discover the node-ID and bit rate using the supported hardware method or LSS procedure, and confirm that no duplicate node-ID exists<sup class="cite"><a href="#ref-16">16</a></sup>.</li>
+  <li>Check cabling, topology, termination, transceiver compatibility, and bit timing before interpreting application-layer failures<sup class="cite"><a href="#ref-5">5</a></sup>.</li>
+  <li>Observe boot-up and heartbeat traffic and verify that the reported NMT state matches the intended commissioning step<sup class="cite"><a href="#ref-11">11</a></sup>.</li>
+  <li>Keep the node Pre-operational while reading or writing permitted configuration entries through SDO<sup class="cite"><a href="#ref-9">9</a>, <a href="#ref-11">11</a></sup>.</li>
+  <li>Configure PDO communication parameters and mapping parameters according to the device and profile rules; confirm that the mapped length does not exceed 64 bits for a CANopen CC PDO<sup class="cite"><a href="#ref-8">8</a></sup>.</li>
+  <li>Command Operational and verify the expected PDO CAN-IDs, timing, payload length, scaling, signedness, units, and timeout behavior<sup class="cite"><a href="#ref-8">8</a>, <a href="#ref-11">11</a></sup>.</li>
+  <li>Monitor EMCY and heartbeat-consumer failures, while treating them as diagnostic evidence rather than a complete root-cause explanation<sup class="cite"><a href="#ref-11">11</a>, <a href="#ref-12">12</a></sup>.</li>
+</ol>
+<p>Common errors are a wrong node-ID, an unexpected configured COB-ID, a node left in Pre-operational, a disabled PDO, a mapping longer than 64 bits, an EDS/device revision mismatch, incorrect signedness, wrong byte order, or a consumer using different scaling. Another category error is treating a PEAK <code>.sym</code> file as an EDS: the symbol file may make a trace readable, but it neither configures the CANopen node nor verifies protocol conformance<sup class="cite"><a href="#ref-6">6</a>, <a href="#ref-7">7</a>, <a href="#ref-14">14</a></sup>.</p>
+<p>The practical troubleshooting order is physical layer, CAN frame presence, CANopen state, communication parameters, mapping, data type, scaling, and finally application behavior. This order avoids spending time on object definitions when the bit rate is wrong, or probing the cable when the node is correctly waiting in Pre-operational. Each observed value should remain traceable from the physical measurement through the object dictionary and payload to the receiving application<sup class="cite"><a href="#ref-5">5</a>, <a href="#ref-6">6</a>, <a href="#ref-8">8</a>, <a href="#ref-11">11</a></sup>.</p>
+
+<h2 id="takeaways">Takeaways</h2>
+<p>CANopen demonstrates how a higher layer turns raw frames into a device model. Its object dictionary gives typed names and access rules to application data; PDOs carry mapped process values; SDOs provide confirmed indexed access; NMT controls communication states; and EDS/DCF files support configuration tooling<sup class="cite"><a href="#ref-1">1</a>, <a href="#ref-6">6</a>, <a href="#ref-8">8</a>, <a href="#ref-9">9</a>, <a href="#ref-11">11</a></sup>. The battery example shows that an eight-byte frame becomes meaningful only when index, data type, signedness, byte order, scaling, units, and mapping are agreed. It also shows why a PEAK <code>.sym</code> description is useful for monitoring but is not a CANopen device definition<sup class="cite"><a href="#ref-7">7</a>, <a href="#ref-14">14</a></sup>.</p>
+
+<h2 id="sources">Sources</h2>
+<details class="sources">
+  <summary>Show the 18 sources</summary>
+  <ol>
+              <li id="ref-1">CAN in Automation, “CANopen,” 2026. <a href="https://www.can-cia.org/can-knowledge/canopen" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/canopen</a></li>
+              <li id="ref-2">CAN in Automation, “CANopen CC: CiA 301 Application Layer and Communication Profile Poster,” 2024. <a href="https://member.can-cia.org/files/canopen_poster_2024.pdf" target="_blank" rel="noopener noreferrer">member.can-cia.org/files/canopen_poster_2024.pdf</a></li>
+              <li id="ref-3">CAN in Automation, “CANopen Profiles,” 2026. <a href="https://www.can-cia.org/can-knowledge/canopen-profiles" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/canopen-profiles</a></li>
+              <li id="ref-4">International Organization for Standardization, “ISO 11898-1:2024 Road vehicles – Controller area network (CAN) – Part 1: Data link layer and physical coding sublayer,” 2024. <a href="https://www.iso.org/standard/86384.html" target="_blank" rel="noopener noreferrer">iso.org/standard/86384.html</a></li>
+              <li id="ref-5">International Organization for Standardization, “ISO 11898-2:2024 Road vehicles – Controller area network (CAN) – Part 2: High-speed medium access unit,” 2024. <a href="https://www.iso.org/standard/85120.html" target="_blank" rel="noopener noreferrer">iso.org/standard/85120.html</a></li>
+              <li id="ref-6">CAN in Automation, “CiA 306 Series: Electronic Device Description,” 2026. <a href="https://www.can-cia.org/can-knowledge/cia-306-series-electronic-device-description-edd" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/cia-306-series-electronic-device-d…</a></li>
+              <li id="ref-7">PEAK-System Technik GmbH, “PCAN-Symbol Editor 7,” 2026. <a href="https://www.peak-system.com/PCAN-Symbol-Editor-7.615.0.html?L=1" target="_blank" rel="noopener noreferrer">peak-system.com/PCAN-Symbol-Editor-7.615.0.html?L=1</a></li>
+              <li id="ref-8">CAN in Automation, “Process Data Object (PDO) Protocol,” 2026. <a href="https://www.can-cia.org/can-knowledge/pdo-protocol" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/pdo-protocol</a></li>
+              <li id="ref-9">CAN in Automation, “Service Data Object (SDO) Protocol,” 2026. <a href="https://www.can-cia.org/can-knowledge/sdo-protocol" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/sdo-protocol</a></li>
+              <li id="ref-10">CAN in Automation, “SYNC Protocol,” 2026. <a href="https://www.can-cia.org/can-knowledge/sync-protocol" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/sync-protocol</a></li>
+              <li id="ref-11">CAN in Automation, “CANopen Network Management (NMT),” 2026. <a href="https://www.can-cia.org/can-knowledge/network-management" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/network-management</a></li>
+              <li id="ref-12">CAN in Automation, “CANopen Special Function Protocols,” 2026. <a href="https://www.can-cia.org/can-knowledge/special-function-protocols" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/special-function-protocols</a></li>
+              <li id="ref-13">CAN in Automation, “Functional Safety and CANopen Safety,” 2026. <a href="https://www.can-cia.org/cia-groups/technical-groups/technical-committee/ig06/ig06-sig01-functional-safety" target="_blank" rel="noopener noreferrer">can-cia.org/cia-groups/technical-groups/technical-committee/…</a></li>
+              <li id="ref-14">PEAK-System Technik GmbH, “PCAN-Diag 2 User Manual,” PEAK-System Technik GmbH, 2024. <a href="https://www.peak-system.com/produktcd/Tools/PCAN-Diag/PCAN-DiagV2/Documentation/PCAN-Diag2_UserMan_eng.pdf" target="_blank" rel="noopener noreferrer">peak-system.com/produktcd/Tools/PCAN-Diag/PCAN-DiagV2/Docume…</a></li>
+              <li id="ref-15">CAN in Automation, “CiA 418: CANopen Device Profile for Battery Modules,” 2026. <a href="https://www.can-cia.org/can-knowledge/cia-418-canopen-device-profile-for-battery-modules" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/cia-418-canopen-device-profile-for…</a></li>
+              <li id="ref-16">CAN in Automation, “CiA 305: Layer Setting Services and Protocols,” 2026. <a href="https://www.can-cia.org/can-knowledge/cia-305-layer-setting-services-lss" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/cia-305-layer-setting-services-lss</a></li>
+              <li id="ref-17">CAN in Automation, “CANopen FD: The Art of Embedded Networking,” 2026. <a href="https://www.can-cia.org/can-knowledge/canopen-fd-the-art-of-embedded-networking" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/canopen-fd-the-art-of-embedded-net…</a></li>
+              <li id="ref-18">CAN in Automation, “Universal Service Data Object (USDO) Protocol,” 2026. <a href="https://www.can-cia.org/can-knowledge/usdo-protocol" target="_blank" rel="noopener noreferrer">can-cia.org/can-knowledge/usdo-protocol</a></li>
+  </ol>
+</details>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="More articles">
+        <a href="../can-networks/index.html"><span>Previous</span>CAN explained: how the bus works and which variant fits where</a>
+        <a href="../bms-emc-basics/index.html"><span>Next</span>EMC for battery systems: how interference works and which standards apply</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script defer src="../../assets/vendor/katex/katex.min.js?v=0.17.0"></script>
+  <script defer src="../../assets/vendor/katex/contrib/auto-render.min.js?v=0.17.0"></script>
+  <script defer src="../../js/math.js?v=20261225b"></script>
+  <script type="module" src="../../js/post.js?v=20261225b"></script>
+  <script type="module" src="../../js/main.js?v=20261225b"></script>
+</body>
+</html>
