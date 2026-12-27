@@ -158,8 +158,22 @@
 }
 .plate img { width: 100%; }
 
+/* ── Disclaimer: the one box on a page that has to be read ── */
+.disclaimer {
+  margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+  padding: clamp(1.25rem, 0.75rem + 1.6vw, 2rem);
+  border: 2px solid var(--orange);
+  border-radius: var(--round-lg);
+  background: color-mix(in srgb, var(--orange) 7%, var(--surface));
+}
+.disclaimer__title { font-size: var(--step-2); line-height: 1.2; letter-spacing: -0.022em; }
+.disclaimer__body { display: grid; gap: 1rem clamp(2rem, 4vw, 4rem); margin-top: 1rem; color: var(--ink-2); }
+.disclaimer strong { color: var(--ink); font-weight: 620; }
+@media (min-width: 60rem) { .disclaimer__body { grid-template-columns: 1fr 1fr; } }
+
 /* ── Footer ── */
 .site-footer { border-top: 1px solid var(--line); padding-block: 2.5rem; color: var(--ink-3); font-size: 0.9375rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: baseline; }
 .site-footer p { margin-right: auto; }
+.site-footer .site-footer__note { flex-basis: 100%; max-width: 64rem; margin-top: 0.75rem; font-size: var(--step--1); line-height: 1.55; }
 .site-footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }

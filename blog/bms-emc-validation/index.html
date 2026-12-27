@@ -20,11 +20,11 @@
   <meta property="og:image" content="https://gokberkkatirci.github.io/blog/bms-emc-validation/figures/validation-workflow.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <script src="../../js/theme-init.js?v=20261225b"></script>
-  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
-  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
-  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
-  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <script src="../../js/theme-init.js?v=20261227a"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261227a" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261227a" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261227a" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261227a" />
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
   <script type="application/ld+json">
@@ -111,7 +111,7 @@
 <p>For BMS components, the practical pass/fail question is not limited to whether the device remains powered. A disturbed BMS may appear to operate while its measurements, communication state, diagnostics, or control outputs are no longer trustworthy. Possible effects include cell-voltage noise or offset, current-sensor error, temperature-sensor plausibility faults, loss of communication, bus-off events, microcontroller reset, watchdog recovery, false insulation warnings, false diagnostic trouble codes, missed real faults, unintended contactor commands, blocked precharge, or unavailable charging and discharging. Some of these effects may be acceptable if they are temporary, detected, logged, and followed by automatic recovery according to the defined performance criterion. Other effects are unacceptable because they can remove a protection function, create an unsafe switching state, corrupt safety-relevant measurements, or prevent controlled shutdown. For this reason, the EMC validation of a BMS must combine electrical test levels with functional monitoring.</p>
 <p>The article covers BMS components and complete battery-system interfaces: the BMU, CMU, measurement front-end, current sensing, temperature sensing, insulation monitoring, HVIL, contactor and precharge control, balancing, low-voltage supply inputs, high-voltage battery terminals, charger or PCS interface, communication links, service interfaces, enclosure, grounding, bonding, and representative harness. The traction inverter, motor drive, charger, PCS, or DC/DC converter may be discussed as disturbance sources, connected equipment, or operating-mode dependencies, but their internal EMC design is not treated as a standalone topic. This boundary is important because a BMS can pass a narrow module test and still fail in a realistic battery-system configuration if the harness, shield termination, enclosure bond, power return path, or connected load is not representative.</p>
 <p>The approach is functional and evidence based. First, requirements must be collected from the applicable regulatory route, product family, customer specification, installation environment, and safety concept. Second, the Device Under Test (DUT) or Equipment Under Test (EUT) must be configured so that its electrical ports, harnesses, loads, supplies, communication states, and operating modes are representative of the final system. Third, the BMS must be monitored during the disturbance, not only before and after the test. Important monitoring points include cell voltage, pack voltage, current, temperature, insulation state, HVIL state, contactor feedback, precharge status, low-voltage supply, communication error counters, diagnostic memory, reset counters, watchdog state, and safety-state requests. Fourth, the result must be judged against defined functional criteria, not against informal observations such as "no visible problem."</p>
-<p>Exact numeric EMC limits are deliberately not reproduced here. EMC standards and OEM specifications define detailed limits, frequency ranges, severity levels, dwell times, modulation conditions, setups, and performance criteria, and those details must be taken from the legally applicable edition or project requirement. Reproducing protected limit tables in a public guide would be both unreliable and inappropriate. Instead, the articles in this series explain test scope, disturbance mechanism, setup logic, operating modes, monitored functions, typical failure modes, and acceptance reasoning. Where a threshold is needed, it is stated as being according to the applicable standard edition, OEM/customer requirement, or project-specific EMC test plan.</p>
+<p>Exact numeric EMC limits are deliberately not reproduced here. EMC standards and OEM specifications define detailed limits, frequency ranges, severity levels, dwell times, modulation conditions, setups, and performance criteria, and those details must be taken from the legally applicable edition or project requirement. Reproducing protected limit tables in a public guide would be both unreliable and inappropriate. Instead, the articles in this series explain test scope, disturbance mechanism, setup logic, operating modes, monitored functions, typical failure modes, and acceptance reasoning. Where a threshold is needed, it is stated as being according to the applicable standard edition, OEM/customer requirement, or project-specific EMC test plan. The tables are general examples. They do not describe a real product, test plan, or test result.</p>
 <p>The theory behind the tests and the choice of standards are covered in <a href="../bms-emc-basics/">EMC for battery systems: how interference works and which standards apply</a>. What to document is covered in <a href="../bms-emc-report/">What belongs in a BMS EMC test report</a>.</p>
 
 <h2 id="what-is-being-tested">What is being tested</h2>
@@ -541,10 +541,11 @@
       <a href="../../feed.xml">Atom feed</a>
       <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <p class="site-footer__note">This is a personal website. The content and opinions are my own and do not represent my current or former employers. Company and product names belong to their owners and appear for information only. Articles, software, and hardware designs are general information without any warranty.</p>
     </div>
   </footer>
 
-  <script type="module" src="../../js/post.js?v=20261225b"></script>
-  <script type="module" src="../../js/main.js?v=20261225b"></script>
+  <script type="module" src="../../js/post.js?v=20261227a"></script>
+  <script type="module" src="../../js/main.js?v=20261227a"></script>
 </body>
 </html>

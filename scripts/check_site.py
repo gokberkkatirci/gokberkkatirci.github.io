@@ -105,6 +105,8 @@ FORBIDDEN_PUBLIC_NAMES = {
     "id_rsa",
 }
 ALLOWED_PUBLIC_ARCHIVES = {Path("Codes/eis-fit-gui-source.zip")}
+HARDWARE_PAGES = {Path("index.html"), Path("projects/can-isospi-adapter/index.html")}
+EMPLOYER_PATTERN = re.compile(r"conductix|wampfler|munich electrification|lilium", re.I)
 MATH_PAGES = {
     Path("blog/battery-chemistries/index.html"),
     Path("blog/bms-emc-basics/index.html"),
@@ -121,7 +123,7 @@ MATH_ASSETS = {
     "../../assets/vendor/katex/katex.min.css?v=0.17.0",
     "../../assets/vendor/katex/katex.min.js?v=0.17.0",
     "../../assets/vendor/katex/contrib/auto-render.min.js?v=0.17.0",
-    "../../js/math.js?v=20261225b",
+    "../../js/math.js?v=20261227a",
 }
 FORBIDDEN_PYTHON_IMPORTS = {
     "ftplib",
@@ -379,6 +381,23 @@ def check_post_structure(pages: dict[Path, PageParser], errors: list[str]) -> No
             errors.append(f"blog/{slug}: structure changed: expected {expected}, found {actual}")
 
 
+def check_disclaimers(errors: list[str]) -> None:
+    """Keep personal projects apart from employers, and warn next to the boards."""
+    for path in public_html_files():
+        label = path.relative_to(ROOT)
+        source = path.read_text(encoding="utf-8")
+        if source.count('class="site-footer__note"') != 1:
+            errors.append(f"{label}: missing the personal-website note in the footer")
+        if label in HARDWARE_PAGES and 'class="disclaimer"' not in source:
+            errors.append(f"{label}: missing the hardware disclaimer")
+        # On the homepage, employers belong in "About me" and the CV only.
+        checked = source
+        if label == Path("index.html"):
+            checked = source.split('id="about"', 1)[0]
+        if EMPLOYER_PATTERN.search(checked):
+            errors.append(f"{label}: employer named outside About me and the CV")
+
+
 def dotted_name(node: ast.expr) -> str:
     if isinstance(node, ast.Name):
         return node.id
@@ -579,6 +598,7 @@ def main() -> int:
     pages = check_html(errors)
     check_links(pages, errors)
     check_post_structure(pages, errors)
+    check_disclaimers(errors)
     check_python_and_zip(errors)
     check_public_files(errors)
     check_vendor_integrity(errors)

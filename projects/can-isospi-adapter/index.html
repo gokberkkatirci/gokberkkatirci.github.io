@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-QNAzjxs2hi7JVmcnqzigihFrEPT0VxRW1WBDCyoob4Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-k1FGkHG3fWke8eAcReHON/qCCr239uSWgTtaXu0PYUg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="no-referrer" />
   <title>CAN and isoSPI adapters | Gökberk Katırcı</title>
-  <meta name="description" content="Two open-source USB adapters for battery management work: isolated CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files." />
+  <meta name="description" content="Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Status, specifications, commands, and design files." />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
@@ -14,18 +14,18 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Gökberk Katırcı" />
   <meta property="og:title" content="CAN and isoSPI adapters" />
-  <meta property="og:description" content="Two open-source USB adapters for battery management work: isolated CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files." />
+  <meta property="og:description" content="Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Status, specifications, commands, and design files." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gokberkkatirci.github.io/projects/can-isospi-adapter/" />
   <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/can-isospi-adapters.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <script src="../../js/theme-init.js?v=20261225b"></script>
-  <link rel="stylesheet" href="../../css/fonts.css?v=20261225b" />
-  <link rel="stylesheet" href="../../css/base.css?v=20261225b" />
-  <link rel="stylesheet" href="../../css/components.css?v=20261225b" />
-  <link rel="stylesheet" href="../../css/home.css?v=20261225b" />
-  <link rel="stylesheet" href="../../css/article.css?v=20261225b" />
+  <script src="../../js/theme-init.js?v=20261227a"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261227a" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261227a" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261227a" />
+  <link rel="stylesheet" href="../../css/home.css?v=20261227a" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261227a" />
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
   <script type="application/ld+json">
@@ -33,7 +33,8 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "CAN and isoSPI adapters",
-  "description": "Two open-source USB adapters for battery management work: isolated CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files.",
+  "description": "Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Status, specifications, commands, and design files.",
+  "license": "https://spdx.org/licenses/CERN-OHL-P-2.0.html",
   "codeRepository": "https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter",
   "url": "https://gokberkkatirci.github.io/projects/can-isospi-adapter/",
   "image": "https://gokberkkatirci.github.io/assets/images/can-isospi-adapters.png",
@@ -76,18 +77,27 @@
       <header class="post__head">
         <a href="../../index.html#hardware" class="post__back">← Hardware</a>
         <h1 class="post__title">CAN and isoSPI adapters</h1>
-        <p class="post__lede">Two USB adapters for battery work on the bench. One connects a single device, the other connects six at once, and both are isolated from the computer.</p>
+        <p class="post__lede">Two USB adapters for battery work on the bench, designed as a hobby. One connects a single device, the other is designed for six at once.</p>
         <div class="actions"><a class="btn btn--primary" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+        <p class="caption-note">Open source hardware under the <a class="link" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CERN-OHL-P v2</a>, firmware under the <a class="link" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/firmware/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</p>
       </header>
+
+      <aside class="disclaimer" aria-labelledby="disclaimer-title">
+        <h2 class="disclaimer__title" id="disclaimer-title">Personal projects, not products</h2>
+        <div class="disclaimer__body">
+          <p><strong>These are hobby designs, and the files are intended for hobby use.</strong> I make them privately, from public datasheets and application notes, as general-purpose tools for ordinary CAN and isoSPI signals. They have nothing to do with my current or former employers, their products, or their customers.</p>
+          <p><strong>Unqualified prototypes. Not intended for connection to energized high-voltage systems.</strong> The boards are not certified, and their insulation has not been tested. They come without any warranty, and anyone who builds or uses one does so at their own risk.</p>
+        </div>
+      </aside>
 
       <div class="bench">
             <figure>
               <img src="../../assets/images/can-isospi-adapter-teensy-t41.webp" alt="Rendered top view of the Teensy 4.1 adapter: six DSUB-9 connectors for CAN along the bottom edge and six green isoSPI terminals along the top edge" width="1500" height="871" decoding="async" />
-              <figcaption><strong>Teensy 4.1 adapter</strong>, 216 × 120 mm</figcaption>
+              <figcaption><strong>Teensy 4.1 adapter</strong>, 216 × 120 mm (rendering)</figcaption>
             </figure>
             <figure class="bench__small">
               <img src="../../assets/images/can-isospi-adapter-nano-v2.webp" alt="Rendered top view of the Nano R4 adapter: one CAN screw terminal on the left, two green isoSPI terminals on the right, and a blue Arduino Nano R4 in the middle" width="839" height="690" decoding="async" />
-              <figcaption><strong>Nano R4 adapter</strong>, 82 × 64 mm</figcaption>
+              <figcaption><strong>Nano R4 adapter</strong>, 82 × 64 mm (rendering of V2)</figcaption>
             </figure>
           </div>
 
@@ -97,9 +107,10 @@
           <ol>
             <li><a href="#what-they-are-for">What they are for</a></li>
             <li><a href="#the-two-boards">The two boards</a></li>
+            <li><a href="#status">What has been built and tested</a></li>
             <li><a href="#talking-to-the-adapter">Talking to the adapter</a></li>
             <li><a href="#what-to-know">What to know</a></li>
-            <li><a href="#design-files">Design files</a></li>
+            <li><a href="#design-files">Design files and license</a></li>
           </ol>
         </details>
         <div class="post__content">
@@ -128,6 +139,22 @@
 <tr><th scope="row">Board</th><td>82 × 64 mm, 4 layers</td><td>216 × 120 mm, 6 layers</td></tr>
 </tbody></table></div>
 
+<h2 id="status">What has been built and tested</h2>
+<p>The Nano R4 adapter exists as a real board and works on my bench. The Teensy 4.1 adapter has not been produced yet.</p>
+<div class="table" tabindex="0"><table>
+<caption>Status in December 2026</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Nano R4 adapter</th><th scope="col">Teensy 4.1 adapter</th></tr></thead>
+<tbody>
+<tr><th scope="row">Schematic and layout</th><td>Finished (V2)</td><td>Finished (T41-R0D)</td></tr>
+<tr><th scope="row">KiCad rule checks</th><td>Passed</td><td>Passed</td></tr>
+<tr><th scope="row">Real board</th><td>Built as revision R0E; V2 not built yet</td><td>Not built yet</td></tr>
+<tr><th scope="row">CAN</th><td>Works</td><td>Not tested</td></tr>
+<tr><th scope="row">isoSPI</th><td>Works on MAIN after a correction by hand; AUX not tested</td><td>Not tested</td></tr>
+<tr><th scope="row">Signal quality and long-term tests</th><td>Open</td><td>Open</td></tr>
+<tr><th scope="row">Insulation test</th><td>Not done</td><td>Not done</td></tr>
+</tbody></table></div>
+<p>The first real boards also showed a mistake. In revision R0E, the isoSPI transformers were connected at the center tap instead of the end of the winding. The pulses were too weak, and the cell monitors did not answer. After I rewired the transformer by hand, the MAIN port read the connected monitors correctly. V2 has the corrected connection in the layout.</p>
+
 <h2 id="talking-to-the-adapter">Talking to the adapter</h2>
 <p>The adapter appears as a serial port and answers to short lines of text. These commands open the CAN bus at 500 kbit/s, send one frame, and exchange twelve bytes with a cell monitor on the MAIN port:</p>
 <pre><code>CAN OPEN 500
@@ -137,16 +164,21 @@ ISO XFER MAIN 1000000 1 000407C2FFFFFFFFFFFFFFFF</code></pre>
 <p>The firmware only moves the bytes. Building the monitor commands and checking the checksums (PEC) is the job of the script on the computer. The repository has a user manual for each board, a guide to CAN, and a description of the protocol.</p>
 
 <h2 id="what-to-know">What to know before you build one</h2>
-<p class="notice">The insulation of these adapters is not guaranteed. Use them carefully with high-voltage systems.</p>
+<p class="notice"><strong>Unqualified engineering prototypes. Not intended for connection to energized high-voltage systems.</strong></p>
 <ul>
   <li>The transformers are specified for 1,000 V DC working voltage with basic insulation. That is the rating of the part, not of the complete board.</li>
   <li>The CAN ports are meant for low-voltage networks.</li>
   <li>Use the files of V2 and T41-R0D only. Earlier revisions have a wiring fault at the isoSPI transformers, and the Teensy revisions R0A to R0C also connect 5 V outputs to 3.3 V inputs.</li>
 </ul>
 
-<h2 id="design-files">Design files</h2>
+<h2 id="design-files">Design files and license</h2>
 <p>The repository contains the KiCad projects, the firmware, and fabrication files, together with the design decisions, the parts list, and the reports of the checks.</p>
-<p>A license for reuse has not been chosen yet. Until then, standard copyright applies: you can read and study everything, but please ask before you build on it.</p>
+<p>The adapters are open source hardware, shared as hobby designs. You may use, study, change, build, and sell them.</p>
+<ul>
+  <li><strong>Hardware and documentation:</strong> <a href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P v2)</a>. Keep the license notices, and note what you changed and when.</li>
+  <li><strong>Firmware and host tools:</strong> <a href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/firmware/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</li>
+</ul>
+<p>Both licenses exclude any warranty. They allow you to build the boards; they do not make the boards safe or certified for your use.</p>
 <div class="actions"><a class="btn btn--primary" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter" target="_blank" rel="noopener noreferrer">Open the repository</a></div>
 
         </div>
@@ -161,10 +193,11 @@ ISO XFER MAIN 1000000 1 000407C2FFFFFFFFFFFFFFFF</code></pre>
       <a href="../../feed.xml">Atom feed</a>
       <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <p class="site-footer__note">This is a personal website. The content and opinions are my own and do not represent my current or former employers. Company and product names belong to their owners and appear for information only. Articles, software, and hardware designs are general information without any warranty.</p>
     </div>
   </footer>
 
-  <script type="module" src="../../js/post.js?v=20261225b"></script>
-  <script type="module" src="../../js/main.js?v=20261225b"></script>
+  <script type="module" src="../../js/post.js?v=20261227a"></script>
+  <script type="module" src="../../js/main.js?v=20261227a"></script>
 </body>
 </html>

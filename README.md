@@ -1,12 +1,14 @@
 # Gökberk Katırcı Personal Website
 
-Static GitHub Pages website for technical articles, publications, professional experience, open hardware, and public Python projects. Plain HTML, CSS, and JavaScript: no build step, no framework, no external requests.
+Static GitHub Pages website for technical articles, publications, professional experience, hobby hardware designs, and public Python projects. Plain HTML, CSS, and JavaScript: no build step, no framework, no external requests.
 
 ## Professional Profile
 
-The homepage introduces battery and test-system engineering: low- and high-voltage test systems, wiring harness design, PCB testing, test data acquisition software, CAN and isoSPI adapters, and lifetime aging simulations.
+The homepage introduces battery and test-system engineering: low- and high-voltage test systems, wiring harness design, PCB testing, test data acquisition software, and lifetime aging simulations. The hardware, software, and articles are personal projects and are kept apart from these professional fields.
 
-The engineering section summarizes fields of work; the hardware section presents the public CAN and isoSPI adapter repository; the projects section links to public source code. Keep the introduction, engineering section, timeline, English/German/Turkish CV summaries, and search metadata consistent when updating the profile. Employers appear by name, job title, and dates only: no internal projects, products, customers, or test results.
+The engineering section summarizes fields of work; the hardware section presents the public CAN and isoSPI adapter repository; the projects section links to public source code. Keep the introduction, engineering section, timeline, English/German/Turkish CV summaries, and search metadata consistent when updating the profile. Employers appear only in "About me" and the CV, by name, job title, and dates: no internal projects, products, customers, or test results. The checker rejects employer names anywhere else.
+
+Every page carries the personal-website note in the footer, and every page that shows the boards carries the hardware disclaimer. State for each board what has really been built and tested, with its revision, and keep that in line with the adapter repository.
 
 ## Local Preview
 
@@ -68,4 +70,4 @@ zip -r -FS eis-fit-gui-source.zip eis-fit-gui -x '*/__pycache__/*' '*.pyc'
 
 ## License
 
-The MIT License in `LICENSE` covers the source code. Article texts, figures, and photographs are © Gökberk Katırcı, all rights reserved, unless a caption or `assets/THIRD_PARTY.md` says otherwise.
+The MIT License in `LICENSE` covers the source code of this repository. The adapter designs have their own licenses in the [adapter repository](https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter): CERN-OHL-P v2 for the hardware and MIT for the firmware. Article texts, figures, and photographs are © Gökberk Katırcı, all rights reserved, unless a caption or `assets/THIRD_PARTY.md` says otherwise.
