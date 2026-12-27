@@ -23,6 +23,7 @@ Open `http://127.0.0.1:8000/`.
 - `index.html`: homepage with the impedance explorer, work, hardware, software, articles, publications, and CV
 - `blog/`: article index grouped by topic, and one folder per article with its figures
 - `projects/`: pages for the software tools and the CAN and isoSPI adapters
+- `privacy/`: privacy notice, linked in every footer; update it before adding cookies, analytics, forms, or outside resources
 - `Codes/`: public source code and downloadable GUI package
 - `css/base.css`: colors for light and dark, type, layout, header, footer
 - `css/components.css`: buttons, lists, cards, tables, figures

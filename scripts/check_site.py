@@ -123,7 +123,7 @@ MATH_ASSETS = {
     "../../assets/vendor/katex/katex.min.css?v=0.17.0",
     "../../assets/vendor/katex/katex.min.js?v=0.17.0",
     "../../assets/vendor/katex/contrib/auto-render.min.js?v=0.17.0",
-    "../../js/math.js?v=20261227a",
+    "../../js/math.js?v=20261227b",
 }
 FORBIDDEN_PYTHON_IMPORTS = {
     "ftplib",
@@ -388,6 +388,8 @@ def check_disclaimers(errors: list[str]) -> None:
         source = path.read_text(encoding="utf-8")
         if source.count('class="site-footer__note"') != 1:
             errors.append(f"{label}: missing the personal-website note in the footer")
+        if source.count('privacy/index.html">Privacy</a>') != 1:
+            errors.append(f"{label}: missing the privacy link in the footer")
         if label in HARDWARE_PAGES and 'class="disclaimer"' not in source:
             errors.append(f"{label}: missing the hardware disclaimer")
         # On the homepage, employers belong in "About me" and the CV only.
