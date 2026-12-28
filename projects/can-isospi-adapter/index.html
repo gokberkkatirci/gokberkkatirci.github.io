@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../../css/fonts.css?v=20261227b" />
   <link rel="stylesheet" href="../../css/base.css?v=20261227b" />
   <link rel="stylesheet" href="../../css/components.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/home.css?v=20261227b" />
+  <link rel="stylesheet" href="../../css/home.css?v=20261228a" />
   <link rel="stylesheet" href="../../css/article.css?v=20261227b" />
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
@@ -96,8 +96,8 @@
               <figcaption><strong>Teensy 4.1 adapter</strong>, 216 × 120 mm (rendering)</figcaption>
             </figure>
             <figure class="bench__small">
-              <img src="../../assets/images/can-isospi-adapter-nano-v2.webp" alt="Rendered top view of the Nano R4 adapter: one CAN screw terminal on the left, two green isoSPI terminals on the right, and a blue Arduino Nano R4 in the middle" width="839" height="690" decoding="async" />
-              <figcaption><strong>Nano R4 adapter</strong>, 82 × 64 mm (rendering of V2)</figcaption>
+              <img src="../../assets/images/can-isospi-adapter-nano-v3.webp" alt="Rendered top view of the Nano R4 adapter: one CAN screw terminal on the left, two green isoSPI terminals on the right, and a blue Arduino Nano R4 in the middle" width="950" height="556" decoding="async" />
+              <figcaption><strong>Nano R4 adapter</strong>, 93.5 × 46 mm (rendering of V3)</figcaption>
             </figure>
           </div>
 
@@ -128,7 +128,7 @@
 <p>The small one is for a single device on the bench. The large one is for test systems with several devices: port N for CAN sits directly opposite port N for isoSPI, and the same number appears on the board, in the schematic, and in the firmware.</p>
 <div class="table" tabindex="0"><table>
 <caption>Specifications of the two adapters</caption>
-<thead><tr><th scope="col">Property</th><th scope="col">Nano R4 adapter (V2)</th><th scope="col">Teensy 4.1 adapter (T41-R0D)</th></tr></thead>
+<thead><tr><th scope="col">Property</th><th scope="col">Nano R4 adapter (V3)</th><th scope="col">Teensy 4.1 adapter (T41-R0D)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Controller</th><td>Arduino Nano R4, socketed</td><td>Teensy 4.1, socketed</td></tr>
 <tr><th scope="row">USB</th><td>USB-C of the Nano</td><td>USB-C on the board for power and data</td></tr>
@@ -136,24 +136,25 @@
 <tr><th scope="row">CAN isolation</th><td>ISO1042 with an isolated 5 V supply</td><td>ISO1042 and an isolated 5 V supply on every port</td></tr>
 <tr><th scope="row">CAN termination</th><td>120 Ω, slide switch</td><td>120 Ω, slide switch on every port</td></tr>
 <tr><th scope="row">isoSPI ports</th><td>2 (MAIN and AUX), one ADBMS6822</td><td>6, three ADBMS6822</td></tr>
-<tr><th scope="row">Board</th><td>82 × 64 mm, 4 layers</td><td>216 × 120 mm, 6 layers</td></tr>
+<tr><th scope="row">Board</th><td>93.5 × 46 mm, 4 layers</td><td>216 × 120 mm, 6 layers</td></tr>
 </tbody></table></div>
 
 <h2 id="status">What has been built and tested</h2>
-<p>The Nano R4 adapter exists as a real board and works on my bench. The Teensy 4.1 adapter has not been produced yet.</p>
+<p>The Nano R4 adapter exists as a real board in revision R0E and works on my bench. The Teensy 4.1 adapter has not been produced yet.</p>
 <div class="table" tabindex="0"><table>
 <caption>Status in December 2026</caption>
 <thead><tr><th scope="col">Step</th><th scope="col">Nano R4 adapter</th><th scope="col">Teensy 4.1 adapter</th></tr></thead>
 <tbody>
-<tr><th scope="row">Schematic and layout</th><td>Finished (V2)</td><td>Finished (T41-R0D)</td></tr>
+<tr><th scope="row">Schematic and layout</th><td>Finished (V3)</td><td>Finished (T41-R0D)</td></tr>
 <tr><th scope="row">KiCad rule checks</th><td>Passed</td><td>Passed</td></tr>
-<tr><th scope="row">Real board</th><td>Built as revision R0E; V2 not built yet</td><td>Not built yet</td></tr>
+<tr><th scope="row">Real board</th><td>Built as revision R0E; V2 and V3 not built yet</td><td>Not built yet</td></tr>
 <tr><th scope="row">CAN</th><td>Works</td><td>Not tested</td></tr>
 <tr><th scope="row">isoSPI</th><td>Works on MAIN after a correction by hand; AUX not tested</td><td>Not tested</td></tr>
 <tr><th scope="row">Signal quality and long-term tests</th><td>Open</td><td>Open</td></tr>
 <tr><th scope="row">Insulation test</th><td>Not done</td><td>Not done</td></tr>
 </tbody></table></div>
 <p>The first real boards also showed a mistake. In revision R0E, the isoSPI transformers were connected at the center tap instead of the end of the winding. The pulses were too weak, and the cell monitors did not answer. After I rewired the transformer by hand, the MAIN port read the connected monitors correctly. V2 has the corrected connection in the layout.</p>
+<p>V3 has the same circuit and parts as V2 on a new layout. The board is wider but lower and takes 18% less area. The capacitors sit next to the pins they serve, no via overlaps a surface-mount pad anymore, and the gap between the CAN side and the USB side is larger. I compared both layouts in a simulation; there is no measurement on a real V3 board yet. The <a href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/docs/v3.md" target="_blank" rel="noopener noreferrer">V3 notes</a> list the changes and the results.</p>
 
 <h2 id="talking-to-the-adapter">Talking to the adapter</h2>
 <p>The adapter appears as a serial port and answers to short lines of text. These commands open the CAN bus at 500 kbit/s, send one frame, and exchange twelve bytes with a cell monitor on the MAIN port:</p>
@@ -168,7 +169,8 @@ ISO XFER MAIN 1000000 1 000407C2FFFFFFFFFFFFFFFF</code></pre>
 <ul>
   <li>The transformers are specified for 1,000 V DC working voltage with basic insulation. That is the rating of the part, not of the complete board.</li>
   <li>The CAN ports are meant for low-voltage networks.</li>
-  <li>Use the files of V2 and T41-R0D only. Earlier revisions have a wiring fault at the isoSPI transformers, and the Teensy revisions R0A to R0C also connect 5 V outputs to 3.3 V inputs.</li>
+  <li>On V3, use nylon screws in the two mounting holes next to the isoSPI terminals. Metal screws would sit too close to the terminals.</li>
+  <li>Use the files of V3 and T41-R0D. Revisions before V2 and T41-R0D have a wiring fault at the isoSPI transformers, and the Teensy revisions R0A to R0C also connect 5 V outputs to 3.3 V inputs.</li>
 </ul>
 
 <h2 id="design-files">Design files and license</h2>

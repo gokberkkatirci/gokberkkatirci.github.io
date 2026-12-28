@@ -131,7 +131,7 @@
 }
 .bench figcaption { margin-top: 1rem; font-size: 0.9375rem; color: var(--ink-2); }
 .bench figcaption strong { color: var(--ink); font-weight: 620; }
-.bench__small img { width: 41.6%; }
+.bench__small img { width: 47.1%; }
 .boards { display: grid; gap: 2.5rem clamp(2rem, 4vw, 4rem); margin-top: 2.5rem; }
 .boards h3 { margin-bottom: 1rem; font-size: var(--step-2); letter-spacing: -0.02em; }
 
@@ -146,7 +146,7 @@
 .hardware .actions { margin-top: 2.5rem; }
 
 @media (min-width: 48rem) {
-  .bench { grid-template-columns: 224fr 93fr; align-items: end; justify-content: space-between; gap: 6%; }
+  .bench { grid-template-columns: 224fr 105.6fr; align-items: end; justify-content: space-between; gap: 6%; }
   .bench__small img { width: 100%; }
   .boards, .hardware__note { grid-template-columns: 1fr 1fr; }
 }
