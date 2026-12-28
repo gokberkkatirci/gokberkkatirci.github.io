@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-GMAtb4uVI765stDyrLuFPCcO4Jd/kPgMHP16ClzN/fI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Guitar electronics | Gökberk Katırcı</title>
+  <meta name="description" content="Open-source hobby design: control boards for electric guitars. Any passive pickup connects with screw terminals, and the popular mods sit in push-pull knobs. Nothing in the guitar has to be soldered." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://gokberkkatirci.github.io/projects/guitar-electronics/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Gökberk Katırcı" />
+  <meta property="og:title" content="Guitar electronics" />
+  <meta property="og:description" content="Open-source hobby design: control boards for electric guitars. Any passive pickup connects with screw terminals, and the popular mods sit in push-pull knobs. Nothing in the guitar has to be soldered." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gokberkkatirci.github.io/projects/guitar-electronics/" />
+  <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/guitar-electronics.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script src="../../js/theme-init.js?v=20261227b"></script>
+  <link rel="stylesheet" href="../../css/fonts.css?v=20261227b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261227b" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261227b" />
+  <link rel="stylesheet" href="../../css/home.css?v=20261228b" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261227b" />
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Guitar electronics",
+  "description": "Open-source hobby design: control boards for electric guitars. Any passive pickup connects with screw terminals, and the popular mods sit in push-pull knobs. Nothing in the guitar has to be soldered.",
+  "license": "https://spdx.org/licenses/CERN-OHL-P-2.0.html",
+  "codeRepository": "https://github.com/gokberkkatirci/guitar-electronics",
+  "url": "https://gokberkkatirci.github.io/projects/guitar-electronics/",
+  "image": "https://gokberkkatirci.github.io/assets/images/guitar-electronics.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Gökberk Katırcı",
+    "url": "https://gokberkkatirci.github.io/"
+  },
+  "programmingLanguage": "Python"
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../index.html" class="nav__brand" aria-label="Gökberk Katırcı, home">GK</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../../index.html#engineering" class="nav__link">Work</a></li>
+        <li><a href="../../index.html#hardware" class="nav__link" aria-current="true">Hardware</a></li>
+        <li><a href="../../index.html#projects" class="nav__link">Software</a></li>
+        <li><a href="../../index.html#blog" class="nav__link">Articles</a></li>
+        <li><a href="../../index.html#publications" class="nav__link">Publications</a></li>
+        <li><a href="../../index.html#cv" class="nav__link">CV</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.75" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7.5h16" /><path d="M3 14.5h16" /></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article class="post wrap">
+      <header class="post__head">
+        <a href="../../index.html#guitar-electronics" class="post__back">← Hardware</a>
+        <h1 class="post__title">Guitar electronics</h1>
+        <p class="post__lede">Control boards for S-type, T-type, and singlecut guitars. Any passive pickup connects with a small screwdriver, and the sounds that usually take a rewiring are one pull of a knob away. Nothing in the guitar has to be soldered.</p>
+        <div class="actions"><a class="btn btn--primary" href="https://github.com/gokberkkatirci/guitar-electronics" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+        <p class="caption-note">Open source hardware under the <a class="link" href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CERN-OHL-P v2</a>, scripts under the <a class="link" href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/tools/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</p>
+      </header>
+
+      <figure class="showcase">
+        <img src="../../assets/images/guitar-electronics-boards.webp" alt="Rendering of four black circuit boards with push-pull potentiometers, lever switches, and green screw terminals: S-type, singlecut, T-type, and the small round board for a toggle switch" width="2000" height="1103" decoding="async" />
+        <figcaption><strong>The boards with all parts:</strong> S-type at the top left, T-type below it, singlecut on the right with its toggle switch board (rendering)</figcaption>
+      </figure>
+
+      <aside class="disclaimer" aria-labelledby="disclaimer-title">
+        <h2 class="disclaimer__title" id="disclaimer-title">A personal project, not a product</h2>
+        <div class="disclaimer__body">
+          <p><strong>Designed and simulated, not built yet.</strong> All pictures are renderings of the real board files. A few part dimensions still have to be measured on real parts before anyone orders the boards.</p>
+          <p><strong>This is a hobby design, and the files are intended for hobby use.</strong> It has nothing to do with my current or former employers, or with any maker of guitars or pickups. It comes without any warranty.</p>
+        </div>
+      </aside>
+
+      <div class="post__layout">
+        <details class="toc" id="toc">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#connecting-the-pickups">Connecting the pickups</a></li>
+            <li><a href="#sounds-in-the-knobs">The sounds in the knobs</a></li>
+            <li><a href="#the-boards">The boards</a></li>
+            <li><a href="#status">What has been checked</a></li>
+            <li><a href="#what-to-know">What to know</a></li>
+            <li><a href="#design-files">Design files and license</a></li>
+          </ol>
+        </details>
+        <div class="post__content">
+<p>The control cavity of an electric guitar is usually wired by hand, with a soldering iron, from lug to lug. Every new pickup and every new switching idea means heating the same joints again. These boards replace that wiring. The potentiometers and the selector switch sit on one circuit board in the shape of the cavity, and everything that comes from outside is clamped with a screw.</p>
+
+<h2 id="connecting-the-pickups">Connecting the pickups</h2>
+<p>Take any stranded hook-up wire of 0.25 or 0.34 mm² (AWG 24 or 22), crimp a ferrule on its end, push it into the terminal, and tighten the screw. Every terminal is labeled on the board. To try another pickup, open the screws again.</p>
+<figure class="fig"><div class="plate plate--fit"><img src="../../assets/images/guitar-electronics-ferrules.webp" alt="Rendering of a green four-way screw terminal. Three wires with turquoise ferrules are inserted; the red one still shows its metal sleeve" width="1500" height="718" loading="lazy" decoding="async" /></div><figcaption><strong>Four pickup wires with ferrules.</strong> Three are in the terminal; the red one still shows its metal sleeve.</figcaption></figure>
+<p>The boards take passive single coils and humbuckers of any maker. Wire colors differ from maker to maker, so the terminals are named after what the wire does:</p>
+<div class="table" tabindex="0"><table>
+<caption>Which pickup wire goes where</caption>
+<thead><tr><th scope="col">Terminal</th><th scope="col">Humbucker with four wires</th><th scope="col">Humbucker with two wires</th><th scope="col">Single coil</th></tr></thead>
+<tbody>
+<tr><th scope="row">HOT</th><td>Output wire</td><td>Center wire</td><td>Output wire</td></tr>
+<tr><th scope="row">TAP</th><td>The two wires that link the coils</td><td>Empty</td><td>Empty</td></tr>
+<tr><th scope="row">COLD</th><td>Wire at the ground end</td><td>Braid</td><td>Ground wire</td></tr>
+<tr><th scope="row">SHLD</th><td>Bare wire or braid</td><td>Empty</td><td>Braid, if there is one</td></tr>
+</tbody></table></div>
+<p>On the singlecut, the two linking wires go into separate terminals, TAP1 and TAP2. The output jack, the ground wire of the bridge, and the shielding of the cavity have their own terminals on every board.</p>
+<figure class="fig"><div class="plate plate--fit"><img src="../../assets/images/guitar-electronics-wires.webp" alt="Rendering of the S-type board with all cables: cavity shield, bridge ground, output jack, bridge pickup, neck pickup, and middle pickup" width="1500" height="1219" loading="lazy" decoding="async" /></div><figcaption><strong>The S-type board with every cable it needs.</strong> Six connections, all of them with screws.</figcaption></figure>
+
+<h2 id="sounds-in-the-knobs">The sounds in the knobs</h2>
+<p>Every knob is also a push-pull switch. Pushed in, the guitar works as usual. Pulled up, or with one of the special controls, the board does what would otherwise need extra switches and new wiring under the pickguard.</p>
+<div class="table" tabindex="0"><table>
+<caption>Built-in modifications. The levels come from the simulation.</caption>
+<thead><tr><th scope="col">Modification</th><th scope="col">What you hear</th><th scope="col">How to get it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Out of phase</th><td>Two pickups work against each other: thin and nasal, at least 4 dB quieter</td><td>Pull a knob on the S-type, both T-types, and the singlecut</td></tr>
+<tr><th scope="row">Coil split</th><td>One coil of a humbucker plays alone: a brighter single-coil sound, 4 to 6 dB quieter</td><td>Pull a knob, on every board with a humbucker; the S-type HSH also splits by itself in positions 2 and 4</td></tr>
+<tr><th scope="row">Both pickups in series</th><td>Louder and fuller, by 5 to 6 dB</td><td>Lever position 5 on the T-type with 4 sounds; pull a knob on the singlecut</td></tr>
+<tr><th scope="row">High-pass filter (bass cut)</th><td>Thins out the lows and leaves the highs alone</td><td>Turn the third knob of the S-type HSH</td></tr>
+<tr><th scope="row">Blower</th><td>The bridge pickup goes straight to the jack, past every knob: clearly more treble</td><td>Pull the volume knob of the S-type HSH; on the singlecut with an extra switch</td></tr>
+<tr><th scope="row">Neck pickup always on</th><td>Adds combinations such as neck and bridge together</td><td>Pull a knob on both S-types</td></tr>
+<tr><th scope="row">Treble bleed</th><td>Keeps the highs when you turn the volume down</td><td>Always active, on every volume control</td></tr>
+</tbody></table></div>
+<p>How loud, how bright, and how quiet in terms of hum each position is, for every guitar, is on the <a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/analysis.md" target="_blank" rel="noopener noreferrer">sound analysis</a> page of the repository.</p>
+
+<h2 id="the-boards">The boards</h2>
+<p>There are five main boards for three body shapes. S-type, T-type, and singlecut describe the shape of the guitar, not a brand.</p>
+<div class="table" tabindex="0"><table>
+<caption>The five main boards. Depth is what the control cavity needs.</caption>
+<thead><tr><th scope="col">Board</th><th scope="col">Pickups</th><th scope="col">Controls</th><th scope="col">Size, mm</th><th scope="col">Depth, mm</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/guitars/s-type.md" target="_blank" rel="noopener noreferrer">S-type</a></th><td>Humbucker and 2 single coils, or 3 single coils</td><td>3 knobs, 5-way lever</td><td>107.9 × 49.4</td><td>34</td></tr>
+<tr><th scope="row"><a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/guitars/s-type-hsh.md" target="_blank" rel="noopener noreferrer">S-type HSH</a></th><td>2 humbuckers, with or without a single coil between them</td><td>3 knobs, 5-way lever</td><td>107.9 × 49.4</td><td>34</td></tr>
+<tr><th scope="row"><a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/guitars/t-type.md" target="_blank" rel="noopener noreferrer">T-type</a></th><td>2 single coils or humbuckers</td><td>2 knobs, 3-way lever</td><td>131.1 × 22.6</td><td>38</td></tr>
+<tr><th scope="row"><a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/guitars/t-type-4-sounds.md" target="_blank" rel="noopener noreferrer">T-type with 4 sounds</a></th><td>2 single coils or humbuckers</td><td>2 knobs, 5-way lever</td><td>131.1 × 22.6</td><td>38</td></tr>
+<tr><th scope="row"><a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/guitars/singlecut.md" target="_blank" rel="noopener noreferrer">Singlecut</a></th><td>2 humbuckers</td><td>4 knobs, toggle switch on its own small board</td><td>106.8 × 67.5</td><td>34</td></tr>
+</tbody></table></div>
+<figure class="fig"><div class="plate plate--fit"><img src="../../assets/images/guitar-electronics-s-type.webp" alt="Rendering of an S-type guitar body with a see-through pickguard. The circuit board sits below the three knobs and the lever switch" width="1600" height="1107" loading="lazy" decoding="async" /></div><figcaption><strong>The S-type board behind a see-through pickguard.</strong> The outline follows the control cavity. The guitar body is a simplified drawing.</figcaption></figure>
+<figure class="fig"><div class="plate plate--fit"><img src="../../assets/images/guitar-electronics-cutaway.webp" alt="Rendering of a T-type control cavity, sawn open. Potentiometers, lever switch, and wires fit into 38.1 millimeters of depth, with 5.6 millimeters left for the wires" width="1600" height="671" loading="lazy" decoding="async" /></div><figcaption><strong>The T-type cavity, sawn open.</strong> The wires pass through the 5.6 mm below the potentiometers, so this guitar needs the full depth of 38 mm.</figcaption></figure>
+
+<h2 id="status">What has been checked</h2>
+<p>Everything so far happened on the computer. The next step is a real board.</p>
+<div class="table" tabindex="0"><table>
+<caption>Status in December 2026, revision A</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Schematics and layouts</th><td>Finished for all nine boards, including the small upright ones for potentiometers and switches; KiCad rule checks passed</td></tr>
+<tr><th scope="row">Circuit simulation (SPICE)</th><td>All 248 switch positions, every knob, and the spare terminals do what they should</td></tr>
+<tr><th scope="row">Fit in the guitar</th><td>Boards, parts, and every wire checked against control cavities from published plans</td></tr>
+<tr><th scope="row">Measurements on real parts</th><td>Open, above all the lever switch: its lug spacing was estimated from photos</td></tr>
+<tr><th scope="row">Real board</th><td>Not built yet</td></tr>
+</tbody></table></div>
+
+<h2 id="what-to-know">What to know before you build one</h2>
+<ul>
+  <li><strong>Some soldering remains, but on the bench.</strong> The guitar itself needs none. An assembly service can fit the small parts, terminals, and potentiometers. What is left is 10 joints per knob and 16 for the lever switch.</li>
+  <li><strong>A coil split needs a humbucker with four wires.</strong> With two wires, the pickup works normally but cannot be split.</li>
+  <li><strong>Out of phase and series</strong> need a neck pickup with its own shield wire on the T-types and the singlecut. Otherwise its metal cover hums when you touch it.</li>
+  <li><strong>White ferrules usually do not fit.</strong> They are made for 0.5 mm² wire, and their collar is too wide for terminals that sit 2.54 mm apart.</li>
+  <li><strong>Some finer options are small jumpers on the board</strong>, such as 50s wiring or a blend knob. Changing one takes a small cut with a knife and a drop of solder, before the board goes into the guitar.</li>
+  <li><strong>Guitars differ.</strong> Print the <a href="https://github.com/gokberkkatirci/guitar-electronics/tree/main/docs/templates" target="_blank" rel="noopener noreferrer">paper template</a> at full size, try it in your cavity, and work through the <a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/verify-before-ordering.md" target="_blank" rel="noopener noreferrer">list of things to verify</a> before you order anything.</li>
+</ul>
+
+<h2 id="design-files">Design files and license</h2>
+<p>The repository contains the KiCad projects, schematics as PDF, fabrication and assembly files, parts lists, the simulation, and guides for <a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/assembly.md" target="_blank" rel="noopener noreferrer">assembly</a> and <a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/docs/wiring.md" target="_blank" rel="noopener noreferrer">wiring</a>, with one page for each guitar.</p>
+<p>You may use, study, change, build, and sell the boards.</p>
+<ul>
+  <li><strong>Hardware, pictures, and documentation:</strong> <a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P v2)</a>. Keep the license notices, and note what you changed and when.</li>
+  <li><strong>Scripts:</strong> <a href="https://github.com/gokberkkatirci/guitar-electronics/blob/main/tools/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</li>
+</ul>
+<div class="actions"><a class="btn btn--primary" href="https://github.com/gokberkkatirci/guitar-electronics" target="_blank" rel="noopener noreferrer">Open the repository</a></div>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Gökberk Katırcı. Last updated: December 2026.</p>
+      <a href="../../blog/index.html">All articles</a>
+      <a href="../../feed.xml">Atom feed</a>
+      <a href="../../privacy/index.html">Privacy</a>
+      <a href="https://github.com/gokberkkatirci" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/gokberk-katirci/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <p class="site-footer__note">This is a personal website. The content and opinions are my own and do not represent my current or former employers. Company and product names belong to their owners and appear for information only. Articles, software, and hardware designs are general information without any warranty.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../../js/post.js?v=20261227b"></script>
+  <script type="module" src="../../js/main.js?v=20261227b"></script>
+</body>
+</html>

@@ -105,7 +105,11 @@ FORBIDDEN_PUBLIC_NAMES = {
     "id_rsa",
 }
 ALLOWED_PUBLIC_ARCHIVES = {Path("Codes/eis-fit-gui-source.zip")}
-HARDWARE_PAGES = {Path("index.html"), Path("projects/can-isospi-adapter/index.html")}
+HARDWARE_PAGES = {
+    Path("index.html"),
+    Path("projects/can-isospi-adapter/index.html"),
+    Path("projects/guitar-electronics/index.html"),
+}
 EMPLOYER_PATTERN = re.compile(r"conductix|wampfler|munich electrification|lilium", re.I)
 MATH_PAGES = {
     Path("blog/battery-chemistries/index.html"),

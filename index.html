@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-0RH5JsmO2qXD/gpyABxvyX5/32ewu1/hZ2V78mO6uLQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="no-referrer" />
   <title>Gökberk Katırcı, Ph.D. | Batteries, test systems, and impedance spectroscopy</title>
-  <meta name="description" content="Personal website of Gökberk Katırcı, Ph.D., electrochemist and battery systems engineer. Articles about batteries, impedance spectroscopy, CAN, and EMC, impedance analysis software, and open-source hobby CAN and isoSPI adapters." />
+  <meta name="description" content="Personal website of Gökberk Katırcı, Ph.D., electrochemist and battery systems engineer. Articles about batteries, impedance spectroscopy, CAN, and EMC, impedance analysis software, and open-source hobby hardware: CAN and isoSPI adapters and guitar electronics." />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Gökberk Katırcı" />
   <meta property="og:title" content="Gökberk Katırcı, Ph.D." />
-  <meta property="og:description" content="Personal website of Gökberk Katırcı, Ph.D., electrochemist and battery systems engineer. Articles about batteries, impedance spectroscopy, CAN, and EMC, impedance analysis software, and open-source hobby CAN and isoSPI adapters." />
+  <meta property="og:description" content="Personal website of Gökberk Katırcı, Ph.D., electrochemist and battery systems engineer. Articles about batteries, impedance spectroscopy, CAN, and EMC, impedance analysis software, and open-source hobby hardware: CAN and isoSPI adapters and guitar electronics." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://gokberkkatirci.github.io/" />
   <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/gokberk-katirci-profile.jpg" />
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=20261227b" />
   <link rel="stylesheet" href="css/base.css?v=20261227b" />
   <link rel="stylesheet" href="css/components.css?v=20261227b" />
-  <link rel="stylesheet" href="css/home.css?v=20261228a" />
+  <link rel="stylesheet" href="css/home.css?v=20261228b" />
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="feed.xml" />
   <script type="application/ld+json">
@@ -164,9 +164,12 @@
     <section class="section hardware" id="hardware">
       <div class="wrap">
         <h2>Open-source hardware</h2>
-        <p class="lede">Two USB adapters, designed as a hobby, that connect a computer to CAN and isoSPI, the two buses between a battery management system and its cell monitors. The complete KiCad projects, the firmware, and the manuals are public on GitHub.</p>
+        <p class="lede">Two design projects from my free time: USB adapters for battery electronics, and control boards for electric guitars. The complete KiCad projects and the documentation are public on GitHub.</p>
+        <div class="project" id="can-isospi-adapters">
+        <h3 class="project__title">CAN and isoSPI adapters</h3>
+        <p class="project__text">Two USB adapters that connect a computer to CAN and isoSPI, the two buses between a battery management system and its cell monitors. The firmware and the manuals are public as well.</p>
         <aside class="disclaimer" aria-labelledby="disclaimer-title">
-          <h3 class="disclaimer__title" id="disclaimer-title">Personal projects, not products</h3>
+          <h4 class="disclaimer__title" id="disclaimer-title">Personal projects, not products</h4>
           <div class="disclaimer__body">
             <p><strong>These are hobby designs, and the files are intended for hobby use.</strong> I make them privately, from public datasheets and application notes, as general-purpose tools for ordinary CAN and isoSPI signals. They have nothing to do with my current or former employers, their products, or their customers.</p>
             <p><strong>Unqualified prototypes. Not intended for connection to energized high-voltage systems.</strong> The boards are not certified, and their insulation has not been tested. They come without any warranty, and anyone who builds or uses one does so at their own risk.</p>
@@ -184,7 +187,7 @@
           </div>
         <div class="boards">
           <div>
-            <h3>Teensy 4.1 adapter</h3>
+            <h4>Teensy 4.1 adapter</h4>
             <dl class="specs">
                 <div><dt>CAN</dt><dd>6 ports on DSUB-9, each with its own isolated supply</dd></div>
                 <div><dt>isoSPI</dt><dd>6 ports</dd></div>
@@ -193,7 +196,7 @@
               </dl>
           </div>
           <div>
-            <h3>Nano R4 adapter</h3>
+            <h4>Nano R4 adapter</h4>
             <dl class="specs">
                 <div><dt>CAN</dt><dd>1 port, up to 1 Mbit/s, isolated</dd></div>
                 <div><dt>isoSPI</dt><dd>2 ports (MAIN and AUX)</dd></div>
@@ -202,15 +205,38 @@
               </dl>
           </div>
         </div>
-        <div class="hardware__note">
-          <div>
-            <h3>Free to use, change, and build</h3>
-            <p>The hardware is licensed under the <a class="link" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CERN Open Hardware Licence (CERN-OHL-P v2)</a>, the firmware under the <a class="link" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/firmware/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. Keep the license notices, and say what you changed.</p>
-          </div>
-        </div>
         <div class="actions">
           <a href="projects/can-isospi-adapter/index.html" class="btn btn--primary">More about the adapters</a>
           <a href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter" class="btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+        </div>
+        <div class="project" id="guitar-electronics">
+          <h3 class="project__title">Guitar electronics</h3>
+          <p class="project__text">Control boards for S-type, T-type, and singlecut guitars. Any passive pickup connects with a small screwdriver: put a ferrule on the end of each wire and clamp it in a labeled terminal. Nothing in the guitar has to be soldered.</p>
+          <figure class="showcase">
+            <img src="assets/images/guitar-electronics-boards.webp" alt="Rendering of four black circuit boards with push-pull potentiometers, lever switches, and green screw terminals: S-type, singlecut, T-type, and the small round board for a toggle switch" width="2000" height="1103" loading="lazy" decoding="async" />
+            <figcaption><strong>Boards for S-type, T-type, and singlecut guitars</strong>, with all parts (rendering)</figcaption>
+          </figure>
+          <div class="boards">
+            <div>
+              <h4>The mods are already on the board</h4>
+              <p>A new sound usually means new wiring under the pickguard. Here, every knob is also a push-pull switch. Depending on the board, pulling one sets two pickups out of phase, splits a humbucker into a single coil, or puts both pickups in series. One board also has a knob for a high-pass filter that takes out the bass.</p>
+            </div>
+            <dl class="specs">
+                <div><dt>Pickups</dt><dd>Passive single coils and humbuckers of any maker</dd></div>
+                <div><dt>Wires</dt><dd>Any stranded wire of 0.25 or 0.34 mm² with a ferrule</dd></div>
+                <div><dt>Boards</dt><dd>5 main boards, from 2 to 4 knobs</dd></div>
+                <div><dt>Status</dt><dd>Designed and simulated, <a class="link" href="projects/guitar-electronics/index.html#status">not built yet</a></dd></div>
+              </dl>
+          </div>
+          <div class="actions">
+            <a href="projects/guitar-electronics/index.html" class="btn btn--primary">More about the guitar boards</a>
+            <a href="https://github.com/gokberkkatirci/guitar-electronics" class="btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        </div>
+        <div class="hardware__note">
+          <h3>Free to use, change, and build</h3>
+          <p>Both projects are licensed under the <a class="link" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CERN Open Hardware Licence (CERN-OHL-P v2)</a>, the firmware and the scripts under the <a class="link" href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/firmware/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. Keep the license notices, and say what you changed. Both are hobby designs without any warranty.</p>
         </div>
       </div>
     </section>
@@ -377,7 +403,7 @@
           <p>I am a Battery/Cell Integration Specialist at <strong>Conductix-Wampfler GmbH</strong>. My work covers low- and high-voltage test systems, wiring harnesses, circuit board tests, data acquisition software, and <strong>aging simulations</strong>.</p>
           <p>Before that, I worked at <strong>Munich Electrification GmbH</strong> as a Hardware Validation Engineer on Cell Monitoring Boards and Battery Management Systems for high-voltage platforms, and at <strong>Lilium GmbH</strong> as a Battery Test &amp; V&amp;V Engineer, where I conducted mechanical and abuse tests of lithium-ion batteries for electric aviation.</p>
           <p>I hold a <strong>Ph.D. in Chemistry</strong> from Bilkent University. Under the supervision of Prof. Burak Ülgüt, I researched temperature-dependent impedance spectroscopy and nonlinear harmonic analysis of lithium batteries.</p>
-          <p>The CAN and isoSPI adapters, the impedance tools, and the articles on this website are <strong>personal projects</strong>. They are separate from my job.</p>
+          <p>The CAN and isoSPI adapters, the guitar electronics, the impedance tools, and the articles on this website are <strong>personal projects</strong>. They are separate from my job.</p>
         </div>
       </div>
     </section>

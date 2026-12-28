@@ -120,7 +120,17 @@
   .work li:nth-child(2) { border-top: 0; padding-top: 0; }
 }
 
-/* ── Hardware: both boards are shown to the same scale (224 mm and 93 mm wide with their shadows) ── */
+/* ── Hardware projects ── */
+.project { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+.project + .project { margin-top: clamp(4rem, 2.5rem + 5vw, 7rem); padding-top: clamp(3rem, 2rem + 3vw, 4.5rem); border-top: 1px solid var(--line); }
+.project__title { font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.125rem); line-height: 1.15; letter-spacing: -0.028em; }
+.project__text { max-width: 44rem; margin-top: 0.9rem; color: var(--ink-2); }
+.showcase { margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
+.showcase img { width: 100%; border-radius: var(--round-lg); }
+.showcase figcaption { margin-top: 1rem; font-size: 0.9375rem; color: var(--ink-2); }
+.showcase figcaption strong { color: var(--ink); font-weight: 620; }
+
+/* ── CAN and isoSPI adapters: both boards are shown to the same scale (224 mm and 93 mm wide with their shadows) ── */
 .bench {
   display: grid;
   gap: 2.5rem;
@@ -133,22 +143,17 @@
 .bench figcaption strong { color: var(--ink); font-weight: 620; }
 .bench__small img { width: 47.1%; }
 .boards { display: grid; gap: 2.5rem clamp(2rem, 4vw, 4rem); margin-top: 2.5rem; }
-.boards h3 { margin-bottom: 1rem; font-size: var(--step-2); letter-spacing: -0.02em; }
+.boards h4 { margin-bottom: 1rem; font-size: var(--step-2); font-weight: 620; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.boards p { max-width: 36rem; color: var(--ink-2); }
 
-.hardware__note {
-  display: grid;
-  gap: 1.5rem clamp(2rem, 4vw, 4rem);
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
-}
-.hardware__note p { margin-top: 0.5rem; color: var(--ink-2); max-width: 40rem; }
+.hardware__note { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+.hardware__note p { margin-top: 0.5rem; color: var(--ink-2); max-width: 46rem; }
 .hardware .actions { margin-top: 2.5rem; }
 
 @media (min-width: 48rem) {
   .bench { grid-template-columns: 224fr 105.6fr; align-items: end; justify-content: space-between; gap: 6%; }
   .bench__small img { width: 100%; }
-  .boards, .hardware__note { grid-template-columns: 1fr 1fr; }
+  .boards { grid-template-columns: 1fr 1fr; }
 }
 
 /* ── Rows: software and articles ── */
