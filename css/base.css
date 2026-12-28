@@ -33,7 +33,10 @@
   --step-4: clamp(2.6rem, 1.7rem + 3.7vw, 5rem);
 
   --gap: clamp(1rem, 0.7rem + 1.2vw, 2rem);
-  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  /* Vertical rhythm: between sections, between parts of a section, between text and a large box or picture */
+  --section: clamp(4rem, 2.5rem + 4.5vw, 7rem);
+  --block: clamp(2.75rem, 2rem + 2.5vw, 4.5rem);
+  --stack: clamp(1.75rem, 1.25rem + 2vw, 3rem);
   --nav: 4rem;
   --round: 0.5rem;
   --round-lg: 1rem;
@@ -107,6 +110,8 @@ h3 {
 }
 
 .section { padding-block: var(--section); }
+/* After a jump from the menu, the dividing line sits behind the header */
+.section, .project + .project { scroll-margin-top: -1.5625rem; }
 .section + .section { border-top: 1px solid var(--line); }
 
 .lede {

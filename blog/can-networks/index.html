@@ -22,9 +22,9 @@
 
   <script src="../../js/theme-init.js?v=20261227b"></script>
   <link rel="stylesheet" href="../../css/fonts.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/base.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/components.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/article.css?v=20261227b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261228d" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261228d" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261228d" />
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
   <script type="application/ld+json">
@@ -274,7 +274,7 @@
 
 <h2 id="the-whole-family-in-one-table">The whole family in one table</h2>
 <p><a href="#table-1">Table 1</a> compares selected CAN variants, physical layers, and higher-layer protocols. The table intentionally mixes categories because real engineering decisions often involve choosing both a data-link variant and a higher-layer profile. The “payload” column refers to the data-link payload where a data-link variant is listed, but to protocol payload behavior or domain function where a higher-layer protocol is listed. For normative details, the cited standard must be consulted.</p>
-<div class="table table--wide" id="table-1" tabindex="0"><table><caption><span>Table 1.</span> Comparison of selected CAN variants, physical layers, and CAN-based higher-layer protocols.</caption><thead><tr><th scope="col">Item</th><th scope="col">Category</th><th scope="col">Main source</th><th scope="col">Payload or data model</th><th scope="col">ID / addressing model</th><th scope="col">Bit-rate or physical context</th><th scope="col">Strengths</th><th scope="col">Limitations</th><th scope="col">Typical use</th></tr></thead><tbody>
+<div class="table table--wide" id="table-1" tabindex="0"><table><caption><span>Table 1.</span> Comparison of selected CAN variants, physical layers, and CAN-based higher-layer protocols.</caption><thead><tr><th scope="col">Item</th><th scope="col">Category</th><th scope="col">Main&nbsp;source</th><th scope="col">Payload or data model</th><th scope="col">ID / addressing model</th><th scope="col">Bit-rate or physical context</th><th scope="col">Strengths</th><th scope="col">Limitations</th><th scope="col">Typical use</th></tr></thead><tbody>
 <tr><th scope="row">Classical CAN / CAN CC</th><td>Data-link protocol</td><td>Bosch CAN 2.0; ISO 11898-1<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-6">6</a></sup></td><td>0–8 data bytes per frame</td><td>11-bit standard or 29-bit extended identifiers</td><td>Commonly used with ISO 11898-2 high-speed or other CAN physical layers</td><td>Mature, robust, widely supported, analyzable priority arbitration</td><td>Small payload and limited efficiency for larger transfers</td><td>Vehicle control, industrial embedded control, lab equipment</td></tr>
 <tr><th scope="row">CAN FD</th><td>Data-link protocol</td><td>Bosch, CiA, ISO 11898-1<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-9">9</a>, <a href="#ref-11">11</a></sup></td><td>Up to 64 data bytes per frame</td><td>CAN identifier arbitration, with FD-specific control behavior</td><td>Arbitration phase plus optional faster data phase</td><td>Larger payload and improved efficiency while preserving CAN concepts</td><td>Requires compatible controllers, transceivers, timing, and tools</td><td>Newer vehicle networks, diagnostics, gateways, embedded systems</td></tr>
 <tr><th scope="row">CAN FD Light</th><td>Data-link protocol, commander/responder</td><td>CiA, ISO 11898-1<sup class="cite"><a href="#ref-4">4</a>, <a href="#ref-27">27</a></sup></td><td>Up to 64 data bytes per frame</td><td>11-bit identifiers; responders do not arbitrate</td><td>Up to 1 Mbit/s, no bit-rate switching</td><td>Simple responders without crystal</td><td>No error frames and no automatic retransmission by responders</td><td>LED clusters, simple sensors and actuators</td></tr>

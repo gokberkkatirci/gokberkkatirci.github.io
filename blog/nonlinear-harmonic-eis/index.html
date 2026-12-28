@@ -22,9 +22,9 @@
 
   <script src="../../js/theme-init.js?v=20261227b"></script>
   <link rel="stylesheet" href="../../css/fonts.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/base.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/components.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/article.css?v=20261227b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261228d" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261228d" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261228d" />
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=0.17.0" />
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
@@ -170,7 +170,7 @@ i(\eta) &amp;= i_0 \left[ \frac{(\alpha_a + \alpha_c)F}{RT} \eta + \frac{(\alpha
 
 <h3 id="the-example-model-behind-the-figures">The example model behind the figures</h3>
 <p>The calculated curves in the figures come from one planar-electrode model with Butler–Volmer kinetics, a constant double-layer capacitance \(C_{\mathrm{dl}}\) and a series resistance \(R_s\). The current is imposed:</p>
-<div class="eq">$$C_{\mathrm{dl}} \frac{d\eta}{dt} + i_0 \left[ \exp\left(\frac{\alpha_a F \eta}{RT}\right) - \exp\left(-\frac{\alpha_c F \eta}{RT}\right) \right] = \Delta I \cos(\omega t), \qquad V(t) = \eta(t) + R_s \, \Delta I \cos(\omega t)$$</div>
+<div class="eq eq--wide">$$C_{\mathrm{dl}} \frac{d\eta}{dt} + i_0 \left[ \exp\left(\frac{\alpha_a F \eta}{RT}\right) - \exp\left(-\frac{\alpha_c F \eta}{RT}\right) \right] = \Delta I \cos(\omega t), \qquad V(t) = \eta(t) + R_s \, \Delta I \cos(\omega t)$$</div>
 <p>The parameters are \(i_0 = 1\,\text{mA/cm}^{2}\), \(C_{\mathrm{dl}} = 20\,\mu \text{F/cm}^{2}\), \(R_s = 5\,\Omega \text{ cm}^{2}\), \(T = 298.15\,\text{K}\) and \(\alpha_a + \alpha_c = 1\). They give a charge-transfer resistance of \(RT/(F i_0) = 25.7\,\Omega \text{ cm}^{2}\) and a corner frequency of \(f_c = 310\,\text{Hz}\). The periodic steady state is solved by Fourier collocation with 128 points per period, and the harmonics follow from the discrete Fourier transform. At small amplitude the calculated \(Z_1\) agrees with the analytical linear impedance, and \(V_1\), \(V_2\) and \(V_3\) scale with exponents of 1, 2 and 3. The model contains no diffusion, so it illustrates the effect of the kinetics only.</p>
 
 <h3 id="fourier-analysis-of-the-response">Fourier analysis of the response</h3>

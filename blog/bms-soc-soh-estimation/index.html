@@ -22,9 +22,9 @@
 
   <script src="../../js/theme-init.js?v=20261227b"></script>
   <link rel="stylesheet" href="../../css/fonts.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/base.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/components.css?v=20261227b" />
-  <link rel="stylesheet" href="../../css/article.css?v=20261227b" />
+  <link rel="stylesheet" href="../../css/base.css?v=20261228d" />
+  <link rel="stylesheet" href="../../css/components.css?v=20261228d" />
+  <link rel="stylesheet" href="../../css/article.css?v=20261228d" />
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=0.17.0" />
   <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/atom+xml" title="Gökberk Katırcı Technical Blog" href="../../feed.xml" />
@@ -515,7 +515,7 @@ y_k &amp;= g(\mathbf{x}_k, u_k) + v_k
 
 <h3 id="state-of-power-sop">State of power (SoP)</h3>
 <p>The state of power indicates the maximum instantaneous power that the battery can deliver (discharge SoP) or absorb (charge SoP) over a specified time horizon, typically 2, 10, or 30 s, without violating any of the operating constraints imposed by the BMS. Formally, the discharge SoP for a time horizon \(\Delta t\) can be expressed as:</p>
-<div class="eq">$$P_{\text{dis,max}}(\Delta t) = \max_{i(t)} \left\{ V_t(t) \cdot i(t) \right\}
+<div class="eq eq--wide">$$P_{\text{dis,max}}(\Delta t) = \max_{i(t)} \left\{ V_t(t) \cdot i(t) \right\}
   \quad \text{s.t.} \quad V_{\min} \leq V_t \leq V_{\max}, \;\; |i| \leq I_{\max}, \;\; T \leq T_{\max}$$</div>
 <p>where \(V_{\min}\) and \(V_{\max}\) are the cell voltage limits, \(I_{\max}\) is the maximum current, and \(T_{\max}\) is the thermal limit. The charge SoP is defined analogously.</p>
 <p>The practical estimation of SoP on a BMS typically uses the ECM battery model: starting from the current state (SoC, RC voltages, temperature), the model propagates the state forward under a hypothetical maximum current for the duration \(\Delta t\) and checks whether the terminal voltage remains within the allowed window. The maximum permissible current, and hence the maximum power, is the largest current for which all constraints are satisfied throughout the prediction horizon. This can be computed analytically for simple ECMs (Rint or first-order RC) or iteratively for more complex models.</p>
