@@ -8,7 +8,7 @@ The homepage introduces battery and test-system engineering: low- and high-volta
 
 The engineering section summarizes fields of work; the hardware section presents the public repositories of the CAN and isoSPI adapters and of the guitar electronics; the projects section links to public source code. Keep the introduction, engineering section, timeline, English/German/Turkish CV summaries, and search metadata consistent when updating the profile. Employers appear only in "About me" and the CV, by name, job title, and dates: no internal projects, products, customers, or test results. The checker rejects employer names anywhere else.
 
-Every page carries the personal-website note in the footer, and every page that shows the boards carries the hardware disclaimer. State for each board what has really been built and tested, with its revision, and keep that in line with the adapter and guitar repositories.
+Every page carries the personal-website note in the footer, and every page that shows the boards carries the hardware disclaimer. What has been built and tested is stated only in the adapter and guitar repositories, not on the website. Do not describe a board as built or tested here, and mark its pictures as renderings.
 
 ## Local Preview
 

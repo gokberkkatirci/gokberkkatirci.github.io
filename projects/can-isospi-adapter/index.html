@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-k1FGkHG3fWke8eAcReHON/qCCr239uSWgTtaXu0PYUg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-0SEdiJQUvXx8toQRBGjidf6fMt87dTTqpwNJJp/Png0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="no-referrer" />
   <title>CAN and isoSPI adapters | Gökberk Katırcı</title>
-  <meta name="description" content="Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Status, specifications, commands, and design files." />
+  <meta name="description" content="Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files." />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0a111a" media="(prefers-color-scheme: dark)" />
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Gökberk Katırcı" />
   <meta property="og:title" content="CAN and isoSPI adapters" />
-  <meta property="og:description" content="Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Status, specifications, commands, and design files." />
+  <meta property="og:description" content="Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gokberkkatirci.github.io/projects/can-isospi-adapter/" />
   <meta property="og:image" content="https://gokberkkatirci.github.io/assets/images/can-isospi-adapters.png" />
@@ -33,7 +33,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "CAN and isoSPI adapters",
-  "description": "Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Status, specifications, commands, and design files.",
+  "description": "Two open-source hobby designs: USB adapters for CAN and isoSPI with an Arduino Nano R4 or a Teensy 4.1. Specifications, commands, and design files.",
   "license": "https://spdx.org/licenses/CERN-OHL-P-2.0.html",
   "codeRepository": "https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter",
   "url": "https://gokberkkatirci.github.io/projects/can-isospi-adapter/",
@@ -107,7 +107,6 @@
           <ol>
             <li><a href="#what-they-are-for">What they are for</a></li>
             <li><a href="#the-two-boards">The two boards</a></li>
-            <li><a href="#status">What has been built and tested</a></li>
             <li><a href="#talking-to-the-adapter">Talking to the adapter</a></li>
             <li><a href="#what-to-know">What to know</a></li>
             <li><a href="#design-files">Design files and license</a></li>
@@ -139,22 +138,7 @@
 <tr><th scope="row">Board</th><td>93.5 × 46 mm, 4 layers</td><td>216 × 120 mm, 6 layers</td></tr>
 </tbody></table></div>
 
-<h2 id="status">What has been built and tested</h2>
-<p>The Nano R4 adapter exists as a real board in revision R0E and works on my bench. The Teensy 4.1 adapter has not been produced yet.</p>
-<div class="table" tabindex="0"><table>
-<caption>Status in December 2026</caption>
-<thead><tr><th scope="col">Step</th><th scope="col">Nano R4 adapter</th><th scope="col">Teensy 4.1 adapter</th></tr></thead>
-<tbody>
-<tr><th scope="row">Schematic and layout</th><td>Finished (V3)</td><td>Finished (T41-R0D)</td></tr>
-<tr><th scope="row">KiCad rule checks</th><td>Passed</td><td>Passed</td></tr>
-<tr><th scope="row">Real board</th><td>Built as revision R0E; V2 and V3 not built yet</td><td>Not built yet</td></tr>
-<tr><th scope="row">CAN</th><td>Works</td><td>Not tested</td></tr>
-<tr><th scope="row">isoSPI</th><td>Works on MAIN after a correction by hand; AUX not tested</td><td>Not tested</td></tr>
-<tr><th scope="row">Signal quality and long-term tests</th><td>Open</td><td>Open</td></tr>
-<tr><th scope="row">Insulation test</th><td>Not done</td><td>Not done</td></tr>
-</tbody></table></div>
-<p>The first real boards also showed a mistake. In revision R0E, the isoSPI transformers were connected at the center tap instead of the end of the winding. The pulses were too weak, and the cell monitors did not answer. After I rewired the transformer by hand, the MAIN port read the connected monitors correctly. V2 has the corrected connection in the layout.</p>
-<p>V3 has the same circuit and parts as V2 on a new layout. The board is wider but lower and takes 18% less area. The capacitors sit next to the pins they serve, no via overlaps a surface-mount pad anymore, and the gap between the CAN side and the USB side is larger. I compared both layouts in a simulation; there is no measurement on a real V3 board yet. The <a href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/docs/v3.md" target="_blank" rel="noopener noreferrer">V3 notes</a> list the changes and the results.</p>
+<p>V3 is the current layout of the small board. Compared with V2, it has the same circuit and parts, is wider but lower, and takes 18% less area. The <a href="https://github.com/gokberkkatirci/CAN-and-isoSPI-Adapter/blob/main/docs/v3.md" target="_blank" rel="noopener noreferrer">V3 notes</a> list the changes.</p>
 
 <h2 id="talking-to-the-adapter">Talking to the adapter</h2>
 <p>The adapter appears as a serial port and answers to short lines of text. These commands open the CAN bus at 500 kbit/s, send one frame, and exchange twelve bytes with a cell monitor on the MAIN port:</p>
@@ -162,7 +146,7 @@
 CAN TX S 123 AABB
 CAN RX
 ISO XFER MAIN 1000000 1 000407C2FFFFFFFFFFFFFFFF</code></pre>
-<p>On the Nano, the firmware only moves the bytes. Building the monitor commands and checking the checksums (PEC) is the job of the script on the computer. The Teensy firmware can also count the cell monitors in a chain and check their checksums, for two monitor types with public datasheets. It has only been tested in simulation so far. The repository has a user manual for each board, a guide to CAN, and a description of the protocol.</p>
+<p>On the Nano, the firmware only moves the bytes. Building the monitor commands and checking the checksums (PEC) is the job of the script on the computer. The Teensy firmware is also designed to count the cell monitors in a chain and check their checksums, for two monitor types with public datasheets. The repository has a user manual for each board, a guide to CAN, and a description of the protocol.</p>
 
 <h2 id="what-to-know">What to know before you build one</h2>
 <p class="notice"><strong>Unqualified engineering prototypes. Not intended for connection to energized high-voltage systems.</strong></p>
